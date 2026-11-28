@@ -17,3 +17,4 @@ Set these in Cloudflare Pages → Settings → Variables and Secrets → Product
 Never put `SBC_API_SECRET` in `index.html`, GitHub, or any public file. Add it only as a Cloudflare secret.
 
 After setting variables, trigger a new deployment. Test the site before sharing it with customers.
+Cloudflare environment configuration updated.
