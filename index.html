@@ -1836,6 +1836,11 @@ function placeOrder() {
     renderProducts();
     renderSelected();
 
+    // Reset checkout for the next order. The customer panel is hidden while
+    // the cart is empty and will show this enabled button when new items are selected.
+    button.disabled = false;
+    button.textContent = 'Confirm & Place Order';
+
     if (isBankTransfer && !receiptUploaded) {
       showMessage(
         'Your order was saved, but receipt upload failed. Order ID: ' +
