@@ -1,0 +1,1932 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* QUICK THEME SETTINGS
+       Edit these colour values to customise the app later.
+       Product photos stay square (1:1) when you change the colours. */
+    :root {
+      --blue: #79bde8;
+      --dark: #315b83;
+      --pale: #fff2f7;             /* Main page background */
+      --white: #ffffff;            /* Product cards and panels */
+      --text: #263746;              /* Main text */
+      --border: #ead7e5;            /* Card borders */
+      --header-start: #f9dce9;      /* Header gradient start */
+      --header-end: #dff2ff;        /* Header gradient end */
+      --product-photo-bg: #f7fcff;  /* Background behind product photos */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--pale);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--header-start), var(--header-end));
+      text-align: center;
+      padding: 28px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 42px;
+    }
+
+    header h1 {
+      color: var(--dark);
+      margin: 8px 0;
+      font-size: 27px;
+    }
+
+    header p {
+      margin: 5px;
+      color: #45677e;
+    }
+
+    .container {
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      padding: 18px clamp(12px, 2.4vw, 34px);
+    }
+
+    #packageDetailPanel, #packageItemPanel, #productsPanel {
+      width: 100%;
+    }
+
+    #packageDetail {
+      display: block;
+      width: 100%;
+    }
+
+    /* Included package products: same compact card style as the individual-item page,
+       but read-only (no checkbox and no quantity editing). */
+    .package-included-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .package-included-row {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      text-align: left;
+      box-shadow: 0 2px 7px rgba(30, 90, 120, .05);
+    }
+
+    .package-included-thumb,
+    .package-included-thumb-placeholder {
+      width: 68px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: contain;
+      border-radius: 9px;
+      background: var(--product-photo-bg);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .package-included-thumb-placeholder { font-size: 28px; }
+    .package-included-info { min-width: 0; }
+    .package-included-code { display:block; color:#6b8293; font-size:11px; margin-top:3px; }
+    .package-included-name { font-weight:700; color:var(--dark); line-height:1.3; font-size:13px; overflow-wrap:anywhere; }
+    .package-included-qty {
+      display:inline-flex;
+      align-items:center;
+      margin-top:7px;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#eaf5fc;
+      color:var(--dark);
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .package-item-detail-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(220px, 32%) 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .package-item-detail-image {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f4faff;
+      padding: 12px;
+    }
+
+    .package-item-placeholder {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff1f7, #e8f6ff);
+      font-size: 76px;
+    }
+
+    .package-item-select {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      border-radius: 11px;
+      background: #f2faff;
+      font-weight: bold;
+    }
+
+    .package-item-select input {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+    }
+
+    .package-item-qty {
+      max-width: 180px;
+    }
+
+    @media (max-width: 650px) {
+      .package-included-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .package-included-row { grid-template-columns: 60px minmax(0, 1fr); gap:8px; padding:8px; }
+      .package-included-thumb, .package-included-thumb-placeholder { width:60px; }
+      .package-item-detail-card { grid-template-columns: 1fr; padding: 14px; }
+      .package-item-detail-image, .package-item-placeholder { height: 210px; }
+    }
+
+    .panel {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(30, 90, 120, .07);
+    }
+
+    h2 {
+      color: var(--dark);
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 15px;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .search {
+      margin: 12px 0 18px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .product {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* PRODUCT PHOTOS ONLY: fixed square 1:1 display, no cropping */
+    .product img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: contain;
+      background: var(--product-photo-bg);
+      padding: 10px;
+    }
+
+    .no-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f9ff;
+      font-size: 48px;
+    }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .code {
+      color: #6b8799;
+      font-size: 12px;
+    }
+
+    .product-name {
+      font-weight: bold;
+      margin: 7px 0;
+      line-height: 1.5;
+      min-height: 42px;
+    }
+
+    .price {
+      color: #0879b5;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .select-btn, .main-btn {
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .select-btn.selected {
+      background: #16845a;
+    }
+
+    .quantity {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .quantity.show {
+      display: block;
+    }
+
+    .quantity input {
+      text-align: center;
+    }
+
+    .selected-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .selected-item {
+      display: grid;
+      grid-template-columns: 1fr 100px 100px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f2faff;
+      border-radius: 9px;
+    }
+
+    .selected-item input {
+      text-align: center;
+    }
+
+    .total {
+      background: #e1f4ff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    .total strong {
+      color: var(--dark);
+      font-size: 24px;
+    }
+
+    .main-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: var(--dark);
+  padding: 15px;
+}
+
+.whatsapp-btn {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px;
+  background: #25D366;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+    .main-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: #e4f8ec;
+      color: #176b3b;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      background: #fff0f0;
+      color: #a12626;
+    }
+
+    footer {
+      text-align: center;
+      color: #58758a;
+      padding: 20px;
+    }
+
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .package-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .package-cover {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background: #f1f9ff;
+      padding: 10px;
+    }
+    .package-placeholder {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff1f7, #e8f6ff);
+      font-size: 55px;
+    }
+    .package-body { padding: 14px; }
+    .package-title { color: var(--dark); font-size: 18px; font-weight: bold; }
+    .package-description { color: #58758a; line-height: 1.45; margin: 7px 0; }
+    .package-price { color: #0879b5; font-weight: bold; font-size: 17px; margin: 8px 0; }
+    .package-items { margin: 10px 0; padding: 10px; background: #f7fbff; border-radius: 9px; }
+    .package-item-choice { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; font-size: 13px; }
+    .package-item-choice input { width: auto; margin-top: 3px; }
+    .package-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .package-actions button { width: 100%; }
+    .package-secondary { background: #eaf5fc; color: var(--dark); border: 1px solid #c9e4f5; border-radius: 9px; padding: 11px; font-weight: bold; cursor: pointer; }
+    .package-primary { background: var(--dark); color: #fff; border: 0; border-radius: 9px; padding: 11px; font-weight: bold; cursor: pointer; }
+    .package-primary:disabled { opacity: .5; cursor: not-allowed; }
+    @media (max-width: 600px) {
+      .packages-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 1050px) {
+      .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 750px) {
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .product img, .no-image {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        height: auto;
+      }
+
+      .product-info {
+        padding: 9px;
+      }
+
+      .product-name {
+        font-size: 13px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .selected-item {
+        grid-template-columns: 1fr 75px;
+      }
+
+      .selected-item .line-total {
+        grid-column: 1 / -1;
+        text-align: right;
+      }
+
+      header h1 {
+        font-size: 23px;
+      }
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 16px;
+    }
+
+    .category-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffafd, #f2f9ff);
+      text-align: center;
+      padding: 16px 12px;
+      cursor: pointer;
+      color: var(--text);
+      min-height: 155px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .all-products-card { width:100%; margin: 0 0 18px; display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:16px; min-height:88px; text-align:left; padding:14px 20px; border:2px solid var(--primary, #d7e8f2); }
+    .all-products-card .category-icon { margin:0; font-size:30px; }
+    .all-products-card .category-name-en, .all-products-card .category-name-si { margin:0; }
+    .all-products-card .category-name-si { margin-left:auto; }
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(70, 100, 130, .12);
+    }
+
+    .category-image {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 8px;
+      display: block;
+      background: #fff;
+    }
+
+    .category-icon {
+      font-size: 43px;
+      line-height: 1.5;
+    }
+
+    .category-name-en {
+      font-weight: bold;
+      color: var(--dark);
+      margin: 5px 0;
+    }
+
+    .category-name-si {
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 4px 0;
+    }
+
+    .category-count {
+      color: #55758d;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .status-text {
+      color: #55758d;
+      margin: 10px 0;
+    }
+
+    .back-btn {
+      border: 0;
+      background: #f8e6ef;
+      color: #754765;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+    .page-nav { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px; }
+    .page-nav .back-btn, .page-nav .home-btn { margin:0; }
+    .home-btn {
+      border:0; background:var(--dark); color:#fff; border-radius:9px;
+      padding:10px 16px; font-weight:bold; cursor:pointer;
+    }
+
+    @media (max-width: 750px) {
+      .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 380px) {
+      .categories { gap: 8px; }
+      .category-card { padding: 12px 7px; min-height: 145px; }
+      .category-name-en { font-size: 13px; }
+      .category-name-si { font-size: 12px; }
+    }
+\n
+    .package-offer {
+      width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 18px;
+      align-items: center; padding: 20px; margin: 16px 0;
+      border: 1px solid #c9e4f5; border-radius: 14px;
+      background: linear-gradient(120deg, #fff4f8, #eff8ff);
+    }
+    .package-offer-price { color: #0879b5; font-size: 25px; font-weight: 800; margin: 7px 0; }
+    .package-offer-note { color: #58758a; font-size: 13px; }
+    .package-offer button, .individual-items-btn {
+      border: 0; border-radius: 10px; padding: 13px 18px; font-weight: bold;
+      cursor: pointer; background: var(--dark); color: white;
+    }
+    .package-offer button:disabled { opacity: .5; cursor: not-allowed; }
+    .individual-items-btn { background: #eaf5fc; color: var(--dark); border: 1px solid #c9e4f5; margin: 14px 0; }
+    .bulk-select-bar { display:flex; justify-content:flex-end; margin:12px 0; }
+    .bulk-select-btn { border:1px solid #c9e4f5; background:#eaf5fc; color:var(--dark); border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; }
+    /* Compact package-item picker: small square photos with clear selection controls. */
+    /* Category product page: let the matching picker grid use the full panel width. */
+    #products:has(.individual-product-list) {
+      display: block !important;
+      width: 100%;
+      min-width: 0;
+    }
+    #products .individual-product-list {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    #products .individual-product-row {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      grid-template-columns: 24px 88px minmax(0, 1fr);
+      align-items: start;
+    }
+    #products .individual-product-thumb,
+    #products .individual-product-thumb-placeholder {
+      width: 88px;
+      height: 88px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+    #products .individual-product-details,
+    #products .individual-product-name { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      #products .individual-product-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      #products .individual-product-list { grid-template-columns: 1fr; }
+      #products .individual-product-row { grid-template-columns: 22px 76px minmax(0, 1fr); }
+      #products .individual-product-thumb,
+      #products .individual-product-thumb-placeholder { width: 76px; height: 76px; }
+    }
+
+    .individual-product-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+    .individual-product-row { display: grid; grid-template-columns: 20px 76px minmax(0,1fr); gap: 9px; align-items: start; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; min-width: 0; box-shadow: 0 2px 7px rgba(30,90,120,.05); }
+    .individual-product-row input[type=checkbox] { width: 19px; height: 19px; margin: 3px 0 0; }
+    .individual-product-thumb, .individual-product-thumb-placeholder { width: 76px; aspect-ratio: 1 / 1; height: auto; object-fit: contain; border-radius: 9px; background: var(--product-photo-bg); padding: 4px; display: block; }
+    .individual-product-thumb-placeholder { display:flex; align-items:center; justify-content:center; font-size:30px; }
+    .individual-product-details { min-width: 0; }
+    .individual-product-name { font-weight: bold; color: var(--dark); line-height: 1.3; font-size: 13px; overflow-wrap: anywhere; }
+    .individual-product-row small { display:block; color:#6b8293; font-size:11px; margin-top:3px; }
+    .individual-product-price { color: #0879b5; font-weight: bold; margin: 5px 0; font-size: 12px; }
+    .individual-product-qty { max-width: 105px; margin-top: 6px; }
+    .individual-product-qty label { font-size: 11px; margin-bottom: 3px; }
+    .individual-product-qty input { padding: 7px; font-size: 13px; }
+    .individual-product-row:has(input[type=checkbox]:checked) { border-color: var(--blue); background: #f5fbff; }
+    .order-checkout-area { margin-top:28px; padding-top:18px; border-top:3px solid #e4eff7; }
+    .home-order-panel { border: 2px solid #c9e4f5; }
+    .selected-item { display:grid; grid-template-columns:minmax(0,1fr) 90px minmax(110px,auto); gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); }
+    .selected-product-row { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:12px; background:#fff; min-width:0; }
+    .selected-product-photo, .selected-product-photo-placeholder { width:64px; height:64px; aspect-ratio:1/1; object-fit:contain; border-radius:9px; background:var(--product-photo-bg); padding:3px; display:block; }
+    .selected-product-photo-placeholder { display:flex; align-items:center; justify-content:center; font-size:27px; }
+    .selected-product-info { min-width:0; }
+    .selected-product-name { color:var(--dark); font-size:13px; line-height:1.35; font-weight:700; overflow-wrap:anywhere; }
+    .selected-product-unit-price { color:#0879b5; font-weight:700; font-size:12px; margin-top:4px; }
+    .selected-product-actions { display:flex; flex-direction:column; align-items:flex-end; gap:7px; }
+    .selected-qty-control { display:flex; align-items:center; gap:6px; }
+    .selected-qty-btn { width:28px; height:28px; border:1px solid var(--border); border-radius:7px; background:#f2faff; color:var(--dark); font-weight:bold; cursor:pointer; }
+    .selected-qty-value { min-width:24px; text-align:center; font-weight:bold; }
+    .selected-remove-btn { border:0; background:none; color:#b33; font-size:12px; cursor:pointer; padding:3px 0; }
+    .selected-line-total { font-size:12px; font-weight:bold; color:var(--dark); }
+    @media(max-width:520px) { .selected-product-row { grid-template-columns:54px minmax(0,1fr); gap:9px; } .selected-product-photo,.selected-product-photo-placeholder { width:54px;height:54px; } .selected-product-actions { grid-column:2; flex-direction:row; justify-content:space-between; align-items:center; width:100%; } }
+    .line-total { text-align:right; }
+    @media(max-width:900px) {
+      .individual-product-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:520px) {
+      .individual-product-list { grid-template-columns:1fr; gap:8px; }
+      .package-included-list { grid-template-columns:1fr; gap:8px; }
+      .individual-product-row { grid-template-columns:20px 68px minmax(0,1fr); padding:9px; }
+      .individual-product-thumb, .individual-product-thumb-placeholder { width:68px; }
+      .package-offer { grid-template-columns:1fr; }
+      .selected-item { grid-template-columns:1fr 75px; }
+      .selected-item .line-total { grid-column:1/-1; text-align:left; }
+    }
+
+  
+    /* Square, package-style category cards */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .category-card {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      background: #fff;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .category-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(30, 70, 105, .13);
+    }
+    .category-cover-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f1f8ff;
+      border-bottom: 1px solid var(--border);
+    }
+    .category-square-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 9px;
+      background: #f1f8ff;
+    }
+    .category-square-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff1f7, #e8f6ff);
+      font-size: 58px;
+    }
+    .category-code-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(48, 91, 128, .94);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      box-shadow: 0 2px 7px rgba(0,0,0,.12);
+    }
+    .category-card-body { padding: 13px 14px 14px; }
+    .category-card .category-name-en {
+      color: var(--dark);
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 750;
+      margin: 0 0 4px;
+    }
+    .category-card .category-name-si {
+      color: #58758a;
+      font-size: 13px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+    .category-view-button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 8px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .all-products-card {
+      width: 100%;
+      max-width: 240px;
+      margin-top: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    @media (max-width: 750px) {
+      .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .category-card .category-name-en { font-size: 15px; }
+      .category-card-body { padding: 10px; }
+    }
+    @media (max-width: 420px) {
+      .categories { grid-template-columns: 1fr; }
+    }
+
+    /* Compact four-column square cards for Packages and Categories */
+    .packages-grid,
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .package-card,
+    .category-card {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(30,70,105,.07);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .package-card:hover,
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(30,70,105,.13);
+    }
+    .package-cover-frame,
+    .category-cover-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f1f8ff;
+      border-bottom: 1px solid var(--border);
+    }
+    .package-square-image,
+    .category-square-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      background: #f1f8ff;
+    }
+    .package-square-placeholder,
+    .category-square-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg,#fff1f7,#e8f6ff);
+      font-size: clamp(25px, 4vw, 42px);
+    }
+    .package-body,
+    .category-card-body { padding: 9px; }
+    .package-title,
+    .category-card .category-name-en {
+      font-size: clamp(11px, 1.05vw, 14px);
+      line-height: 1.3;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+      margin: 0 0 4px;
+    }
+    .package-price { font-size: clamp(11px, 1vw, 13px); margin: 5px 0 7px; }
+    .package-actions { margin-top: 7px; }
+    .package-primary,
+    .category-view-button {
+      padding: 7px 4px;
+      border-radius: 7px;
+      font-size: clamp(10px, .9vw, 12px);
+      line-height: 1.25;
+    }
+    .category-card .category-name-si {
+      font-size: clamp(10px, .9vw, 12px);
+      line-height: 1.35;
+      margin: 0 0 8px;
+    }
+    .category-code-badge {
+      top: 6px;
+      right: 6px;
+      padding: 3px 6px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+    @media (max-width: 900px) {
+      .packages-grid, .categories { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    }
+    @media (max-width: 600px) {
+      .packages-grid, .categories { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .package-body, .category-card-body { padding: 8px; }
+      .package-title, .category-card .category-name-en { font-size: 12px; }
+      .package-price { font-size: 11px; }
+    }
+    @media (max-width: 340px) {
+      .packages-grid, .categories { gap: 7px; }
+      .package-body, .category-card-body { padding: 6px; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🧸💙</div>
+  <h1>Sithu Baby Corner</h1>
+  <p>Little Things, Big Love!</p>
+  <p>Welcome to our Online Product Catalogue</p>
+</header>
+
+<div class="container">
+
+
+
+  <section class="panel" id="packagesPanel">
+    <h2>🎁 Special Baby Packages | විශේෂ ළදරු පැකේජ</h2>
+    <p>Choose a package to view its items. | භාණ්ඩ බැලීමට පැකේජයක් තෝරන්න.</p>
+    <div id="packageStatus" class="status-text"></div>
+    <div class="packages-grid" id="packages"></div>
+  </section>
+
+  <section class="panel" id="packageDetailPanel" style="display:none;">
+    <div class="page-nav">
+      <button class="back-btn" type="button" onclick="backToHome()">← Back | ආපසු</button>
+      <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
+    </div>
+    <h2 id="packageDetailTitle">Package Details | පැකේජ විස්තර</h2>
+    <p id="packageDetailSubtitle">Choose the complete package or select individual items. | සම්පූර්ණ පැකේජය හෝ තනි භාණ්ඩ තෝරන්න.</p>
+    <div id="packageOffer"></div>
+    <div id="packageDetailSelectionSummary"></div>
+    <h3>Items Included in This Package | මෙම පැකේජයට ඇතුළත් භාණ්ඩ</h3>
+    <div id="packageDetail"></div>
+    <button class="individual-items-btn" type="button" onclick="openPackageIndividualItems(currentPackageCode)">
+      Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න
+    </button>
+  </section>
+
+  <section class="panel" id="packageItemPanel" style="display:none;">
+    <div class="page-nav">
+      <button class="back-btn" type="button" onclick="backToPackage()">← Back | පැකේජයට ආපසු</button>
+      <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
+    </div>
+    <h2 id="packageItemTitle">Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න</h2>
+    <p id="packageItemSubtitle">Select the items you want and their quantities. | ඔබට අවශ්‍ය භාණ්ඩ සහ ප්‍රමාණ තෝරන්න.</p>
+    <div class="bulk-select-bar">
+      <button class="bulk-select-btn" id="packageBulkSelectBtn" type="button" onclick="toggleAllPackageItems()">Select All | සියල්ල තෝරන්න</button>
+    </div>
+    <div id="packageItemDetail"></div>
+    <div id="packageItemSelectionSummary"></div>
+  </section>
+
+  <section class="panel" id="categoriesPanel">
+    <div class="section-heading">
+      <h2>🧸 Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
+      <p>Browse our baby and mother product categories. | අපගේ ළදරු සහ මව සඳහා වන භාණ්ඩ කාණ්ඩ තෝරන්න.</p>
+    </div>
+    <div id="categoryStatus" class="status-text"></div>
+    <button class="category-card all-products-card" type="button" onclick="openAllProducts()">
+      <div class="category-icon">🛍️</div>
+      <div class="category-name-en">All Products</div>
+      <div class="category-name-si">සියලුම භාණ්ඩ</div>
+    </button>
+    <div class="categories" id="categories"></div>
+  </section>
+
+  <section class="panel" id="productsPanel" style="display:none;">
+    <div class="page-nav">
+      <button class="back-btn" type="button" onclick="backToHome()">← Back | ආපසු</button>
+      <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
+    </div>
+    <h2 id="currentCategoryTitle">Our Products | අපගේ නිෂ්පාදන</h2>
+    <p id="currentCategorySubtitle">Select the products you wish to purchase. | ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.</p>
+
+    <input
+      class="search"
+      id="search"
+      placeholder="Search product name or code... | භාණ්ඩයේ නම හෝ කේතය සොයන්න..."
+      oninput="renderProducts()"
+    >
+
+    <div class="bulk-select-bar">
+      <button class="bulk-select-btn" id="productsBulkSelectBtn" type="button" onclick="toggleAllVisibleProducts()">Select All | සියල්ල තෝරන්න</button>
+    </div>
+    <div id="productStatus">Loading products...</div>
+    <div class="products" id="products"></div>
+  </section>
+
+
+
+
+  <div id="homeOrderArea" class="order-checkout-area">
+  <section class="panel home-order-panel" id="cartPanel" style="display:none;">
+    <h2>🛒 Your Selected Products | ඔබ තෝරාගත් භාණ්ඩ</h2>
+    <div id="selectedList">
+      No products selected yet.
+    </div>
+
+    <div class="total">
+      <div>Total Quantity: <b id="totalQty">0</b></div>
+      <p>Grand Total | මුළු එකතුව</p>
+      <strong id="grandTotal">Rs. 0.00</strong>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <a id="whatsappBtn"
+   class="whatsapp-btn"
+   href="#"
+   target="_blank"
+   rel="noopener">
+   💬 Send Order to WhatsApp
+</a>
+  </section>
+  <section class="panel" id="customerPanel" style="display:none;">
+    <h2>👤 Customer Information | පාරිභෝගික තොරතුරු</h2>
+
+    <div class="form-grid">
+      <div>
+        <label for="customerName">Customer Name | පාරිභෝගික නම</label>
+        <input id="customerName" placeholder="Enter your name | ඔබගේ නම ඇතුළත් කරන්න">
+      </div>
+
+      <div>
+        <label for="phone">WhatsApp Number | වට්ස්ඇප් දුරකථන අංකය</label>
+        <input id="phone" type="tel" placeholder="07XXXXXXXX">
+      </div>
+
+      <div class="full">
+        <label for="address">Delivery Address | බෙදාහැරීමේ ලිපිනය</label>
+        <textarea id="address" placeholder="Enter your complete delivery address | සම්පූර්ණ ලිපිනය ඇතුළත් කරන්න"></textarea>
+      </div>
+
+      <div class="full">
+  <label for="delivery">Delivery Method | බෙදාහැරීමේ ක්‍රමය</label>
+  <select id="delivery">
+    <option value="">Select delivery method | බෙදාහැරීමේ ක්‍රමය තෝරන්න</option>
+    <option value="Home Delivery">Home Delivery | නිවසට බෙදාහැරීම</option>
+    <option value="Pickup">Self Pickup | ඔබ විසින් ලබාගැනීම</option>
+  </select>
+</div>
+
+<div class="full">
+  <label for="paymentMethod">Payment Method | ගෙවීමේ ක්‍රමය</label>
+  <select id="paymentMethod">
+    <option value="">Select payment method | ගෙවීමේ ක්‍රමය තෝරන්න</option>
+    <option value="Cash on Delivery">Cash on Delivery (COD) | භාණ්ඩ ලැබුණු පසු ගෙවීම</option>
+    <option value="Bank Transfer">Bank Transfer | බැංකු හරහා ගෙවීම</option>
+  </select>
+</div>
+<!-- BANK TRANSFER DETAILS -->
+<div class="full" id="bankTransferDetails" style="display:none; background:#eaf6ff; padding:15px; border-radius:12px;">
+
+  <h3 style="color:#1769aa;">Bank Transfer Details | බැංකු ගිණුම් විස්තර</h3>
+
+  <p><strong>Bank:</strong> Bank of Ceylon</p>
+  <p><strong>Account Holder:</strong> K G Shalini Sithumini</p>
+  <p><strong>Account Number:</strong> 0094699528</p>
+  <p><strong>Branch:</strong> Ginigathhena</p>
+
+  <p style="color:#1769aa;">
+    Please transfer the order total to the above account.
+  </p>
+
+</div>
+
+<!-- PAYMENT SLIP UPLOAD -->
+<div class="full" id="paymentSlipField" style="display:none;">
+
+  <label for="paymentSlip">Upload Bank Transfer Receipt | බැංකු ගෙවීමේ රිසිට්පත උඩුගත කරන්න</label>
+
+  <input
+    type="file"
+    id="paymentSlip"
+    accept=".jpg,.jpeg,.png,.webp,.pdf"
+  >
+
+  <small>
+    Please upload your payment receipt before submitting your order.
+    Accepted formats: JPG, PNG, WEBP or PDF. Maximum size: 5 MB.
+  </small>
+
+</div>
+</div>
+    <button class="main-btn" id="submitBtn" onclick="placeOrder()" style="margin-top:18px;">
+      Confirm & Place Order | ඇණවුම තහවුරු කරන්න
+    </button>
+</section>
+  </div>
+</div>
+
+<footer>
+  💙 Thank you for shopping with Sithu Baby Corner | Sithu Baby Corner සමඟ මිලදී ගැනීම පිළිබඳව ස්තුතියි 💙
+</footer>
+
+<script>
+  let allProducts = [];
+  let allCategories = [];
+  let allPackages = [];
+  let currentCategoryCode = null;
+  let currentPackageCode = null;
+  let currentProductView = 'home';
+  const selected = {};
+
+  function money(value) {
+    return 'Rs. ' + Number(value).toLocaleString('en-LK', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+  }
+
+  // Accept normal Google Drive sharing links pasted into any image URL cell.
+  // Convert them to a browser-friendly thumbnail URL only when displaying the image.
+  function normalizeImageUrl(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+
+    try {
+      const url = new URL(raw);
+      const host = url.hostname.toLowerCase();
+      const isGoogleDrive = host === 'drive.google.com' || host === 'www.drive.google.com';
+      if (!isGoogleDrive) return raw;
+
+      let fileId = '';
+      const pathMatch = url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (pathMatch) fileId = pathMatch[1];
+      if (!fileId) fileId = url.searchParams.get('id') || '';
+
+      if (!fileId) return raw;
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w1000';
+    } catch (error) {
+      return raw;
+    }
+  }
+
+
+  async function sbcApiRequest(path, options = {}) {
+    const response = await fetch('/api/' + path, {
+      method: options.method || 'GET',
+      headers: options.body ? { 'Content-Type': 'application/json' } : undefined,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      cache: 'no-store'
+    });
+
+    let result;
+    try {
+      result = await response.json();
+    } catch (error) {
+      throw new Error('The server returned an unreadable response. Please try again.');
+    }
+
+    if (!response.ok || !result || result.success !== true) {
+      throw new Error((result && result.error) || 'Unable to connect to the shop server.');
+    }
+
+    return result.data;
+  }
+
+  async function loadPackages() {
+    try {
+      allPackages = await sbcApiRequest('packages') || [];
+      document.getElementById('packageStatus').textContent = '';
+      renderPackages();
+    } catch (error) {
+      document.getElementById('packageStatus').textContent =
+        'Unable to load packages: ' + (error.message || error);
+    }
+  }
+
+  function renderPackages() {
+    const container = document.getElementById('packages');
+    container.innerHTML = allPackages.map(pkg => {
+      const code = escapeHTML(pkg.code);
+      const name = escapeHTML(pkg.name);
+      const image = pkg.image ? escapeHTML(normalizeImageUrl(pkg.image)) : '';
+      const imageHTML = image
+        ? `<img class="package-square-image" src="${image}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;package-square-placeholder&quot;>🎁🧸</div>'">`
+        : '<div class="package-square-placeholder">🎁🧸</div>';
+      const priceText = Number(pkg.price) > 0 ? money(pkg.price) : 'Price not set | මිල ඇතුළත් කර නැත';
+
+      return `
+        <button class="package-card" type="button" onclick="openPackage('${code}')" style="text-align:left;cursor:pointer;width:100%;">
+          <div class="package-cover-frame">
+            ${imageHTML}
+            <span class="category-code-badge">${code}</span>
+          </div>
+          <div class="package-body">
+            <div class="package-title">${name}</div>
+            <div class="package-price">${priceText}</div>
+            <div class="package-actions">
+              <span class="package-primary" style="display:block;text-align:center;">View Package | පැකේජය බලන්න</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openPackage(code) {
+    const pkg = allPackages.find(item => item.code === code);
+    if (!pkg) return;
+
+    currentPackageCode = code;
+    currentCategoryCode = null;
+    document.getElementById('packagesPanel').style.display = 'none';
+    document.getElementById('categoriesPanel').style.display = 'none';
+    document.getElementById('packageDetailPanel').style.display = 'block';
+    document.getElementById('packageItemPanel').style.display = 'none';
+    document.getElementById('productsPanel').style.display = 'none';
+
+    document.getElementById('packageDetailTitle').textContent = pkg.name + ' | Package Details';
+    document.getElementById('packageDetailSubtitle').textContent =
+      'Choose the complete discounted package or buy selected items individually. | වට්ටම් සහිත සම්පූර්ණ පැකේජය හෝ තනි භාණ්ඩ තෝරන්න.';
+
+    const hasPackagePrice = Number(pkg.price) > 0;
+    const savings = Number(pkg.regularTotal || 0) - Number(pkg.price || 0);
+    document.getElementById('packageOffer').innerHTML = `
+      <div class="package-offer">
+        <div>
+          <div class="package-title">${escapeHTML(pkg.name)} | Complete Package</div>
+          <div class="package-offer-price">${hasPackagePrice ? money(pkg.price) : 'Package price not set | පැකේජ මිල ඇතුළත් කර නැත'}</div>
+          <div class="package-offer-note">${hasPackagePrice
+            ? (savings > 0 ? 'You save | ඔබ ඉතිරි කරන්නේ: ' + money(savings) : 'Special package price | විශේෂ පැකේජ මිල')
+            : 'Please add the discounted selling price in Packages sheet, column D. | Packages පත්‍රයේ D තීරුවට වට්ටම් සහිත මිල ඇතුළත් කරන්න.'}</div>
+          <div class="package-offer-note">Regular individual total | තනි භාණ්ඩවල එකතුව: ${money(pkg.regularTotal || 0)}</div>
+        </div>
+        <button type="button" onclick="addCompletePackage('${escapeHTML(pkg.code)}')" ${hasPackagePrice ? '' : 'disabled'}>
+          ✓ Select Complete Package | සම්පූර්ණ පැකේජය තෝරන්න
+        </button>
+      </div>`;
+
+    const itemsHTML = (pkg.items || []).map(item => {
+      const product = allProducts.find(p => String(p.code).trim() === String(item.code).trim());
+      const imageUrl = product && product.image ? escapeHTML(normalizeImageUrl(product.image)) : '';
+      const imageHTML = imageUrl
+        ? `<img class="package-included-thumb" src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;package-included-thumb-placeholder&quot;>🧸</div>'">`
+        : '<div class="package-included-thumb-placeholder">🧸</div>';
+      const includedQty = Math.max(1, Number(item.quantity || 1));
+      return `
+        <div class="package-included-row">
+          ${imageHTML}
+          <div class="package-included-info">
+            <div class="package-included-name">${escapeHTML(item.name)}</div>
+            <small class="package-included-code">${escapeHTML(item.code)}</small>
+            <span class="package-included-qty">Included Qty: ${String(includedQty).padStart(2, '0')} | ඇතුළත් ප්‍රමාණය</span>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('packageDetail').innerHTML = `
+      <div class="package-included-list">
+        ${itemsHTML}
+      </div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function openPackageIndividualItems(packageCode) {
+    const pkg = allPackages.find(item => item.code === packageCode);
+    if (!pkg) return;
+    currentPackageCode = packageCode;
+    document.getElementById('packageDetailPanel').style.display = 'none';
+    document.getElementById('packageItemPanel').style.display = 'block';
+    document.getElementById('packageItemTitle').textContent = 'Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න';
+    document.getElementById('packageItemSubtitle').textContent = pkg.name + ' — Select items, prices and quantities. | භාණ්ඩ, මිල සහ ප්‍රමාණ තෝරන්න.';
+
+    const html = (pkg.items || []).map(item => {
+      const checked = Object.prototype.hasOwnProperty.call(selected, item.code);
+      const qty = checked ? Number(selected[item.code]) : 1;
+      // Package item details are matched to the main Products list for their image URL.
+      const product = allProducts.find(p => String(p.code).trim() === String(item.code).trim());
+      const imageUrl = (product && product.image) ? escapeHTML(normalizeImageUrl(product.image)) : '';
+      const imageHTML = imageUrl
+        ? `<img class="individual-product-thumb" src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
+        : '<div class="individual-product-thumb-placeholder">🧸</div>';
+      return `
+        <div class="individual-product-row">
+          <input type="checkbox" data-package-item-code="${escapeHTML(item.code)}" ${checked ? 'checked' : ''}
+            aria-label="Select ${escapeHTML(item.name)}"
+            onchange="togglePackageItemSelection('${escapeHTML(item.code)}', this.checked)">
+          ${imageHTML}
+          <div class="individual-product-details">
+            <div class="individual-product-name">${escapeHTML(item.name)}</div>
+            <small>${escapeHTML(item.code)}</small>
+            <div class="individual-product-price">${money(item.price)}</div>
+            <div class="individual-product-qty">
+              <label for="pkgqty_${escapeHTML(item.code)}">Qty | ප්‍රමාණය</label>
+              <input id="pkgqty_${escapeHTML(item.code)}" type="number" min="1" max="1000" step="1"
+                value="${qty}" ${checked ? '' : 'disabled'}
+                onchange="changeQuantity('${escapeHTML(item.code)}', this.value)">
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('packageItemDetail').innerHTML = `
+      <div class="individual-product-list">${html || '<p>No items available.</p>'}</div>
+      <p class="status-text">Tick the items you want. Your selected items and total will appear on the Home page. | ඔබට අවශ්‍ය භාණ්ඩ සලකුණු කරන්න. තෝරාගත් භාණ්ඩ සහ මුළු මුදල මුල් පිටුවේ පෙන්වනු ඇත.</p>`;
+    updatePackageBulkButton();
+    window.scrollTo(0, 0);
+  }
+
+  function updatePackageBulkButton() {
+    const pkg = allPackages.find(item => item.code === currentPackageCode);
+    const items = (pkg && pkg.items) ? pkg.items : [];
+    const allSelected = items.length > 0 && items.every(item => Object.prototype.hasOwnProperty.call(selected, item.code));
+    const button = document.getElementById('packageBulkSelectBtn');
+    if (button) button.textContent = allSelected
+      ? 'Deselect All | සියල්ල ඉවත් කරන්න'
+      : 'Select All | සියල්ල තෝරන්න';
+  }
+
+  function toggleAllPackageItems() {
+    const pkg = allPackages.find(item => item.code === currentPackageCode);
+    const items = (pkg && pkg.items) ? pkg.items : [];
+    if (!items.length) return;
+    const allSelected = items.every(item => Object.prototype.hasOwnProperty.call(selected, item.code));
+    items.forEach(item => {
+      const checkbox = document.querySelector(`#packageItemDetail input[data-package-item-code="${item.code}"]`);
+      if (allSelected) {
+        delete selected[item.code];
+        if (checkbox) checkbox.checked = false;
+      } else {
+        selected[item.code] = Math.max(1, Number(selected[item.code]) || 1);
+        if (checkbox) checkbox.checked = true;
+      }
+      const qtyInput = document.getElementById('pkgqty_' + item.code);
+      if (qtyInput) {
+        qtyInput.disabled = allSelected;
+        if (!allSelected) qtyInput.value = selected[item.code];
+      }
+    });
+    updatePackageBulkButton();
+    renderSelected();
+  }
+
+  function togglePackageItemSelection(code, checked) {
+    const qtyInput = document.getElementById('pkgqty_' + code);
+    if (checked) {
+      selected[code] = Math.max(1, Number(selected[code]) || 1);
+      if (qtyInput) { qtyInput.disabled = false; qtyInput.value = selected[code]; }
+    } else {
+      delete selected[code];
+      if (qtyInput) qtyInput.disabled = true;
+    }
+    renderSelected();
+  }
+
+  function backToPackage() {
+    document.getElementById('packageItemPanel').style.display = 'none';
+    document.getElementById('packageDetailPanel').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function addCompletePackage(code) {
+    const pkg = allPackages.find(item => item.code === code);
+    if (!pkg || !(Number(pkg.price) > 0)) return;
+    const key = 'PKG:' + code;
+    selected[key] = (Number(selected[key]) || 0) + 1;
+    renderSelected();
+    showMessage(pkg.name + ' added as a complete package. | සම්පූර්ණ පැකේජය එක් කරන ලදී.', false);
+  }
+
+  async function loadCategories() {
+    try {
+      allCategories = await sbcApiRequest('categories') || [];
+      document.getElementById('categoryStatus').textContent = '';
+      renderCategories();
+    } catch (error) {
+      document.getElementById('categoryStatus').textContent =
+        'Unable to load categories: ' + (error.message || error);
+    }
+  }
+
+  function renderCategories() {
+    const container = document.getElementById('categories');
+    if (!allCategories.length) {
+      container.innerHTML = '';
+      return;
+    }
+
+    container.innerHTML = allCategories.map(category => {
+      const code = escapeHTML(category.code);
+      const english = escapeHTML(category.nameEnglish || '');
+      const sinhala = escapeHTML(category.nameSinhala || '');
+      const image = category.image ? escapeHTML(normalizeImageUrl(category.image)) : '';
+      const imageHTML = image
+        ? `<img class="category-square-image" src="${image}" alt="${english}" loading="lazy" onerror="this.outerHTML='<div class=&quot;category-square-placeholder&quot;>🧸</div>'">`
+        : '<div class="category-square-placeholder">🧸</div>';
+
+      return `
+        <button class="category-card" type="button" onclick="openCategory('${code}')">
+          <div class="category-cover-frame">
+            ${imageHTML}
+            <span class="category-code-badge">${code}</span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-name-en">${english}</div>
+            <div class="category-name-si">${sinhala}</div>
+            <span class="category-view-button">View Category | කාණ්ඩය බලන්න</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openCategory(code) {
+    const category = allCategories.find(item => item.code === code);
+    if (!category) return;
+
+    currentCategoryCode = code;
+    currentProductView = 'category';
+    currentPackageCode = null;
+    document.getElementById('packagesPanel').style.display = 'none';
+    document.getElementById('categoriesPanel').style.display = 'none';
+    document.getElementById('packageDetailPanel').style.display = 'none';
+    document.getElementById('packageItemPanel').style.display = 'none';
+    document.getElementById('productsPanel').style.display = 'block';
+    document.getElementById('currentCategoryTitle').textContent =
+      (category.nameEnglish || '') + ' | ' + (category.nameSinhala || '');
+    document.getElementById('currentCategorySubtitle').textContent =
+      'Select the products you wish to purchase. | ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.';
+    document.getElementById('search').value = '';
+    renderProducts();
+    window.scrollTo(0, 0);
+  }
+
+  function openAllProducts() {
+    currentCategoryCode = null;
+    currentProductView = 'all';
+    currentPackageCode = null;
+    document.getElementById('packagesPanel').style.display = 'none';
+    document.getElementById('categoriesPanel').style.display = 'none';
+    document.getElementById('packageDetailPanel').style.display = 'none';
+    document.getElementById('packageItemPanel').style.display = 'none';
+    document.getElementById('productsPanel').style.display = 'block';
+    document.getElementById('currentCategoryTitle').textContent =
+      'All Products | සියලුම භාණ්ඩ';
+    document.getElementById('currentCategorySubtitle').textContent =
+      'Browse and select products from all categories in one place. | සියලුම කාණ්ඩවලින් ඔබට අවශ්‍ය භාණ්ඩ තෝරන්න.';
+    document.getElementById('search').value = '';
+    renderProducts();
+    window.scrollTo(0, 0);
+  }
+
+  function backToHome() {
+    currentCategoryCode = null;
+    currentProductView = 'home';
+    currentPackageCode = null;
+    document.getElementById('productsPanel').style.display = 'none';
+    document.getElementById('packageDetailPanel').style.display = 'none';
+    document.getElementById('packageItemPanel').style.display = 'none';
+    document.getElementById('packagesPanel').style.display = 'block';
+    document.getElementById('categoriesPanel').style.display = 'block';
+    document.getElementById('search').value = '';
+    renderSelected();
+    window.scrollTo(0, 0);
+  }
+
+  async function loadProducts() {
+    try {
+      allProducts = await sbcApiRequest('products') || [];
+      document.getElementById('productStatus').textContent =
+        allProducts.length
+          ? allProducts.length + ' active products loaded'
+          : 'No active products found.';
+      if (currentCategoryCode || currentProductView === 'all') renderProducts();
+    } catch (error) {
+      document.getElementById('productStatus').textContent =
+        'Unable to load products: ' + (error.message || error);
+    }
+  }
+
+  function renderProducts() {
+    const search = document.getElementById('search').value.toLowerCase().trim();
+    const container = document.getElementById('products');
+
+    const categoryProducts = currentProductView === 'all'
+      ? allProducts.slice()
+      : allProducts.filter(p =>
+          String(p.category).trim().toUpperCase() ===
+          String(currentCategoryCode || '').trim().toUpperCase()
+        );
+
+    const filtered = categoryProducts.filter(p =>
+      (p.code + ' ' + p.name + ' ' + p.category)
+        .toLowerCase().includes(search)
+    );
+
+    document.getElementById('productStatus').textContent =
+      filtered.length
+        ? filtered.length + ' products shown | භාණ්ඩ ' + filtered.length + 'ක්'
+        : '';
+
+    if (!filtered.length) {
+      container.innerHTML = search
+        ? '<p>No matching products found. | ගැළපෙන භාණ්ඩ හමු නොවීය.</p>'
+        : '';
+      updateProductsBulkButton(filtered);
+      return;
+    }
+
+    const html = filtered.map(p => {
+      const code = escapeHTML(p.code);
+      const name = escapeHTML(p.name);
+      const imageUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
+      const checked = Object.prototype.hasOwnProperty.call(selected, p.code);
+      const qty = checked ? Math.max(1, Number(selected[p.code]) || 1) : 1;
+      const imageHTML = imageUrl
+        ? `<img class="individual-product-thumb" src="${imageUrl}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
+        : '<div class="individual-product-thumb-placeholder">🧸</div>';
+
+      return `
+        <div class="individual-product-row">
+          <input type="checkbox" data-category-product-code="${code}" ${checked ? 'checked' : ''}
+            aria-label="Select ${name}"
+            onchange="toggleCategoryProductSelection('${code}', this.checked)">
+          ${imageHTML}
+          <div class="individual-product-details">
+            <div class="individual-product-name">${name}</div>
+            <small>${code}</small>
+            <div class="individual-product-price">${money(p.price)}</div>
+            <div class="individual-product-qty">
+              <label for="catqty_${code}">Qty | ප්‍රමාණය</label>
+              <input id="catqty_${code}" type="number" min="1" max="1000" step="1"
+                value="${qty}" ${checked ? '' : 'disabled'}
+                onchange="changeQuantity('${code}', this.value)">
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    container.innerHTML = `<div class="individual-product-list">${html || '<p>No products available.</p>'}</div>`;
+    updateProductsBulkButton(filtered);
+  }
+
+  function toggleCategoryProductSelection(code, checked) {
+    const qtyInput = document.getElementById('catqty_' + code);
+    if (checked) {
+      selected[code] = Math.max(1, Number(selected[code]) || 1);
+      if (qtyInput) { qtyInput.disabled = false; qtyInput.value = selected[code]; }
+    } else {
+      delete selected[code];
+      if (qtyInput) qtyInput.disabled = true;
+    }
+    renderProducts();
+    renderSelected();
+  }
+
+  function updateProductsBulkButton(visibleProducts) {
+    const button = document.getElementById('productsBulkSelectBtn');
+    if (!button) return;
+    const items = visibleProducts || [];
+    const allSelected = items.length > 0 && items.every(product => Boolean(selected[product.code]));
+    button.disabled = items.length === 0;
+    button.textContent = allSelected
+      ? 'Deselect All | සියල්ල ඉවත් කරන්න'
+      : 'Select All | සියල්ල තෝරන්න';
+  }
+
+  function toggleAllVisibleProducts() {
+    const search = document.getElementById('search').value.toLowerCase().trim();
+    const categoryProducts = currentProductView === 'all'
+      ? allProducts.slice()
+      : allProducts.filter(p => String(p.category).trim().toUpperCase() === String(currentCategoryCode || '').trim().toUpperCase());
+    const visible = categoryProducts.filter(p => (p.code + ' ' + p.name + ' ' + p.category).toLowerCase().includes(search));
+    if (!visible.length) return;
+    const allSelected = visible.every(product => Boolean(selected[product.code]));
+    visible.forEach(product => {
+      if (allSelected) delete selected[product.code];
+      else if (!selected[product.code]) selected[product.code] = 1;
+    });
+    renderProducts();
+    renderSelected();
+  }
+
+  function toggleProduct(code) {
+    if (selected[code]) {
+      delete selected[code];
+    } else {
+      selected[code] = 1;
+    }
+
+    renderProducts();
+    renderSelected();
+  }
+
+  function changeQuantity(code, value) {
+    const quantity = Number(value);
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      selected[code] = 1;
+    } else {
+      selected[code] = Math.min(quantity, 1000);
+    }
+
+    renderSelected();
+  }
+
+  function adjustSelectedQuantity(code, delta) {
+    const current = Number(selected[code]) || 1;
+    const next = Math.max(1, Math.min(1000, current + Number(delta || 0)));
+    selected[code] = next;
+    renderProducts();
+    renderSelected();
+  }
+
+  function renderSelected() {
+    const container = document.getElementById('selectedList');
+    const codes = Object.keys(selected);
+    document.getElementById('cartPanel').style.display = codes.length ? 'block' : 'none';
+    document.getElementById('customerPanel').style.display = codes.length ? 'block' : 'none';
+
+    if (!codes.length) {
+      container.textContent = 'No products or packages selected yet.';
+    } else {
+      container.innerHTML = `
+        <div class="selected-list">
+          ${codes.map(key => {
+            const quantity = Number(selected[key]) || 1;
+            if (key.indexOf('PKG:') === 0) {
+              const packageCode = key.substring(4);
+              const pkg = allPackages.find(x => x.code === packageCode);
+              if (!pkg) return '';
+              const lineTotal = Number(pkg.price) * quantity;
+              const packagePhotoUrl = pkg.image ? escapeHTML(normalizeImageUrl(pkg.image)) : '';
+              const packagePhotoHTML = packagePhotoUrl
+                ? `<img class="selected-product-photo" src="${packagePhotoUrl}" alt="${escapeHTML(pkg.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🎁</div>'">`
+                : '<div class="selected-product-photo-placeholder">🎁</div>';
+              return `
+                <div class="selected-product-row selected-package-row">
+                  ${packagePhotoHTML}
+                  <div class="selected-product-info">
+                    <div class="selected-product-name">${escapeHTML(pkg.code)} | ${escapeHTML(pkg.name)} | Complete Package</div>
+                    <div class="selected-product-unit-price">${money(pkg.price)} per package</div>
+                  </div>
+                  <div class="selected-product-actions">
+                    <div class="selected-qty-control">
+                      <button type="button" class="selected-qty-btn" aria-label="Decrease package quantity" onclick="adjustSelectedQuantity('${escapeHTML(key)}', -1)">−</button>
+                      <span class="selected-qty-value">${quantity}</span>
+                      <button type="button" class="selected-qty-btn" aria-label="Increase package quantity" onclick="adjustSelectedQuantity('${escapeHTML(key)}', 1)">+</button>
+                    </div>
+                    <div class="selected-line-total">Total Package: ${money(lineTotal)}</div>
+                    <button type="button" class="selected-remove-btn" onclick="toggleProduct('${escapeHTML(key)}')">Remove | ඉවත් කරන්න</button>
+                  </div>
+                </div>`;
+            }
+            const p = allProducts.find(x => x.code === key);
+            if (!p) return '';
+            const photoUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
+            const photoHTML = photoUrl
+              ? `<img class="selected-product-photo" src="${photoUrl}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🧸</div>'">`
+              : '<div class="selected-product-photo-placeholder">🧸</div>';
+            return `
+              <div class="selected-product-row">
+                ${photoHTML}
+                <div class="selected-product-info">
+                  <div class="selected-product-name">${escapeHTML(p.code)} | ${escapeHTML(p.name)}</div>
+                  <div class="selected-product-unit-price">${money(p.price)} each</div>
+                </div>
+                <div class="selected-product-actions">
+                  <div class="selected-qty-control">
+                    <button type="button" class="selected-qty-btn" aria-label="Decrease quantity" onclick="adjustSelectedQuantity('${escapeHTML(p.code)}', -1)">−</button>
+                    <span class="selected-qty-value">${quantity}</span>
+                    <button type="button" class="selected-qty-btn" aria-label="Increase quantity" onclick="adjustSelectedQuantity('${escapeHTML(p.code)}', 1)">+</button>
+                  </div>
+                  <div class="selected-line-total">${money(p.price * quantity)}</div>
+                  <button type="button" class="selected-remove-btn" onclick="toggleProduct('${escapeHTML(p.code)}')">Remove | ඉවත් කරන්න</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    let total = 0;
+    let qty = 0;
+    codes.forEach(key => {
+      const quantity = Number(selected[key]) || 0;
+      if (key.indexOf('PKG:') === 0) {
+        const pkg = allPackages.find(x => x.code === key.substring(4));
+        if (pkg) {
+          total += (Number(pkg.price) || 0) * quantity;
+          qty += (pkg.items || []).reduce((sum, item) => sum + Number(item.quantity || 1), 0) * quantity;
+        }
+      } else {
+        const p = allProducts.find(x => x.code === key);
+        if (p) {
+          total += p.price * quantity;
+          qty += quantity;
+        }
+      }
+    });
+    document.getElementById('totalQty').textContent = qty;
+    document.getElementById('grandTotal').textContent = money(total);
+
+    const summaryHTML = codes.length
+      ? '<div class="panel" style="margin-top:16px;background:#f7fbff;"><h3>Selected Items & Total | තෝරාගත් භාණ්ඩ සහ එකතුව</h3>' +
+        container.innerHTML + '<p><strong>Grand Total | මුළු එකතුව: ' + money(total) + '</strong></p></div>'
+      : '';
+    const detailSummary = document.getElementById('packageDetailSelectionSummary');
+    const itemSummary = document.getElementById('packageItemSelectionSummary');
+    if (detailSummary) detailSummary.innerHTML = summaryHTML;
+    if (itemSummary) itemSummary.innerHTML = summaryHTML;
+  }
+
+  function showMessage(message, isError) {
+    const box = document.getElementById('message');
+    box.style.display = 'block';
+    box.className = isError ? 'message error' : 'message';
+    box.textContent = message;
+  }
+
+function placeOrder() {
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const delivery = document.getElementById('delivery').value;
+  const paymentMethod = document.getElementById('paymentMethod').value;
+
+  const slipInput = document.getElementById('paymentSlip');
+  const slipFile = slipInput.files[0];
+
+  if (!name || !phone || !address || !delivery || !paymentMethod) {
+    showMessage('Please complete all customer information and select a payment method.', true);
+    return;
+  }
+
+  const items = Object.keys(selected).map(key => ({
+    type: key.indexOf('PKG:') === 0 ? 'package' : 'product',
+    code: key.indexOf('PKG:') === 0 ? key.substring(4) : key,
+    quantity: selected[key]
+  }));
+
+  if (!items.length) {
+    showMessage('Please select at least one product.', true);
+    return;
+  }
+
+  const isBankTransfer = paymentMethod === 'Bank Transfer';
+
+  if (isBankTransfer && !slipFile) {
+    showMessage('Please upload your bank transfer receipt.', true);
+    return;
+  }
+
+  if (isBankTransfer) {
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'application/pdf'
+    ];
+
+    if (!allowedTypes.includes(slipFile.type.toLowerCase())) {
+      showMessage('Please upload a JPG, PNG, WEBP or PDF file.', true);
+      return;
+    }
+
+    if (slipFile.size > 5 * 1024 * 1024) {
+      showMessage('Payment slip must be 5 MB or smaller.', true);
+      return;
+    }
+  }
+
+  const orderData = {
+    customer: { name, phone, address, delivery, paymentMethod },
+    items: items
+  };
+
+  const button = document.getElementById('submitBtn');
+  button.disabled = true;
+  button.textContent = 'Submitting Order...';
+
+  document.getElementById('message').style.display = 'none';
+
+  function completeOrder(result, receiptUploaded) {
+    button.textContent = 'Order Submitted Successfully';
+
+    const orderLines = items.map(item => {
+      if (item.type === 'package') {
+        const pkg = allPackages.find(x => x.code === item.code);
+        return pkg ? pkg.name + ' (Complete Package) x ' + item.quantity + ' = ' +
+          money(Number(pkg.price) * item.quantity) : '';
+      }
+      const p = allProducts.find(x => x.code === item.code);
+      return p ? p.name + ' (' + p.code + ') x ' + item.quantity + ' = ' +
+        money(p.price * item.quantity) : '';
+    }).filter(Boolean);
+
+    const orderMessage =
+      'Hello Sithu Baby Corner!\n\n' +
+      'I have placed an order.\n\n' +
+      'Order ID: ' + result.orderId + '\n' +
+      'Customer: ' + name + '\n' +
+      'WhatsApp: ' + phone + '\n\n' +
+      'ORDER DETAILS:\n' +
+      orderLines.join('\n') + '\n\n' +
+      'Grand Total: ' + money(result.total) + '\n\n' +
+      'Delivery Method: ' + delivery + '\n' +
+      'Payment Method: ' + paymentMethod + '\n' +
+      (isBankTransfer
+        ? 'Payment Receipt: ' +
+          (receiptUploaded ? 'Uploaded successfully' : 'Upload failed - please send separately') +
+          '\n'
+        : '') +
+      'Delivery Address: ' + address + '\n\n' +
+      'Thank you!';
+
+    const whatsappNumber = '94767499056';
+
+    const whatsappLink =
+      'https://wa.me/' + whatsappNumber +
+      '?text=' + encodeURIComponent(orderMessage);
+
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    whatsappBtn.href = whatsappLink;
+    whatsappBtn.style.display = 'block';
+
+    Object.keys(selected).forEach(code => delete selected[code]);
+    renderProducts();
+    renderSelected();
+
+    if (isBankTransfer && !receiptUploaded) {
+      showMessage(
+        'Your order was saved, but receipt upload failed. Order ID: ' +
+        result.orderId +
+        '. Please contact us through WhatsApp and send your receipt. Do not submit this order again.',
+        true
+      );
+    } else {
+      showMessage(
+        'Thank you! Your order has been saved successfully. Order ID: ' +
+        result.orderId,
+        false
+      );
+    }
+  }
+
+  async function sendOrder(fileData) {
+    try {
+      const result = await sbcApiRequest('submitorder', {
+        method: 'POST',
+        body: { orderData: orderData }
+      });
+
+      if (!isBankTransfer) {
+        completeOrder(result, true);
+        return;
+      }
+
+      button.textContent = 'Uploading Payment Receipt...';
+      try {
+        await sbcApiRequest('uploadpaymentslip', {
+          method: 'POST',
+          body: { fileData: fileData, orderId: result.orderId }
+        });
+        completeOrder(result, true);
+      } catch (uploadError) {
+        completeOrder(result, false);
+      }
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = 'Confirm & Place Order';
+      showMessage(error.message || 'Order submission failed.', true);
+    }
+  }
+
+  if (isBankTransfer) {
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const fileData = {
+        name: slipFile.name,
+        mimeType: slipFile.type,
+        data: event.target.result
+      };
+
+      sendOrder(fileData);
+    };
+
+    reader.onerror = function() {
+      button.disabled = false;
+      button.textContent = 'Confirm & Place Order';
+      showMessage('Unable to read the payment receipt. Please try again.', true);
+    };
+
+    reader.readAsDataURL(slipFile);
+
+  } else {
+    sendOrder(null);
+  }
+}
+
+
+// Show bank details only when Bank Transfer is selected
+document.getElementById('paymentMethod').addEventListener('change', function () {
+
+  const isBankTransfer = this.value === 'Bank Transfer';
+
+  document.getElementById('bankTransferDetails').style.display =
+    isBankTransfer ? 'block' : 'none';
+
+  document.getElementById('paymentSlipField').style.display =
+    isBankTransfer ? 'block' : 'none';
+
+});
+
+loadPackages();
+loadCategories();
+loadProducts();
+renderSelected();
+
+</script>
+
+</body>
+</html>
