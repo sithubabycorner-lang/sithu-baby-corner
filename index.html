@@ -1013,7 +1013,10 @@
 
     <div class="message" id="message"></div>
 
-    
+  </section>
+  <section class="panel" id="orderConfirmation" style="display:none;border:2px solid #16845a;">
+    <h2>✅ Order Confirmation | ඇණවුම තහවුරු කිරීම</h2>
+    <div id="orderConfirmationDetails"></div>
   </section>
   <a id="whatsappBtn"
      class="whatsapp-btn"
@@ -1642,6 +1645,11 @@
   function renderSelected() {
     const container = document.getElementById('selectedList');
     const codes = Object.keys(selected);
+    if (codes.length) {
+      document.getElementById('orderConfirmation').style.display = 'none';
+      document.getElementById('whatsappBtn').style.display = 'none';
+      document.getElementById('whatsappBtn').removeAttribute('href');
+    }
     document.getElementById('cartPanel').style.display = codes.length ? 'block' : 'none';
     document.getElementById('customerPanel').style.display = codes.length ? 'block' : 'none';
 
@@ -1803,15 +1811,6 @@ function placeOrder() {
 
   const button = document.getElementById('submitBtn');
 
-  // Pre-open a tab during the customer's click so the browser is more likely
-  // to allow WhatsApp to open automatically after the order is saved.
-  let whatsappWindow = null;
-  try {
-    whatsappWindow = window.open('about:blank', '_blank');
-  } catch (openError) {
-    whatsappWindow = null;
-  }
-
   button.disabled = true;
   button.textContent = 'Submitting Order...';
 
@@ -1862,14 +1861,27 @@ function placeOrder() {
     whatsappBtn.style.display = 'none';
     whatsappBtn.removeAttribute('href');
 
-    // The order has been saved. Open the prepared WhatsApp message.
-    // Show the fallback button only if the browser could not open WhatsApp.
-    if (whatsappWindow && !whatsappWindow.closed) {
-      whatsappWindow.location.href = whatsappLink;
-    } else {
-      whatsappBtn.href = whatsappLink;
-      whatsappBtn.style.display = 'block';
-    }
+    // Show the confirmation report first. The customer opens WhatsApp
+    // only when they deliberately tap the WhatsApp button.
+    const confirmation = document.getElementById('orderConfirmation');
+    const confirmationDetails = document.getElementById('orderConfirmationDetails');
+    confirmationDetails.innerHTML =
+      '<p><strong>Order ID | ඇණවුම් අංකය:</strong> ' + escapeHTML(result.orderId) + '</p>' +
+      '<p><strong>Customer | පාරිභෝගිකයා:</strong> ' + escapeHTML(name) + '</p>' +
+      '<p><strong>WhatsApp:</strong> ' + escapeHTML(phone) + '</p>' +
+      '<h3>Order Summary | ඇණවුම් සාරාංශය</h3>' +
+      '<ul>' + orderLines.map(line => '<li>' + escapeHTML(line) + '</li>').join('') + '</ul>' +
+      '<p><strong>Grand Total | මුළු එකතුව: ' + money(result.total) + '</strong></p>' +
+      '<p><strong>Delivery Method | බෙදාහැරීමේ ක්‍රමය:</strong> ' + escapeHTML(delivery) + '</p>' +
+      '<p><strong>Payment Method | ගෙවීමේ ක්‍රමය:</strong> ' + escapeHTML(paymentMethod) + '</p>' +
+      (isBankTransfer ? '<p><strong>Payment Receipt | ගෙවීම් රිසිට්පත:</strong> ' +
+        (receiptUploaded ? 'Uploaded successfully | සාර්ථකව උඩුගත කරන ලදී' :
+          'Upload failed - please send separately | උඩුගත කිරීම අසාර්ථකයි') + '</p>' : '') +
+      '<p><strong>Delivery Address | බෙදාහැරීමේ ලිපිනය:</strong> ' + escapeHTML(address) + '</p>' +
+      '<p>💙 Thank you for shopping with Sithu Baby Corner!</p>';
+    confirmation.style.display = 'block';
+    whatsappBtn.href = whatsappLink;
+    whatsappBtn.style.display = 'block';
 
     Object.keys(selected).forEach(code => delete selected[code]);
     renderProducts();
@@ -1919,9 +1931,6 @@ function placeOrder() {
         completeOrder(result, false);
       }
     } catch (error) {
-      if (whatsappWindow && !whatsappWindow.closed) {
-        whatsappWindow.close();
-      }
       button.disabled = false;
       button.textContent = 'Confirm & Place Order';
       showMessage(error.message || 'Order submission failed.', true);
