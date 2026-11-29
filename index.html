@@ -1147,6 +1147,19 @@
       z-index: 1;
     }
 
+    /* Keep the Individual Items background fixed to the viewport.
+       Adding or selecting more products must not enlarge or rescale the image. */
+    #productsPanel.sbc-section-photo-bg {
+      overflow: visible;
+    }
+    #productsPanel.sbc-section-photo-bg::before {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
     /* One shared background layer for the complete Special Baby Packages flow. */
     .sbc-package-background {
       position: relative;
