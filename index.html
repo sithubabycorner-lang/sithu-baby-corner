@@ -1192,117 +1192,140 @@
       box-shadow: 0 3px 12px rgba(48, 82, 116, .08);
     }
 
-    /* Individual product cards: photo and product name are the main focus. */
+    /* Compact individual-item picker: match the package included-items layout.
+       Keep the checkbox in its own easy-to-click area and keep photos small. */
     #products:has(.individual-product-list) .individual-product-list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       align-items: stretch;
     }
     #products .individual-product-row {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
+      display: grid;
+      grid-template-columns: 36px 68px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      min-height: 94px;
       padding: 10px;
-      border: 2px solid #e0eaf2;
-      border-radius: 15px;
-      background: linear-gradient(160deg, #ffffff 0%, #ffffff 72%, #f8fbff 100%);
-      box-shadow: 0 4px 13px rgba(44, 77, 108, .08);
-      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+      border: 1px solid #dce8f1;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #ffffff, #fbfdff);
+      box-shadow: 0 2px 8px rgba(44, 77, 108, .06);
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
     }
     #products .individual-product-row:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       border-color: #b8d6eb;
-      box-shadow: 0 8px 20px rgba(44, 77, 108, .13);
+      box-shadow: 0 5px 13px rgba(44, 77, 108, .10);
     }
-    #products .individual-product-row input[type=checkbox] {
-      position: absolute;
-      z-index: 2;
-      top: 17px;
-      left: 17px;
-      width: 22px;
-      height: 22px;
+    #products .individual-product-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      min-height: 68px;
       margin: 0;
+      padding: 4px;
+      cursor: pointer;
+    }
+    #products .individual-product-row input[type="checkbox"] {
+      display: block;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
       accent-color: #315b83;
       cursor: pointer;
+      flex: 0 0 auto;
     }
     #products .individual-product-thumb,
     #products .individual-product-thumb-placeholder {
       display: flex;
-      width: 100%;
-      height: auto;
+      width: 68px;
+      height: 68px;
       aspect-ratio: 1 / 1;
       object-fit: contain;
-      padding: 12px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #f0f8ff, #fff7fb);
+      padding: 4px;
       border: 1px solid #edf2f7;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f0f8ff, #fff7fb);
     }
     #products .individual-product-details {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
+      min-width: 0;
       width: 100%;
-      padding: 11px 3px 3px;
-      text-align: center;
+      padding: 0;
+      text-align: left;
     }
     #products .individual-product-name {
+      min-height: 0;
+      margin: 0 0 3px;
       color: #244f75;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 800;
-      line-height: 1.4;
-      min-height: 42px;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
     #products .individual-product-row small {
       color: #7a8e9f;
-      font-size: 11px;
+      font-size: 10px;
+      line-height: 1.25;
     }
     #products .individual-product-price {
+      margin: 5px 0 2px;
       color: #0879b5;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 800;
-      margin: 8px 0;
     }
     #products .individual-product-qty {
       width: 100%;
-      max-width: 150px;
-      margin-top: 8px;
+      max-width: 105px;
+      margin-top: 4px;
+    }
+    #products .individual-product-qty label {
+      margin: 0 0 3px;
+      color: #58758a;
+      font-size: 10px;
+      font-weight: 700;
     }
     #products .individual-product-qty input {
-      text-align: center;
+      padding: 6px 8px;
       border: 1px solid #d5e5f0;
+      border-radius: 7px;
       background: #fbfdff;
+      text-align: center;
+      font-size: 13px;
     }
-    #products .individual-product-row:has(input[type=checkbox]:checked) {
+    #products .individual-product-row:has(input[type="checkbox"]:checked) {
       border-color: #79bde8;
-      background: linear-gradient(160deg, #f2faff, #fff8fc);
-      box-shadow: 0 0 0 2px rgba(121,189,232,.13), 0 6px 16px rgba(44,77,108,.10);
+      background: linear-gradient(145deg, #f2faff, #fff8fc);
+      box-shadow: 0 0 0 2px rgba(121,189,232,.12), 0 4px 12px rgba(44,77,108,.08);
     }
     @media (max-width: 900px) {
       #products:has(.individual-product-list) .individual-product-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 600px) {
-      #categoriesPanel .categories { gap: 10px; padding: 0; }
-      #categoriesPanel .category-card .category-name-en { font-size: 14px; }
+    @media (max-width: 520px) {
       #products:has(.individual-product-list) .individual-product-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
-      #products .individual-product-row { padding: 8px; }
-      #products .individual-product-row input[type=checkbox] {
-        top: 13px;
-        left: 13px;
-        width: 20px;
-        height: 20px;
+      #products .individual-product-row {
+        grid-template-columns: 36px 64px minmax(0, 1fr);
+        min-height: 88px;
+        padding: 8px;
+        gap: 8px;
       }
       #products .individual-product-thumb,
-      #products .individual-product-thumb-placeholder { padding: 8px; }
-      #products .individual-product-name { font-size: 13px; min-height: 38px; }
-      #products .individual-product-price { font-size: 14px; }
+      #products .individual-product-thumb-placeholder {
+        width: 64px;
+        height: 64px;
+      }
+    }
+
     }
 
   </style>
@@ -2158,9 +2181,11 @@
 
       return `
         <div class="individual-product-row">
-          <input type="checkbox" data-category-product-code="${code}" ${checked ? 'checked' : ''}
-            aria-label="Select ${name}"
-            onchange="toggleCategoryProductSelection('${code}', this.checked)">
+          <label class="individual-product-check" aria-label="Select ${name}">
+            <input type="checkbox" data-category-product-code="${code}" ${checked ? 'checked' : ''}
+              aria-label="Select ${name}"
+              onchange="toggleCategoryProductSelection('${code}', this.checked)">
+          </label>
           ${imageHTML}
           <div class="individual-product-details">
             <div class="individual-product-name">${name}</div>
