@@ -1752,7 +1752,8 @@
       customerDetails: ['homeOrderArea', 'cartPanel', 'customerPanel', 'orderConfirmation']
     };
     Object.keys(groups).forEach(key => {
-      const setting = config[key] || {};
+      // Package Items share the Individual Items background settings from the Links sheet.
+      const setting = config[key === 'packageItems' ? 'individualItems' : key] || {};
       const paint = buildSectionBackgroundStyle(setting, { backgroundColor: '#FFFFFF' });
       groups[key].forEach(id => {
         const element = document.getElementById(id);
