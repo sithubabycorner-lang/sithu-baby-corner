@@ -1455,6 +1455,41 @@
     backgroundLayer.style.background = enabled ? backgroundPaint : '#DCEEFF';
   }
 
+  function buildSectionBackgroundStyle(setting, defaults = {}) {
+    const color = safeBackgroundColor(setting.backgroundColor, defaults.backgroundColor || '#FFFFFF');
+    const imageEnabled = setting.imageEnabled !== undefined
+      ? setting.imageEnabled !== false
+      : setting.enabled !== false;
+    const gradientColors = Array.isArray(setting.gradientColors)
+      ? setting.gradientColors.map(value => safeBackgroundColor(value, '')).filter(Boolean).slice(0, 4)
+      : [];
+    const gradientEnabled = setting.gradientEnabled === true && gradientColors.length >= 2;
+    const directionRaw = String(setting.gradientDirection || '110deg').trim();
+    const direction = /^(?:\\d{1,3}deg|to (?:top|bottom|left|right)(?: (?:top|bottom|left|right))?)$/i.test(directionRaw)
+      ? directionRaw : '110deg';
+    const basePaint = gradientEnabled
+      ? 'linear-gradient(' + direction + ', ' + gradientColors.join(', ') + ')'
+      : color;
+    let imageUrl = '';
+    if (imageEnabled && setting.imageUrl) {
+      try {
+        const parsed = new URL(normalizeImageUrl(String(setting.imageUrl).trim()), window.location.href);
+        if (parsed.protocol === 'https:') imageUrl = parsed.href;
+      } catch (error) {}
+    }
+    const opacity = Math.max(0, Math.min(100, Number(setting.opacity ?? 18))) / 100;
+    const overlay = Math.max(0, Math.min(100, Number(setting.overlay ?? 78))) / 100;
+    const imageStrength = opacity * (1 - overlay);
+    const tintAlpha = 1 - imageStrength;
+    const blur = Math.max(0, Math.min(30, Number(setting.blur) || 0));
+    return {
+      color, basePaint, imageUrl, blur,
+      imagePaint: imageUrl
+        ? 'linear-gradient(rgba(255,255,255,' + tintAlpha + '), rgba(255,255,255,' + tintAlpha + ')), url("' + imageUrl.replace(/["\\\\]/g, '') + '")'
+        : 'none'
+    };
+  }
+
   function applySectionBackgrounds(sectionSettings) {
     const config = sectionSettings || {};
     const groups = {
@@ -1464,35 +1499,43 @@
     };
     Object.keys(groups).forEach(key => {
       const setting = config[key] || {};
-      const enabled = setting.enabled !== false;
-      let imageUrl = '';
-      if (enabled && setting.imageUrl) {
-        try {
-          const parsed = new URL(normalizeImageUrl(String(setting.imageUrl).trim()), window.location.href);
-          if (parsed.protocol === 'https:') imageUrl = parsed.href;
-        } catch (error) {}
-      }
-      const blur = Math.max(0, Math.min(30, Number(setting.blur) || 0));
-      const opacity = Math.max(0, Math.min(100, Number(setting.opacity ?? 18))) / 100;
-      const overlay = Math.max(0, Math.min(100, Number(setting.overlay ?? 78))) / 100;
-      const color = safeBackgroundColor(setting.backgroundColor, '#FFFFFF');
+      const paint = buildSectionBackgroundStyle(setting, { backgroundColor: '#FFFFFF' });
       groups[key].forEach(id => {
         const element = document.getElementById(id);
         if (!element) return;
         element.classList.add('sbc-section-photo-bg');
-        const safeImageUrl = imageUrl.replace(/["\\\\]/g, '');
-        const effectiveImageStrength = opacity * (1 - overlay);
-        const whiteOverlay = 1 - effectiveImageStrength;
-        element.style.setProperty('--sbc-section-bg', color);
-        element.style.backgroundColor = color;
+        element.style.setProperty('--sbc-section-bg', paint.color);
+        element.style.backgroundColor = paint.color;
+        element.style.backgroundImage = paint.imageUrl ? paint.imagePaint : 'none';
         element.style.backgroundSize = 'cover';
         element.style.backgroundPosition = 'center';
         element.style.backgroundRepeat = 'no-repeat';
-        element.style.backgroundImage = imageUrl
-          ? 'linear-gradient(rgba(255,255,255,' + whiteOverlay + '), rgba(255,255,255,' + whiteOverlay + ')), url("' + safeImageUrl + '")'
-          : 'none';
+        if (!paint.imageUrl) element.style.background = paint.basePaint;
       });
     });
+  }
+
+  function applyCategoryBackground(category) {
+    const panel = document.getElementById('productsPanel');
+    if (!panel || !category) return;
+    const setting = {
+      imageUrl: category.backgroundImageUrl || '',
+      imageEnabled: category.backgroundImageEnabled !== false,
+      backgroundColor: category.backgroundColor || '#FFFFFF',
+      gradientEnabled: category.backgroundGradientEnabled === true,
+      gradientColors: category.backgroundGradientColors || [],
+      gradientDirection: category.backgroundGradientDirection || '110deg',
+      opacity: category.backgroundImageOpacity ?? 35,
+      overlay: category.backgroundImageOverlay ?? 55,
+      blur: category.backgroundImageBlur ?? 0
+    };
+    const paint = buildSectionBackgroundStyle(setting, { backgroundColor: '#FFFFFF' });
+    panel.style.backgroundColor = paint.color;
+    panel.style.backgroundImage = paint.imageUrl ? paint.imagePaint : 'none';
+    panel.style.backgroundSize = 'cover';
+    panel.style.backgroundPosition = 'center';
+    panel.style.backgroundRepeat = 'no-repeat';
+    if (!paint.imageUrl) panel.style.background = paint.basePaint;
   }
 
   function applyWebsiteAssets(settings) {
@@ -1832,6 +1875,7 @@
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
+    applyCategoryBackground(category);
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       (category.nameEnglish || '') + ' | ' + (category.nameSinhala || '');
@@ -1852,6 +1896,7 @@
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
+    applySectionBackgrounds(backgroundSettings?.sections || {});
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       'All Products | සියලුම භාණ්ඩ';
