@@ -1718,12 +1718,28 @@
 
   function applyCategoryBackground(category) {
     const panel = document.getElementById('productsPanel');
-    if (!panel || !category) return;
+    if (!panel) return;
+
+    // Start with the independent Individual Items background from the Links sheet.
+    // A category-specific background is applied only when that category has a
+    // real custom image, non-default colour, or enabled gradient.
+    applySectionBackgrounds(backgroundSettings?.sections || {});
+
+    if (!category) return;
+    const categoryImage = String(category.backgroundImageUrl || '').trim();
+    const categoryColor = String(category.backgroundColor || '').trim();
+    const categoryGradientEnabled = category.backgroundGradientEnabled === true;
+    const hasCategoryOverride = Boolean(categoryImage) ||
+      categoryGradientEnabled ||
+      (categoryColor && categoryColor.toUpperCase() !== '#FFFFFF');
+
+    if (!hasCategoryOverride) return;
+
     const setting = {
-      imageUrl: category.backgroundImageUrl || '',
+      imageUrl: categoryImage,
       imageEnabled: category.backgroundImageEnabled !== false,
-      backgroundColor: category.backgroundColor || '#FFFFFF',
-      gradientEnabled: category.backgroundGradientEnabled === true,
+      backgroundColor: categoryColor || '#FFFFFF',
+      gradientEnabled: categoryGradientEnabled,
       gradientColors: category.backgroundGradientColors || [],
       gradientDirection: category.backgroundGradientDirection || '110deg',
       opacity: category.backgroundImageOpacity ?? 35,
