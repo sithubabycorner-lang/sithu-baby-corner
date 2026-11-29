@@ -1168,7 +1168,7 @@
   
     /* Sithu Baby Corner: clearer home category menu and product-focused cards */
     #categoriesPanel {
-      background: linear-gradient(145deg, #fff7fb 0%, #f1f8ff 52%, #f7f3ff 100%);
+      background: transparent !important;
       border: 2px solid #e2dced;
       box-shadow: 0 8px 24px rgba(65, 91, 125, .09);
     }
@@ -1432,8 +1432,6 @@
     <div id="packageItemSelectionSummary"></div>
   </section>
 
-</div>
-
   <section class="panel" id="categoriesPanel">
     <div class="section-heading">
       <h2>🧸 Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
@@ -1447,6 +1445,8 @@
     </button>
     <div class="categories" id="categories"></div>
   </section>
+
+</div>
   <div id="homeCheckoutSlot"></div>
 
   <section class="panel" id="productsPanel" style="display:none;">
@@ -1738,7 +1738,7 @@
   function applySectionBackgrounds(sectionSettings) {
     const config = sectionSettings || {};
     const groups = {
-      individualItems: ['categoriesPanel', 'productsPanel'],
+      individualItems: ['productsPanel'],
       packageItems: ['packageItemsBackground'],
       customerDetails: ['homeOrderArea', 'cartPanel', 'customerPanel', 'orderConfirmation']
     };
