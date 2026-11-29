@@ -111,6 +111,41 @@
       color: #45677e;
     }
 
+    /* Three distinct, highlighted banner text lines. */
+    header h1.sbc-brand-title {
+      color: #082f5b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 900;
+      font-size: clamp(32px, 4.5vw, 54px);
+      letter-spacing: .4px;
+      padding: 10px 26px;
+      border: 2px solid #d8e9ff;
+      background: rgba(255,255,255,.98);
+      text-shadow: 0 1px 0 #fff;
+      box-shadow: 0 5px 20px rgba(8,47,91,.28);
+    }
+    header p.sbc-welcome-line {
+      color: #174a70;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(15px, 1.9vw, 21px);
+      letter-spacing: .15px;
+      background: rgba(239,248,255,.98);
+      border: 2px solid #c6e4fa;
+      padding: 8px 20px;
+    }
+    header p.sbc-tagline-line {
+      color: #70456e;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(15px, 1.8vw, 20px);
+      letter-spacing: .25px;
+      background: rgba(255,246,251,.98);
+      border: 2px solid #f1d5e8;
+      padding: 8px 20px;
+    }
+
     .container {
       width: 100%;
       max-width: none;
@@ -1102,9 +1137,9 @@
   <div id="sbcTopBanner" aria-label="Sithu Baby Corner banner"><img id="sbcTopBannerImage" alt="Sithu Baby Corner banner"></div>
   <div class="logo" id="sbcLogoFallback">🧸💙</div>
   <img id="sbcWebsiteLogo" alt="Sithu Baby Corner logo">
-  <h1>Sithu Baby Corner</h1>
-  <p>Little Things, Big Love!</p>
-  <p>Welcome to our Online Product Catalogue</p>
+  <h1 class="sbc-brand-title">Sithu Baby Corner</h1>
+  <p class="sbc-welcome-line">Welcome to our Online Product Catalogue</p>
+  <p class="sbc-tagline-line">Tiny Wonders, A World of Childhood</p>
 </header>
 
 <div class="container">
