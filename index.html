@@ -970,6 +970,7 @@
     </button>
     <div class="categories" id="categories"></div>
   </section>
+  <div id="homeCheckoutSlot"></div>
 
   <section class="panel" id="productsPanel" style="display:none;">
     <div class="page-nav">
@@ -991,6 +992,7 @@
     </div>
     <div id="productStatus">Loading products...</div>
     <div class="products" id="products"></div>
+    <div id="productsCheckoutSlot"></div>
   </section>
 
 
@@ -1421,6 +1423,18 @@
     }).join('');
   }
 
+  function moveCheckoutToProducts() {
+    const checkout = document.getElementById('homeOrderArea');
+    const slot = document.getElementById('productsCheckoutSlot');
+    if (checkout && slot) slot.appendChild(checkout);
+  }
+
+  function moveCheckoutHome() {
+    const checkout = document.getElementById('homeOrderArea');
+    const slot = document.getElementById('homeCheckoutSlot');
+    if (checkout && slot) slot.appendChild(checkout);
+  }
+
   function openCategory(code) {
     const category = allCategories.find(item => item.code === code);
     if (!category) return;
@@ -1433,6 +1447,7 @@
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
+    moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       (category.nameEnglish || '') + ' | ' + (category.nameSinhala || '');
     document.getElementById('currentCategorySubtitle').textContent =
@@ -1451,6 +1466,7 @@
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
+    moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       'All Products | සියලුම භාණ්ඩ';
     document.getElementById('currentCategorySubtitle').textContent =
@@ -1461,6 +1477,7 @@
   }
 
   function backToHome() {
+    moveCheckoutHome();
     currentCategoryCode = null;
     currentProductView = 'home';
     currentPackageCode = null;
