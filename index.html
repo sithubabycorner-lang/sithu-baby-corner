@@ -1857,13 +1857,18 @@ function placeOrder() {
       '?text=' + encodeURIComponent(orderMessage);
 
     const whatsappBtn = document.getElementById('whatsappBtn');
-    whatsappBtn.href = whatsappLink;
-    whatsappBtn.style.display = 'block';
+
+    // Hide any previous WhatsApp fallback before handling this order.
+    whatsappBtn.style.display = 'none';
+    whatsappBtn.removeAttribute('href');
 
     // The order has been saved. Open the prepared WhatsApp message.
-    // Keep the visible button as a fallback if the browser blocks the tab.
+    // Show the fallback button only if the browser could not open WhatsApp.
     if (whatsappWindow && !whatsappWindow.closed) {
       whatsappWindow.location.href = whatsappLink;
+    } else {
+      whatsappBtn.href = whatsappLink;
+      whatsappBtn.style.display = 'block';
     }
 
     Object.keys(selected).forEach(code => delete selected[code]);
