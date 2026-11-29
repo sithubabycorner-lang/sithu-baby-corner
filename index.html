@@ -34,13 +34,13 @@
     header {
       background: linear-gradient(135deg, var(--header-start), var(--header-end));
       text-align: center;
-      padding: 28px 15px;
+      padding: 20px 15px 28px;
       border-bottom: 1px solid var(--border);
     }
-
-    .logo {
-      font-size: 42px;
-    }
+    #sbcTopBanner { display:none; width:calc(100% + 30px); margin:-20px -15px 18px; overflow:hidden; line-height:0; }
+    #sbcTopBanner img { display:block; width:100%; height:var(--sbc-banner-height,220px); object-fit:var(--sbc-banner-fit,cover); object-position:center; }
+    .logo { font-size:42px; }
+    #sbcWebsiteLogo { display:none; width:min(var(--sbc-logo-size,120px),34vw); height:min(var(--sbc-logo-size,120px),34vw); object-fit:contain; margin:0 auto; }
 
     header h1 {
       color: var(--dark);
@@ -1002,7 +1002,9 @@
 <div id="sbcBackground" aria-hidden="true"><div id="sbcBackgroundImage"></div><div id="sbcBackgroundOverlay"></div></div>
 
 <header>
-  <div class="logo">🧸💙</div>
+  <div id="sbcTopBanner" aria-label="Sithu Baby Corner banner"><img id="sbcTopBannerImage" alt="Sithu Baby Corner banner"></div>
+  <div class="logo" id="sbcLogoFallback">🧸💙</div>
+  <img id="sbcWebsiteLogo" alt="Sithu Baby Corner logo">
   <h1>Sithu Baby Corner</h1>
   <p>Little Things, Big Love!</p>
   <p>Welcome to our Online Product Catalogue</p>
@@ -1274,7 +1276,8 @@
     other: {
       imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true,
       gradientEnabled: true, gradientColors: ['#D6ECFF', '#E8F5E9', '#FFFDE7'], gradientDirection: '110deg'
-    }
+    },
+    websiteAssets: { bannerUrl: '', logoUrl: '', bannerEnabled: true, logoEnabled: true, bannerHeight: 220, logoSize: 120, bannerFit: 'cover' }
   };
 
   function safeBackgroundColor(value, fallback) {
@@ -1322,13 +1325,41 @@
     backgroundLayer.style.background = enabled ? backgroundPaint : '#DCEEFF';
   }
 
+  function applyWebsiteAssets(settings) {
+    const banner = document.getElementById('sbcTopBanner');
+    const bannerImage = document.getElementById('sbcTopBannerImage');
+    const logo = document.getElementById('sbcWebsiteLogo');
+    const logoFallback = document.getElementById('sbcLogoFallback');
+    const safeUrl = value => {
+      const raw = String(value || '').trim();
+      if (!raw) return '';
+      try {
+        const parsed = new URL(normalizeImageUrl(raw), window.location.href);
+        return parsed.protocol === 'https:' ? parsed.href : '';
+      } catch (error) { return ''; }
+    };
+    const bannerUrl = settings.bannerEnabled !== false ? safeUrl(settings.bannerUrl) : '';
+    const logoUrl = settings.logoEnabled !== false ? safeUrl(settings.logoUrl) : '';
+    const bannerHeight = Math.max(100, Math.min(600, Number(settings.bannerHeight) || 220));
+    const logoSize = Math.max(50, Math.min(260, Number(settings.logoSize) || 120));
+    document.documentElement.style.setProperty('--sbc-banner-height', bannerHeight + 'px');
+    document.documentElement.style.setProperty('--sbc-logo-size', logoSize + 'px');
+    document.documentElement.style.setProperty('--sbc-banner-fit', settings.bannerFit === 'contain' ? 'contain' : 'cover');
+    if (bannerUrl) { bannerImage.src = bannerUrl; banner.style.display = 'block'; }
+    else { bannerImage.removeAttribute('src'); banner.style.display = 'none'; }
+    if (logoUrl) { logo.src = logoUrl; logo.style.display = 'block'; logoFallback.style.display = 'none'; }
+    else { logo.removeAttribute('src'); logo.style.display = 'none'; logoFallback.style.display = 'block'; }
+  }
+
   async function loadBackgroundSettings() {
     try {
       backgroundSettings = await sbcApiRequest('settings');
       applyBackgroundPage(document.body.dataset.sbcPage || 'home');
+      applyWebsiteAssets(backgroundSettings.websiteAssets || defaultBackgroundSettings.websiteAssets);
     } catch (error) {
       backgroundSettings = defaultBackgroundSettings;
       applyBackgroundPage(document.body.dataset.sbcPage || 'home');
+      applyWebsiteAssets(defaultBackgroundSettings.websiteAssets);
       console.warn('Background settings could not be loaded:', error);
     }
   }
