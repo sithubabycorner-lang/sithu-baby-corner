@@ -1125,6 +1125,186 @@
        This keeps them visible behind content without pseudo-element stacking issues. */
     .sbc-section-photo-bg { background-color:var(--sbc-section-bg,#fff); background-position:center; background-size:cover; background-repeat:no-repeat; }
 
+  
+    /* Sithu Baby Corner: clearer home category menu and product-focused cards */
+    #categoriesPanel {
+      background: linear-gradient(145deg, #fff7fb 0%, #f1f8ff 52%, #f7f3ff 100%);
+      border: 2px solid #e2dced;
+      box-shadow: 0 8px 24px rgba(65, 91, 125, .09);
+    }
+    #categoriesPanel .section-heading {
+      padding: 14px 16px;
+      margin: -2px -2px 16px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, rgba(255,255,255,.88), rgba(232,245,255,.88));
+      border: 1px solid #e2eaf4;
+    }
+    #categoriesPanel .section-heading h2 { margin-bottom: 7px; }
+    #categoriesPanel .section-heading p { margin-bottom: 0; color: #526d83; }
+    #categoriesPanel .categories {
+      padding: 4px;
+      gap: 16px;
+    }
+    #categoriesPanel .category-card:not(.all-products-card) {
+      position: relative;
+      border: 2px solid #d9e7f2;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #ffffff 0%, #fbfdff 72%, #fff8fc 100%);
+      box-shadow: 0 4px 13px rgba(48, 82, 116, .10), inset 0 0 0 3px rgba(255,255,255,.9);
+    }
+    #categoriesPanel .category-card:not(.all-products-card):hover {
+      border-color: #9fc9e8;
+      box-shadow: 0 9px 22px rgba(48, 82, 116, .16);
+    }
+    #categoriesPanel .category-cover-frame {
+      border: 5px solid #fff;
+      border-bottom: 1px solid #dce9f3;
+      background: linear-gradient(145deg, #edf7ff, #fff1f7);
+    }
+    #categoriesPanel .category-square-image {
+      padding: 12px;
+      background: transparent;
+    }
+    #categoriesPanel .category-card-body {
+      padding: 14px 13px 13px;
+      text-align: center;
+    }
+    #categoriesPanel .category-card .category-name-en {
+      color: #244f75;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    #categoriesPanel .category-card .category-name-si {
+      color: #62788b;
+      font-weight: 500;
+    }
+    #categoriesPanel .category-view-button {
+      border-radius: 10px;
+      background: linear-gradient(110deg, #315b83, #568bb5);
+      box-shadow: 0 3px 8px rgba(49, 91, 131, .16);
+    }
+    #categoriesPanel .all-products-card {
+      max-width: 100%;
+      border: 2px solid #c8dff0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #eaf5ff, #fff0f7);
+      box-shadow: 0 3px 12px rgba(48, 82, 116, .08);
+    }
+
+    /* Individual product cards: photo and product name are the main focus. */
+    #products:has(.individual-product-list) .individual-product-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    #products .individual-product-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 10px;
+      border: 2px solid #e0eaf2;
+      border-radius: 15px;
+      background: linear-gradient(160deg, #ffffff 0%, #ffffff 72%, #f8fbff 100%);
+      box-shadow: 0 4px 13px rgba(44, 77, 108, .08);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    #products .individual-product-row:hover {
+      transform: translateY(-2px);
+      border-color: #b8d6eb;
+      box-shadow: 0 8px 20px rgba(44, 77, 108, .13);
+    }
+    #products .individual-product-row input[type=checkbox] {
+      position: absolute;
+      z-index: 2;
+      top: 17px;
+      left: 17px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: #315b83;
+      cursor: pointer;
+    }
+    #products .individual-product-thumb,
+    #products .individual-product-thumb-placeholder {
+      display: flex;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      padding: 12px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #f0f8ff, #fff7fb);
+      border: 1px solid #edf2f7;
+    }
+    #products .individual-product-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding: 11px 3px 3px;
+      text-align: center;
+    }
+    #products .individual-product-name {
+      color: #244f75;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+      min-height: 42px;
+      margin-bottom: 4px;
+    }
+    #products .individual-product-row small {
+      color: #7a8e9f;
+      font-size: 11px;
+    }
+    #products .individual-product-price {
+      color: #0879b5;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+    #products .individual-product-qty {
+      width: 100%;
+      max-width: 150px;
+      margin-top: 8px;
+    }
+    #products .individual-product-qty input {
+      text-align: center;
+      border: 1px solid #d5e5f0;
+      background: #fbfdff;
+    }
+    #products .individual-product-row:has(input[type=checkbox]:checked) {
+      border-color: #79bde8;
+      background: linear-gradient(160deg, #f2faff, #fff8fc);
+      box-shadow: 0 0 0 2px rgba(121,189,232,.13), 0 6px 16px rgba(44,77,108,.10);
+    }
+    @media (max-width: 900px) {
+      #products:has(.individual-product-list) .individual-product-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      #categoriesPanel .categories { gap: 10px; padding: 0; }
+      #categoriesPanel .category-card .category-name-en { font-size: 14px; }
+      #products:has(.individual-product-list) .individual-product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      #products .individual-product-row { padding: 8px; }
+      #products .individual-product-row input[type=checkbox] {
+        top: 13px;
+        left: 13px;
+        width: 20px;
+        height: 20px;
+      }
+      #products .individual-product-thumb,
+      #products .individual-product-thumb-placeholder { padding: 8px; }
+      #products .individual-product-name { font-size: 13px; min-height: 38px; }
+      #products .individual-product-price { font-size: 14px; }
+    }
+
   </style>
 </head>
 
