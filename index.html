@@ -1267,8 +1267,14 @@
   let backgroundSettings = null;
 
   const defaultBackgroundSettings = {
-    home: { imageUrl: '', backgroundColor: '#DCEEFF', blueOverlay: 35, blur: 5, opacity: 100, enabled: true },
-    other: { imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true }
+    home: {
+      imageUrl: '', backgroundColor: '#DCEEFF', blueOverlay: 35, blur: 5, opacity: 100, enabled: true,
+      gradientEnabled: true, gradientColors: ['#DCEEFF', '#FCE4EC', '#F3E5F5'], gradientDirection: '110deg'
+    },
+    other: {
+      imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true,
+      gradientEnabled: true, gradientColors: ['#D6ECFF', '#E8F5E9', '#FFFDE7'], gradientDirection: '110deg'
+    }
   };
 
   function safeBackgroundColor(value, fallback) {
@@ -1280,9 +1286,11 @@
     const key = page === 'home' ? 'home' : 'other';
     document.body.dataset.sbcPage = key;
     const settings = (backgroundSettings && backgroundSettings[key]) || defaultBackgroundSettings[key];
-    const color = safeBackgroundColor(settings.backgroundColor, defaultBackgroundSettings[key].backgroundColor);
+    const fallback = defaultBackgroundSettings[key];
+    const color = safeBackgroundColor(settings.backgroundColor, fallback.backgroundColor);
     const imageLayer = document.getElementById('sbcBackgroundImage');
     const overlayLayer = document.getElementById('sbcBackgroundOverlay');
+    const backgroundLayer = document.getElementById('sbcBackground');
     const enabled = settings.enabled !== false;
     const rawImage = enabled ? String(settings.imageUrl || '').trim() : '';
     let imageUrl = '';
@@ -1296,11 +1304,22 @@
     const blur = Math.max(0, Math.min(30, Number(settings.blur) || 0));
     const opacity = Math.max(0, Math.min(100, Number(settings.opacity ?? 100))) / 100;
     const overlay = Math.max(0, Math.min(100, Number(settings.blueOverlay) || 0)) / 100;
-    document.documentElement.style.setProperty('--sbc-page-color', enabled ? color : '#DCEEFF');
+    const colors = Array.isArray(settings.gradientColors)
+      ? settings.gradientColors.map(value => safeBackgroundColor(value, '')).filter(Boolean).slice(0, 4)
+      : [];
+    const gradientEnabled = enabled && settings.gradientEnabled !== false && colors.length >= 2;
+    const directionRaw = String(settings.gradientDirection || fallback.gradientDirection || '110deg').trim();
+    const direction = /^(?:\\d{1,3}deg|to (?:top|bottom|left|right)(?: (?:top|bottom|left|right))?)$/i.test(directionRaw)
+      ? directionRaw : '110deg';
+    const backgroundPaint = gradientEnabled
+      ? 'linear-gradient(' + direction + ', ' + colors.join(', ') + ')'
+      : color;
+    document.documentElement.style.setProperty('--sbc-page-color', enabled ? backgroundPaint : '#DCEEFF');
     imageLayer.style.backgroundImage = imageUrl ? 'url("' + imageUrl.replace(/["\\\\]/g, '') + '")' : 'none';
     imageLayer.style.filter = 'blur(' + blur + 'px)';
     imageLayer.style.opacity = String(opacity);
     overlayLayer.style.backgroundColor = 'rgba(70, 155, 220, ' + overlay + ')';
+    backgroundLayer.style.background = enabled ? backgroundPaint : '#DCEEFF';
   }
 
   async function loadBackgroundSettings() {
