@@ -997,24 +997,33 @@
 
 
     /* SBC DARAZ-STYLE PRODUCT IMAGE HOVER
-       Visual-only zoom: image dimensions and surrounding layout remain unchanged.
-       Enabled only on devices with a real hover pointer (desktop/laptop). */
+       Enlarges product photos visually without changing their layout dimensions.
+       Enabled only on desktop/laptop pointers; touch layouts remain unchanged. */
     @media (hover: hover) and (pointer: fine) {
+      .product {
+        position: relative;
+        transition: z-index .25s ease;
+      }
+      .product:hover {
+        z-index: 20;
+        overflow: visible;
+      }
+      .product img,
       .individual-product-thumb,
       .package-included-thumb {
         position: relative;
         z-index: 1;
         transform: scale(1);
         transform-origin: center center;
-        transition: transform .22s ease, filter .22s ease;
+        transition: transform .25s ease, filter .25s ease;
         cursor: zoom-in;
       }
+      .product img:hover,
       .individual-product-thumb:hover,
       .package-included-thumb:hover {
-        position: relative;
         z-index: 30;
-        transform: scale(1.18);
-        filter: drop-shadow(0 5px 9px rgba(35, 70, 100, .25));
+        transform: scale(1.35);
+        filter: drop-shadow(0 7px 13px rgba(35, 70, 100, .32));
       }
     }
 
