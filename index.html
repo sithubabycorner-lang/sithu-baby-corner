@@ -403,6 +403,39 @@
       padding: 20px;
     }
 
+    .whatsapp-help {
+      max-width: 900px;
+      margin: 12px auto 20px;
+      padding: 18px;
+      border: 1px solid #bfe8d0;
+      border-radius: 14px;
+      background: #f0fff5;
+      text-align: center;
+      color: #245b3b;
+      line-height: 1.55;
+    }
+    .whatsapp-help a, .whatsapp-float {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 999px;
+      padding: 11px 18px;
+      margin-top: 9px;
+    }
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      box-shadow: 0 3px 12px rgba(0,0,0,.22);
+      padding: 13px 18px;
+    }
+    @media (max-width: 480px) {
+      .whatsapp-float { right: 10px; bottom: 10px; font-size: 13px; }
+    }
+
 
     .packages-grid {
       display: grid;
@@ -1102,9 +1135,17 @@
   </div>
 </div>
 
+<section class="whatsapp-help" aria-label="WhatsApp customer support">
+  <h3>Need Help? | සහාය අවශ්‍යද?</h3>
+  <p>Have any questions about your product selection or order? Please contact us on WhatsApp. We are happy to help!</p>
+  <p>ඔබ තෝරාගත් භාණ්ඩ හෝ ඇණවුම පිළිබඳව යම් ප්‍රශ්නයක් තිබේද? WhatsApp හරහා අප හා සම්බන්ධ වන්න. ඔබට සහාය වීමට අපි සතුටු වෙමු!</p>
+  <p><strong>WhatsApp: +94 76 749 9056</strong></p>
+  <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">💬 Chat with Us on WhatsApp</a>
+</section>
 <footer>
   💙 Thank you for shopping with Sithu Baby Corner | Sithu Baby Corner සමඟ මිලදී ගැනීම පිළිබඳව ස්තුතියි 💙
 </footer>
+<a class="whatsapp-float" href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20some%20help." target="_blank" rel="noopener" aria-label="Contact Sithu Baby Corner on WhatsApp">💬 WhatsApp: +94 76 749 9056</a>
 
 <script>
   let allProducts = [];
@@ -1878,7 +1919,12 @@ function placeOrder() {
         (receiptUploaded ? 'Uploaded successfully | සාර්ථකව උඩුගත කරන ලදී' :
           'Upload failed - please send separately | උඩුගත කිරීම අසාර්ථකයි') + '</p>' : '') +
       '<p><strong>Delivery Address | බෙදාහැරීමේ ලිපිනය:</strong> ' + escapeHTML(address) + '</p>' +
-      '<p>💙 Thank you for shopping with Sithu Baby Corner!</p>';
+      '<p>💙 Thank you for shopping with Sithu Baby Corner!</p>' +
+      '<div style="margin-top:14px;padding:13px;background:#f0fff5;border-radius:10px;text-align:center;">' +
+      '<strong>Have any questions about your order? | ඔබගේ ඇණවුම පිළිබඳව ප්‍රශ්න තිබේද?</strong><br>' +
+      'Please contact us on WhatsApp: +94 76 749 9056<br>' +
+      '<a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20have%20a%20question%20about%20my%20order." target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;padding:10px 15px;background:#25D366;color:white;text-decoration:none;border-radius:8px;font-weight:bold;">💬 Ask Us on WhatsApp</a>' +
+      '</div>';
     confirmation.style.display = 'block';
     whatsappBtn.href = whatsappLink;
     whatsappBtn.style.display = 'block';
