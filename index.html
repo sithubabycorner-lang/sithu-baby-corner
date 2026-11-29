@@ -1147,10 +1147,6 @@
     #productsPanel.sbc-section-photo-bg::before {
       height: 100vh;
     }
-    /* Freeze the package-item selection photo only while that view is open. */
-    #packageItemsBackground.sbc-package-photo-frozen::before {
-      height: 100vh;
-    }
     .sbc-section-photo-bg > * {
       position: relative;
       z-index: 1;
@@ -1975,7 +1971,6 @@
     currentPackageCode = packageCode;
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'block';
-    document.getElementById('packageItemsBackground').classList.add('sbc-package-photo-frozen');
     document.getElementById('packageItemTitle').textContent = 'Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න';
     document.getElementById('packageItemSubtitle').textContent = pkg.name + ' — Select items, prices and quantities. | භාණ්ඩ, මිල සහ ප්‍රමාණ තෝරන්න.';
 
@@ -2062,7 +2057,6 @@
   }
 
   function backToPackage() {
-    document.getElementById('packageItemsBackground').classList.remove('sbc-package-photo-frozen');
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('packageDetailPanel').style.display = 'block';
     window.scrollTo(0, 0);
@@ -2178,7 +2172,6 @@
   }
 
   function backToHome() {
-    document.getElementById('packageItemsBackground').classList.remove('sbc-package-photo-frozen');
     applyBackgroundPage('home');
     moveCheckoutHome();
     currentCategoryCode = null;
