@@ -1126,21 +1126,25 @@
     .sbc-section-photo-bg {
       position: relative;
       isolation: isolate;
-      background-color: var(--sbc-section-bg, #fff) !important;
-      background-image: none !important;
+      background: var(--sbc-section-bg, #fff) !important;
       overflow: hidden;
     }
     .sbc-section-photo-bg::before {
       content: "";
       position: absolute;
       inset: calc(var(--sbc-section-blur, 0px) * -1);
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
       background-image: var(--sbc-section-image, none);
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+      opacity: var(--sbc-section-opacity, 1);
       filter: blur(var(--sbc-section-blur, 0px));
+    }
+    .sbc-section-photo-bg > * {
+      position: relative;
+      z-index: 1;
     }
 
   
@@ -1698,15 +1702,13 @@
         if (parsed.protocol === 'https:') imageUrl = parsed.href;
       } catch (error) {}
     }
-    const opacity = Math.max(0, Math.min(100, Number(setting.opacity ?? 18))) / 100;
-    const overlay = Math.max(0, Math.min(100, Number(setting.overlay ?? 78))) / 100;
-    const imageStrength = opacity * (1 - overlay);
-    const tintAlpha = 1 - imageStrength;
+    const opacity = Math.max(0, Math.min(100, Number(setting.opacity ?? 100))) / 100;
+    const overlay = Math.max(0, Math.min(100, Number(setting.overlay ?? 0))) / 100;
     const blur = Math.max(0, Math.min(30, Number(setting.blur) || 0));
     return {
-      color, basePaint, imageUrl, blur,
+      color, basePaint, imageUrl, blur, opacity,
       imagePaint: imageUrl
-        ? 'linear-gradient(rgba(255,255,255,' + tintAlpha + '), rgba(255,255,255,' + tintAlpha + ')), url("' + imageUrl.replace(/["\\\\]/g, '') + '")'
+        ? 'linear-gradient(rgba(255,255,255,' + overlay + '), rgba(255,255,255,' + overlay + ')), url("' + imageUrl.replace(/["\\]/g, '') + '")'
         : 'none'
     };
   }
@@ -1728,6 +1730,7 @@
         element.style.setProperty('--sbc-section-bg', paint.basePaint);
         element.style.setProperty('--sbc-section-image', paint.imageUrl ? paint.imagePaint : 'none');
         element.style.setProperty('--sbc-section-blur', paint.blur + 'px');
+        element.style.setProperty('--sbc-section-opacity', String(paint.opacity));
         element.style.background = paint.basePaint;
       });
     });
