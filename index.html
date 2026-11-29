@@ -1147,17 +1147,10 @@
       z-index: 1;
     }
 
-    /* Keep the Individual Items image at a stable viewport size,
-       while clipping it to the Individual Items section only. */
-    #productsPanel.sbc-section-photo-bg {
-      overflow: hidden;
-    }
+    /* Freeze only the Individual Items photo size.
+       Keep the original section layout, clipping and background placement. */
     #productsPanel.sbc-section-photo-bg::before {
-      position: absolute;
       background-attachment: fixed;
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
     }
 
     /* One shared background layer for the complete Special Baby Packages flow. */
