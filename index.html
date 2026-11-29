@@ -977,10 +977,29 @@
       .package-body, .category-card-body { padding: 6px; }
     }
 
+
+    /* Backgrounds are controlled by the Google Sheets "Links" tab. */
+    body { position: relative; isolation: isolate; background: var(--sbc-page-color, #DCEEFF); }
+    #sbcBackground {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      pointer-events: none; background: var(--sbc-page-color, #DCEEFF);
+    }
+    #sbcBackgroundImage {
+      position: absolute; inset: -24px;
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      filter: blur(var(--sbc-page-blur, 5px));
+      opacity: var(--sbc-page-opacity, 1);
+      transform: scale(1.04);
+    }
+    #sbcBackgroundOverlay {
+      position: absolute; inset: 0; background: var(--sbc-page-overlay, rgba(220,238,255,.35));
+    }
+
 </style>
 </head>
 
-<body>
+<body data-sbc-page="home">
+<div id="sbcBackground" aria-hidden="true"><div id="sbcBackgroundImage"></div><div id="sbcBackgroundOverlay"></div></div>
 
 <header>
   <div class="logo">🧸💙</div>
@@ -1244,6 +1263,57 @@
   }
 
 
+
+  let backgroundSettings = null;
+
+  const defaultBackgroundSettings = {
+    home: { imageUrl: '', backgroundColor: '#DCEEFF', blueOverlay: 35, blur: 5, opacity: 100, enabled: true },
+    other: { imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true }
+  };
+
+  function safeBackgroundColor(value, fallback) {
+    const color = String(value || '').trim();
+    return /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%]+\))$/i.test(color) ? color : fallback;
+  }
+
+  function applyBackgroundPage(page) {
+    const key = page === 'home' ? 'home' : 'other';
+    document.body.dataset.sbcPage = key;
+    const settings = (backgroundSettings && backgroundSettings[key]) || defaultBackgroundSettings[key];
+    const color = safeBackgroundColor(settings.backgroundColor, defaultBackgroundSettings[key].backgroundColor);
+    const imageLayer = document.getElementById('sbcBackgroundImage');
+    const overlayLayer = document.getElementById('sbcBackgroundOverlay');
+    const enabled = settings.enabled !== false;
+    const rawImage = enabled ? String(settings.imageUrl || '').trim() : '';
+    let imageUrl = '';
+    if (rawImage) {
+      try {
+        const normalized = normalizeImageUrl(rawImage);
+        const parsed = new URL(normalized, window.location.href);
+        if (parsed.protocol === 'https:') imageUrl = parsed.href;
+      } catch (error) {}
+    }
+    const blur = Math.max(0, Math.min(30, Number(settings.blur) || 0));
+    const opacity = Math.max(0, Math.min(100, Number(settings.opacity ?? 100))) / 100;
+    const overlay = Math.max(0, Math.min(100, Number(settings.blueOverlay) || 0)) / 100;
+    document.documentElement.style.setProperty('--sbc-page-color', enabled ? color : '#DCEEFF');
+    imageLayer.style.backgroundImage = imageUrl ? 'url("' + imageUrl.replace(/["\\\\]/g, '') + '")' : 'none';
+    imageLayer.style.filter = 'blur(' + blur + 'px)';
+    imageLayer.style.opacity = String(opacity);
+    overlayLayer.style.backgroundColor = 'rgba(70, 155, 220, ' + overlay + ')';
+  }
+
+  async function loadBackgroundSettings() {
+    try {
+      backgroundSettings = await sbcApiRequest('settings');
+      applyBackgroundPage(document.body.dataset.sbcPage || 'home');
+    } catch (error) {
+      backgroundSettings = defaultBackgroundSettings;
+      applyBackgroundPage(document.body.dataset.sbcPage || 'home');
+      console.warn('Background settings could not be loaded:', error);
+    }
+  }
+
   async function sbcApiRequest(path, options = {}) {
     const response = await fetch('/api/' + path, {
       method: options.method || 'GET',
@@ -1307,6 +1377,7 @@
   }
 
   function openPackage(code) {
+    applyBackgroundPage('other');
     const pkg = allPackages.find(item => item.code === code);
     if (!pkg) return;
 
@@ -1365,6 +1436,7 @@
   }
 
   function openPackageIndividualItems(packageCode) {
+    applyBackgroundPage('other');
     const pkg = allPackages.find(item => item.code === packageCode);
     if (!pkg) return;
     currentPackageCode = packageCode;
@@ -1526,6 +1598,7 @@
   }
 
   function openCategory(code) {
+    applyBackgroundPage('other');
     const category = allCategories.find(item => item.code === code);
     if (!category) return;
 
@@ -1548,6 +1621,7 @@
   }
 
   function openAllProducts() {
+    applyBackgroundPage('other');
     currentCategoryCode = null;
     currentProductView = 'all';
     currentPackageCode = null;
@@ -1567,6 +1641,7 @@
   }
 
   function backToHome() {
+    applyBackgroundPage('home');
     moveCheckoutHome();
     currentCategoryCode = null;
     currentProductView = 'home';
@@ -2065,6 +2140,7 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
 
 });
 
+loadBackgroundSettings();
 loadPackages();
 loadCategories();
 loadProducts();
