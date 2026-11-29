@@ -1147,14 +1147,14 @@
       z-index: 1;
     }
 
-    /* Keep the Individual Items background fixed to the viewport.
-       Adding or selecting more products must not enlarge or rescale the image. */
+    /* Keep the Individual Items image at a stable viewport size,
+       while clipping it to the Individual Items section only. */
     #productsPanel.sbc-section-photo-bg {
-      overflow: visible;
+      overflow: hidden;
     }
     #productsPanel.sbc-section-photo-bg::before {
-      position: fixed;
-      inset: 0;
+      position: absolute;
+      background-attachment: fixed;
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
