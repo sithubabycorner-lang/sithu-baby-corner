@@ -1142,15 +1142,14 @@
       opacity: var(--sbc-section-opacity, 1);
       filter: blur(var(--sbc-section-blur, 0px));
     }
+    /* Keep the Individual Items photo at a fixed viewport height while
+       the product section grows. The original panel layout stays unchanged. */
+    #productsPanel.sbc-section-photo-bg::before {
+      height: 100vh;
+    }
     .sbc-section-photo-bg > * {
       position: relative;
       z-index: 1;
-    }
-
-    /* Freeze only the Individual Items photo size.
-       Keep the original section layout, clipping and background placement. */
-    #productsPanel.sbc-section-photo-bg::before {
-      background-attachment: fixed;
     }
 
     /* One shared background layer for the complete Special Baby Packages flow. */
@@ -1171,28 +1170,10 @@
       box-shadow: none;
     }
 
-    /* Separate background layer for the Choose a Category section. */
-    .sbc-category-background {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      background: #fff;
-    }
-    .sbc-category-background > .panel {
-      position: relative;
-      z-index: 1;
-      background: transparent !important;
-      margin-bottom: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
   
     /* Sithu Baby Corner: clearer home category menu and product-focused cards */
     #categoriesPanel {
-      background: transparent !important;
+      background: linear-gradient(145deg, #fff7fb 0%, #f1f8ff 52%, #f7f3ff 100%);
       border: 2px solid #e2dced;
       box-shadow: 0 8px 24px rgba(65, 91, 125, .09);
     }
@@ -1455,9 +1436,9 @@
     <div id="packageItemDetail"></div>
     <div id="packageItemSelectionSummary"></div>
   </section>
-  </div><!-- end packageItemsBackground -->
 
-  <div id="chooseCategoryBackground" class="sbc-category-background">
+</div>
+
   <section class="panel" id="categoriesPanel">
     <div class="section-heading">
       <h2>🧸 Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
@@ -1471,9 +1452,6 @@
     </button>
     <div class="categories" id="categories"></div>
   </section>
-  </div><!-- end chooseCategoryBackground -->
-
-</div>
   <div id="homeCheckoutSlot"></div>
 
   <section class="panel" id="productsPanel" style="display:none;">
@@ -1765,9 +1743,8 @@
   function applySectionBackgrounds(sectionSettings) {
     const config = sectionSettings || {};
     const groups = {
-      individualItems: ['productsPanel'],
+      individualItems: ['categoriesPanel', 'productsPanel'],
       packageItems: ['packageItemsBackground'],
-      chooseCategory: ['chooseCategoryBackground'],
       customerDetails: ['homeOrderArea', 'cartPanel', 'customerPanel', 'orderConfirmation']
     };
     Object.keys(groups).forEach(key => {
