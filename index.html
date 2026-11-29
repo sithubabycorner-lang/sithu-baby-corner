@@ -1608,6 +1608,9 @@
       imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true,
       gradientEnabled: true, gradientColors: ['#D6ECFF', '#E8F5E9', '#FFFDE7'], gradientDirection: '110deg'
     },
+    sections: {
+      chooseCategory: { imageUrl: '', backgroundColor: '#FFFFFF', blur: 0, opacity: 100, overlay: 40, enabled: true, imageEnabled: true, gradientEnabled: false, gradientColors: ['#DCEEFF', '#FCE4EC', '#F3E5F5'], gradientDirection: '110deg' }
+    },
     websiteAssets: { bannerUrl: '', logoUrl: '', bannerEnabled: true, logoEnabled: true, bannerHeight: 220, logoSize: 120, bannerFit: 'cover' }
   };
 
@@ -1694,6 +1697,7 @@
   function applySectionBackgrounds(sectionSettings) {
     const config = sectionSettings || {};
     const groups = {
+      chooseCategory: ['categoriesPanel'],
       individualItems: ['productsPanel'],
       packageItems: ['packagesPanel', 'packageDetailPanel', 'packageItemPanel'],
       customerDetails: ['homeOrderArea', 'customerPanel', 'orderConfirmation']
