@@ -453,14 +453,27 @@
     }
     .whatsapp-float {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 9999;
-      box-shadow: 0 3px 12px rgba(0,0,0,.22);
-      padding: 13px 18px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      margin: 0;
+      border: 1px solid #d7eadc;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #287a46;
+      box-shadow: 0 1px 5px rgba(0,0,0,.12);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
     }
+    .whatsapp-float:hover { background: #f5fbf6; }
     @media (max-width: 480px) {
-      .whatsapp-float { right: 10px; bottom: 10px; font-size: 13px; }
+      .whatsapp-float { right: 9px; bottom: 9px; padding: 5px 8px; font-size: 10px; }
     }
 
 
@@ -1177,13 +1190,7 @@
   </div>
 </div>
 
-<section class="whatsapp-help" aria-label="WhatsApp customer support">
-  <h3>Need Help? | සහාය අවශ්‍යද?</h3>
-  <p>Have any questions about your product selection or order? Please contact us on WhatsApp. We are happy to help!</p>
-  <p>ඔබ තෝරාගත් භාණ්ඩ හෝ ඇණවුම පිළිබඳව යම් ප්‍රශ්නයක් තිබේද? WhatsApp හරහා අප හා සම්බන්ධ වන්න. ඔබට සහාය වීමට අපි සතුටු වෙමු!</p>
-  <p><strong>WhatsApp: +94 76 749 9056</strong></p>
-  <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">💬 Chat with Us on WhatsApp</a>
-</section>
+
 <footer>
   💙 Thank you for shopping with Sithu Baby Corner | Sithu Baby Corner සමඟ මිලදී ගැනීම පිළිබඳව ස්තුතියි 💙
 </footer>
@@ -2071,6 +2078,8 @@ loadProducts();
 renderSelected();
 
 </script>
+
+<a class="whatsapp-float" href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener" aria-label="WhatsApp help">💬 Help</a>
 
 </body>
 </html>
