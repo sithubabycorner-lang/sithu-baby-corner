@@ -1525,8 +1525,8 @@
       </div>
 
       <div>
-        <label for="phone">WhatsApp Number | වට්ස්ඇප් දුරකථන අංකය</label>
-        <input id="phone" type="tel" placeholder="07XXXXXXXX">
+        <label for="phone">WhatsApp Number (include country code) | වට්ස්ඇප් අංකය (රටේ කේතය සමඟ)</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+94 77 456 8668">
       </div>
 
       <div class="full">
@@ -2455,9 +2455,28 @@
     box.textContent = message;
   }
 
+function normalizeWhatsAppNumber(value) {
+  let digits = String(value || '').trim().replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.startsWith('0')) digits = '94' + digits.slice(1);
+  else if (digits.length === 9 && digits.startsWith('7')) digits = '94' + digits;
+  if (digits.length < 10 || digits.length > 15) return '';
+  return digits;
+}
+
+function formatWhatsAppNumber(value) {
+  const digits = normalizeWhatsAppNumber(value);
+  if (!digits) return String(value || '');
+  if (digits.startsWith('94') && digits.length === 11) {
+    const local = digits.slice(2);
+    return '+94 ' + local.slice(0, 2) + ' ' + local.slice(2, 5) + ' ' + local.slice(5);
+  }
+  return '+' + digits;
+}
+
 function placeOrder() {
   const name = document.getElementById('customerName').value.trim();
-  const phone = document.getElementById('phone').value.trim();
+  const phone = normalizeWhatsAppNumber(document.getElementById('phone').value);
   const address = document.getElementById('address').value.trim();
   const delivery = document.getElementById('delivery').value;
   const paymentMethod = document.getElementById('paymentMethod').value;
@@ -2465,10 +2484,18 @@ function placeOrder() {
   const slipInput = document.getElementById('paymentSlip');
   const slipFile = slipInput.files[0];
 
-  if (!name || !phone || !address || !delivery || !paymentMethod) {
+  if (!name || !document.getElementById('phone').value.trim() || !address || !delivery || !paymentMethod) {
     showMessage('Please complete all customer information and select a payment method.', true);
     return;
   }
+
+  if (!phone) {
+    showMessage('Please enter a valid WhatsApp number. Example: +94 77 456 8668.', true);
+    return;
+  }
+
+  const displayPhone = formatWhatsAppNumber(phone);
+  document.getElementById('phone').value = displayPhone;
 
   const items = Object.keys(selected).map(key => ({
     type: key.indexOf('PKG:') === 0 ? 'package' : 'product',
@@ -2571,7 +2598,7 @@ function placeOrder() {
     confirmationDetails.innerHTML =
       '<p><strong>Order ID | ඇණවුම් අංකය:</strong> ' + escapeHTML(result.orderId) + '</p>' +
       '<p><strong>Customer | පාරිභෝගිකයා:</strong> ' + escapeHTML(name) + '</p>' +
-      '<p><strong>WhatsApp:</strong> ' + escapeHTML(phone) + '</p>' +
+      '<p><strong>WhatsApp:</strong> ' + escapeHTML(displayPhone) + '</p>' +
       '<h3>Order Summary | ඇණවුම් සාරාංශය</h3>' +
       '<ul>' + orderLines.map(line => '<li>' + escapeHTML(line) + '</li>').join('') + '</ul>' +
       '<p><strong>Grand Total | මුළු එකතුව: ' + money(result.total) + '</strong></p>' +
