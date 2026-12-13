@@ -55,9 +55,10 @@
   document.getElementById('cartLines').innerHTML=entries.map(([key,qty])=>{
    const isPackage=key.startsWith('PKG:'),item=isPackage?packages.find(x=>String(x.code)===key.slice(4)):products.find(x=>String(x.code)===key);
    const name=item.name||item.code,price=Number(item.price)||0,line=price*qty;total+=line;
-   const img=item.image?'<img class="thumb" src="'+esc(item.image)+'" alt="'+esc(name)+'" onerror="this.outerHTML=\'<div class=&quot;placeholder&quot;>🧸</div>\'">':'<div class="placeholder">'+(isPackage?'🎁':'🧸')+'</div>';
+   const img=item.image?'<img class="thumb" src="'+esc(item.image)+'" alt="'+esc(name)+'">':'<div class="placeholder">'+(isPackage?'🎁':'🧸')+'</div>';
    return '<article class="line">'+img+'<div><div class="name">'+esc(name)+'</div><div class="code">'+esc(item.code||key)+(isPackage?' · '+t('Package','පැකේජය'):'')+'</div><div class="unit">'+money(price)+' '+t('each','එකක්')+'</div><div class="controls"><button type="button" data-dec="'+esc(key)+'" aria-label="Decrease">−</button><span>'+qty+'</span><button type="button" data-inc="'+esc(key)+'" aria-label="Increase">＋</button><button type="button" class="remove" data-remove="'+esc(key)+'">'+t('Remove','ඉවත් කරන්න')+'</button></div></div><div class="line-total">'+money(line)+'</div></article>';
   }).join('');
+  document.querySelectorAll('#cartLines img').forEach(img=>img.addEventListener('error',()=>{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='🧸';img.replaceWith(placeholder);},{once:true}));
   document.getElementById('subtotal').textContent=money(total);document.getElementById('total').textContent=money(total);
  }
  document.getElementById('cartLines').addEventListener('click',e=>{
