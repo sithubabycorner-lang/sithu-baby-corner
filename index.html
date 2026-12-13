@@ -828,11 +828,17 @@
     .individual-product-name { font-weight: bold; color: var(--dark); line-height: 1.3; font-size: 13px; overflow-wrap: anywhere; }
     .individual-product-row small { display:block; color:#6b8293; font-size:11px; margin-top:3px; }
     .individual-product-price { color: #0879b5; font-weight: bold; margin: 5px 0; font-size: 12px; }
-    .individual-product-qty { max-width: 170px; width: 100%; margin-top: 10px; padding: 9px; border: 1px solid #c9e4f5; border-radius: 10px; background: #f1f9ff; }
-    .individual-product-qty label { display: block; color: #315b83; font-size: 13px; line-height: 1.35; font-weight: 800; margin: 0 0 7px; }
-    .individual-product-qty input { display: block; width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid #9bc9e8; border-radius: 8px; background: #fff; color: #263746; font-size: 18px; font-weight: 800; text-align: center; }
-    .individual-product-qty input:disabled { background: #edf0f2; border-color: #d7dfe5; color: #7b8790; cursor: not-allowed; }
-    .individual-product-qty input:focus { outline: 3px solid rgba(121,189,232,.3); border-color: #315b83; }
+    .individual-product-qty { max-width: 190px; width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #c9e4f5; border-radius: 13px; background: linear-gradient(135deg,#f1f9ff,#fff5fa); box-shadow: 0 2px 7px rgba(49,91,131,.08); }
+    .individual-product-qty label { display: block; color: #315b83; font-size: 13px; line-height: 1.35; font-weight: 800; margin: 0 0 8px; }
+    .quantity-stepper { display: grid; grid-template-columns: 44px minmax(48px,1fr) 44px; align-items: center; gap: 7px; }
+    .quantity-stepper button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: #315b83; color: #fff; font-size: 25px; line-height: 1; font-weight: 800; cursor: pointer; box-shadow: 0 2px 5px rgba(49,91,131,.2); transition: transform .12s ease, background .12s ease; }
+    .quantity-stepper button:hover:not(:disabled) { background: #0879b5; transform: translateY(-1px); }
+    .quantity-stepper button:active:not(:disabled) { transform: scale(.94); }
+    .quantity-stepper button:disabled { background: #cbd5dd; color: #71808c; box-shadow: none; cursor: not-allowed; }
+    .quantity-stepper input { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 7px 3px; border: 2px solid #9bc9e8; border-radius: 10px; background: #fff; color: #263746; font-size: 18px; font-weight: 800; text-align: center; }
+    .quantity-stepper input:disabled { background: #edf0f2; border-color: #d7dfe5; color: #7b8790; cursor: not-allowed; }
+    .quantity-stepper input:focus { outline: 3px solid rgba(121,189,232,.3); border-color: #315b83; }
+    @media(max-width:520px){.individual-product-qty{max-width:100%;}.quantity-stepper{grid-template-columns:48px minmax(50px,1fr) 48px;gap:9px;}.quantity-stepper button{width:48px;height:48px;font-size:27px;}}
     .individual-product-row:has(input[type=checkbox]:checked) { border-color: var(--blue); background: #f5fbff; }
     .order-checkout-area { margin-top:28px; padding-top:18px; border-top:3px solid #e4eff7; }
     .home-order-panel { border: 2px solid #c9e4f5; }
@@ -2109,9 +2115,15 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <div class="individual-product-price">${money(item.price)}</div>
             <div class="individual-product-qty">
               <label for="pkgqty_${escapeHTML(item.code)}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
-              <input id="pkgqty_${escapeHTML(item.code)}" type="number" min="1" max="1000" step="1"
-                value="${qty}" ${checked ? '' : 'disabled'}
-                onchange="changeQuantity('${escapeHTML(item.code)}', this.value)">
+              <div class="quantity-stepper">
+                <button type="button" aria-label="Decrease quantity" title="Decrease quantity" ${checked ? '' : 'disabled'}
+                  onclick="adjustProductQuantity('${escapeHTML(item.code)}', -1)">−</button>
+                <input id="pkgqty_${escapeHTML(item.code)}" type="number" min="1" max="1000" step="1"
+                  value="${qty}" ${checked ? '' : 'disabled'}
+                  onchange="changeQuantity('${escapeHTML(item.code)}', this.value)">
+                <button type="button" aria-label="Increase quantity" title="Increase quantity" ${checked ? '' : 'disabled'}
+                  onclick="adjustProductQuantity('${escapeHTML(item.code)}', 1)">+</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -2378,9 +2390,15 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <div class="individual-product-price">${money(p.price)}</div>
             <div class="individual-product-qty">
               <label for="catqty_${code}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
-              <input id="catqty_${code}" type="number" min="1" max="1000" step="1"
-                value="${qty}" ${checked ? '' : 'disabled'}
-                onchange="changeQuantity('${code}', this.value)">
+              <div class="quantity-stepper">
+                <button type="button" aria-label="Decrease quantity" title="Decrease quantity" ${checked ? '' : 'disabled'}
+                  onclick="adjustProductQuantity('${code}', -1)">−</button>
+                <input id="catqty_${code}" type="number" min="1" max="1000" step="1"
+                  value="${qty}" ${checked ? '' : 'disabled'}
+                  onchange="changeQuantity('${code}', this.value)">
+                <button type="button" aria-label="Increase quantity" title="Increase quantity" ${checked ? '' : 'disabled'}
+                  onclick="adjustProductQuantity('${code}', 1)">+</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -2439,6 +2457,20 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
 
     renderProducts();
     renderSelected();
+  }
+
+  function adjustProductQuantity(code, delta) {
+    const input = document.getElementById('catqty_' + code) || document.getElementById('pkgqty_' + code);
+    if (!input || input.disabled) return;
+    const current = Math.max(1, Number(selected[code]) || Number(input.value) || 1);
+    const next = Math.min(1000, Math.max(1, current + Number(delta || 0)));
+    selected[code] = next;
+    input.value = next;
+    renderSelected();
+    const minus = input.parentElement && input.parentElement.querySelector('button:first-child');
+    const plus = input.parentElement && input.parentElement.querySelector('button:last-child');
+    if (minus) minus.disabled = next <= 1;
+    if (plus) plus.disabled = next >= 1000;
   }
 
   function changeQuantity(code, value) {
