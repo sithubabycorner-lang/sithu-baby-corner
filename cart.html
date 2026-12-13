@@ -16,6 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="sbc-shared-storefrontkit-theme">
 /* SBC StorefrontKit page theme */
+/* Keep cart navigation compact; do not inherit the homepage hero header sizing. */
+header.top{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;min-height:68px!important;height:auto!important;aspect-ratio:auto!important;padding:12px clamp(14px,4vw,40px)!important;gap:14px!important;flex-wrap:nowrap!important}
+header.top .brand{flex:0 0 auto!important}
+header.top>div{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 1 auto!important}
+@media(max-width:600px){header.top{min-height:0!important;flex-wrap:wrap!important;padding:10px 13px!important}header.top>div{width:100%!important;justify-content:space-between!important;flex-wrap:wrap!important}}
+
 :root{--sk-ink:#29495c;--sk-muted:#71818d;--sk-pink:#df8ca8;--sk-line:#eee3e9;--sk-shadow:0 14px 38px rgba(41,73,92,.09)}
 html{scroll-behavior:smooth}
 body{font-family:"DM Sans",Arial,sans-serif!important;background:linear-gradient(135deg,#fff9f7 0%,#f7f1f7 48%,#e5f4fa 100%)!important;color:var(--sk-ink)!important;min-height:100vh}
