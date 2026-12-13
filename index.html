@@ -2851,6 +2851,10 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   function renderProducts() {
     const search = document.getElementById('search').value.toLowerCase().trim();
     const container = document.getElementById('products');
+    const isSinhala = document.body.dataset.sbcLanguage === 'si';
+    const viewDetailsLabel = isSinhala ? 'විස්තර බලන්න' : 'View Details';
+    const addToCartLabel = isSinhala ? 'කරත්තයට එක් කරන්න' : 'Add to Cart';
+    const addedToCartLabel = isSinhala ? 'කරත්තයට එක් කර ඇත ✓' : 'Added to Cart ✓';
 
     const categoryProducts = currentProductView === 'all'
       ? allProducts.slice()
@@ -2900,8 +2904,8 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
             <small>${code}</small>
             <div class="individual-product-price">${money(p.price)}</div>
             <div class="sbc-product-actions">
-              <button type="button" class="sbc-product-view-btn" onclick="openProductDetail('${code}')">View Details</button>
-              <button type="button" class="sbc-product-add-btn" onclick="addProductToCart('${code}')">${checked ? 'Added to Cart ✓' : 'Add to Cart'}</button>
+              <button type="button" class="sbc-product-view-btn" onclick="openProductDetail('${code}')">${viewDetailsLabel}</button>
+              <button type="button" class="sbc-product-add-btn" onclick="addProductToCart('${code}')">${checked ? addedToCartLabel : addToCartLabel}</button>
             </div>
             <div class="individual-product-qty">
               <label for="catqty_${code}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
