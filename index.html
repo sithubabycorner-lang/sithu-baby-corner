@@ -2116,12 +2116,12 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <div class="individual-product-qty">
               <label for="pkgqty_${escapeHTML(item.code)}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
               <div class="quantity-stepper">
-                <button type="button" aria-label="Decrease quantity" title="Decrease quantity" ${checked ? '' : 'disabled'}
+                <button type="button" aria-label="Decrease quantity" title="Decrease quantity" ${checked && qty > 1 ? '' : 'disabled'}
                   onclick="adjustProductQuantity('${escapeHTML(item.code)}', -1)">−</button>
                 <input id="pkgqty_${escapeHTML(item.code)}" type="number" min="1" max="1000" step="1"
                   value="${qty}" ${checked ? '' : 'disabled'}
                   onchange="changeQuantity('${escapeHTML(item.code)}', this.value)">
-                <button type="button" aria-label="Increase quantity" title="Increase quantity" ${checked ? '' : 'disabled'}
+                <button type="button" aria-label="Increase quantity" title="Increase quantity" ${checked && qty < 1000 ? '' : 'disabled'}
                   onclick="adjustProductQuantity('${escapeHTML(item.code)}', 1)">+</button>
               </div>
             </div>
@@ -2482,6 +2482,12 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
       selected[code] = Math.min(quantity, 1000);
     }
 
+    const input = document.getElementById('catqty_' + code) || document.getElementById('pkgqty_' + code);
+    if (input && input.parentElement) {
+      const buttons = input.parentElement.querySelectorAll('button');
+      if (buttons[0]) buttons[0].disabled = input.disabled || selected[code] <= 1;
+      if (buttons[1]) buttons[1].disabled = input.disabled || selected[code] >= 1000;
+    }
     renderSelected();
   }
 
