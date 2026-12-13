@@ -1470,8 +1470,8 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
   <p class="sbc-welcome-line">Welcome to our Online Product Catalogue</p>
   <p class="sbc-tagline-line">Tiny Wonders, A World of Childhood</p>
   <nav class="sbc-language-switch" aria-label="Choose website language">
-    <a href="/en" data-lang-link="en">English</a>
-    <a href="/si" data-lang-link="si">සිංහල</a>
+    <a href="/?lang=en" data-lang-link="en">English</a>
+    <a href="/?lang=si" data-lang-link="si">සිංහල</a>
   </nav>
 </header>
 
@@ -2819,7 +2819,8 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
 /* Separate English and Sinhala storefront routes. All commerce/API actions remain shared. */
 (function(){
   const path=window.location.pathname.replace(/\/+$/,'')||'/';
-  const language=path==='/si'?'si':'en';
+  const params=new URLSearchParams(window.location.search);
+  const language=(path==='/si'||path.startsWith('/si/')||params.get('lang')==='si')?'si':'en';
   document.body.dataset.sbcLanguage=language;
   document.documentElement.lang=language==='si'?'si':'en';
   document.title=language==='si'?'සිතු බේබි කෝනර් | ළදරු නිෂ්පාදන':'Sithu Baby Corner | Baby Products';
