@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 620" role="img" aria-label="Pastel baby nursery illustration">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff8f4"/><stop offset=".55" stop-color="#eaf6fb"/><stop offset="1" stop-color="#fcecf3"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1800" height="620" fill="url(#bg)"/>
+<circle cx="350" cy="170" r="300" fill="url(#glow)"/><circle cx="1450" cy="80" r="240" fill="url(#glow)"/>
+<g fill="#fff" opacity=".8"><path d="M90 155c0-34 28-62 62-62 17-48 86-51 107-6 42-6 75 24 75 62 0 35-28 63-63 63H153c-35 0-63-25-63-57z"/><path d="M1280 125c0-29 24-53 53-53 15-42 75-45 94-5 36-5 65 21 65 54 0 30-24 54-54 54h-104c-30 0-54-22-54-50z"/></g>
+<g fill="#f6d58c"><path d="M1130 82l12 27 29 3-22 19 7 28-26-15-25 15 6-28-21-19 29-3z"/><path d="M1600 170l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z"/></g>
+<g transform="translate(1180 180)">
+ <ellipse cx="265" cy="350" rx="310" ry="45" fill="#d8e8eb" opacity=".55"/>
+ <path d="M100 255c-45-30-54-90-18-132 28-34 71-40 107-24 24-43 84-52 120-18 43-5 77 28 77 69 0 26-14 50-35 63 28 33 21 85-16 108-35 21-81 10-101-23-32 33-88 29-114-9-39 4-75-9-91-34z" fill="#c98f69"/>
+ <ellipse cx="250" cy="215" rx="150" ry="135" fill="#e5b58e"/>
+ <circle cx="137" cy="111" r="55" fill="#dca57e"/><circle cx="365" cy="111" r="55" fill="#dca57e"/>
+ <circle cx="137" cy="111" r="30" fill="#f4d4bc"/><circle cx="365" cy="111" r="30" fill="#f4d4bc"/>
+ <ellipse cx="250" cy="244" rx="102" ry="82" fill="#f7dfca"/>
+ <circle cx="205" cy="204" r="10" fill="#49372e"/><circle cx="295" cy="204" r="10" fill="#49372e"/>
+ <ellipse cx="250" cy="245" rx="18" ry="13" fill="#6c4938"/><path d="M250 258q-20 25-40 0m40 0q20 25 40 0" fill="none" stroke="#805846" stroke-width="6" stroke-linecap="round"/>
+ <path d="M200 298q50 40 100 0" fill="none" stroke="#83b9d5" stroke-width="22" stroke-linecap="round"/>
+ <path d="M190 295l60 28 60-28" fill="none" stroke="#d8eff9" stroke-width="12"/>
+</g>
+<g transform="translate(1510 330)"><rect x="0" y="80" width="210" height="120" rx="18" fill="#fff" stroke="#e8d9d0" stroke-width="8"/><path d="M-10 90l115-75 115 75" fill="#f5e5d8" stroke="#e8d9d0" stroke-width="8"/><rect x="75" y="110" width="60" height="90" rx="10" fill="#b9d9e9"/><path d="M105 120l8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2z" fill="#fff"/>
+</g>
+<g transform="translate(930 385)" fill="#d7a66f" stroke="#bd8958" stroke-width="10" stroke-linejoin="round"><path d="M20 65q20-85 105-70 55 10 75 65l-20 22H50z"/><path d="M75 12q-25-60 12-78 42-10 46 48l-20 42z"/><circle cx="119" cy="-23" r="7" fill="#684a35" stroke="none"/><path d="M25 85q75 55 170 0" fill="none" stroke-width="14"/></g>
+<g fill="#c5dfee"><rect x="1020" y="500" width="72" height="72" rx="12"/><rect x="1100" y="520" width="62" height="52" rx="10" fill="#f5c9d8"/></g>
+<g fill="#fff" opacity=".7"><circle cx="760" cy="110" r="8"/><circle cx="850" cy="210" r="6"/><circle cx="1040" cy="85" r="7"/><circle cx="1730" cy="270" r="7"/></g>
+<rect y="545" width="1800" height="75" fill="url(#floor)"/>
+</svg>
