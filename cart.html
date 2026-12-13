@@ -15,7 +15,7 @@
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" id="homeLink" href="/"><span class="mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a><a class="pill" id="continueTop" href="/">Continue Shopping</a></header>
+<header class="top"><a class="brand" id="homeLink" href="/"><span class="mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a><div style="display:flex;gap:8px;align-items:center"><a class="pill" id="langEn" href="#">EN</a><a class="pill" id="langSi" href="#">සිං</a><a class="pill" id="continueTop" href="/">Continue Shopping</a></div></header>
 <main class="wrap">
  <div class="heading"><div><h1 id="title">Your Shopping Cart</h1><p id="subtitle">Review your selected products before checkout.</p></div><span id="itemCount"></span></div>
  <div id="empty" class="items empty" hidden><div class="emoji">🛒</div><h2 id="emptyTitle">Your cart is empty</h2><p id="emptyText">Explore our baby essentials and add something lovely.</p><a id="shopLink" href="/">Explore Products</a></div>
@@ -31,10 +31,13 @@
  document.documentElement.lang=lang;
  const t=(en,si)=>lang==='si'?si:en, home='/?lang='+lang;
  ['homeLink','continueTop','shopLink','continue'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=home;});
+ document.getElementById('langEn').href='/cart.html?lang=en';
+ document.getElementById('langSi').href='/cart.html?lang=si';
  document.getElementById('checkout').href=home+'&checkout=1';
  const labels={title:['Your Shopping Cart','ඔබගේ සාප්පු කරත්තය'],subtitle:['Review your selected products before checkout.','ගෙවීමට පෙර ඔබ තෝරාගත් භාණ්ඩ පරීක්ෂා කරන්න.'],emptyTitle:['Your cart is empty','ඔබගේ කරත්තය හිස්ය'],emptyText:['Explore our baby essentials and add something lovely.','අපගේ ළදරු භාණ්ඩ අතරින් ඔබට අවශ්‍ය දේ තෝරන්න.'],shop:['Explore Products','භාණ්ඩ බලන්න'],summary:['Order Summary','ඇණවුම් සාරාංශය'],subtotal:['Subtotal','උප එකතුව'],delivery:['Delivery','බෙදාහැරීම'],deliveryValue:['Confirmed at checkout','ගෙවීමේදී තහවුරු කරනු ලැබේ'],total:['Estimated Total','ඇස්තමේන්තුගත මුළු මුදල'],checkout:['Proceed to Checkout','ගෙවීමට ඉදිරියට යන්න'],continue:['Continue Shopping','තවදුරටත් තෝරන්න']};
  document.getElementById('title').textContent=t(...labels.title);document.getElementById('subtitle').textContent=t(...labels.subtitle);document.getElementById('emptyTitle').textContent=t(...labels.emptyTitle);document.getElementById('emptyText').textContent=t(...labels.emptyText);document.getElementById('shopLink').textContent=t(...labels.shop);document.getElementById('summaryTitle').textContent=t(...labels.summary);document.getElementById('subtotalLabel').textContent=t(...labels.subtotal);document.getElementById('deliveryLabel').textContent=t(...labels.delivery);document.getElementById('deliveryValue').textContent=t(...labels.deliveryValue);document.getElementById('totalLabel').textContent=t(...labels.total);document.getElementById('checkout').textContent=t(...labels.checkout);document.getElementById('continue').textContent=t(...labels.continue);document.getElementById('continueTop').textContent=t('Continue Shopping','තවදුරටත් තෝරන්න');
  const money=v=>'Rs. '+Number(v||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function imageUrl(value){const raw=String(value||'').trim();try{const u=new URL(raw);if(u.hostname==='drive.google.com'||u.hostname==='www.drive.google.com'){const m=u.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);const id=(m&&m[1])||u.searchParams.get('id');if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1000';}}catch(_){}return raw;}
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let products=[],packages=[];
  async function load(){
@@ -55,7 +58,7 @@
   document.getElementById('cartLines').innerHTML=entries.map(([key,qty])=>{
    const isPackage=key.startsWith('PKG:'),item=isPackage?packages.find(x=>String(x.code)===key.slice(4)):products.find(x=>String(x.code)===key);
    const name=item.name||item.code,price=Number(item.price)||0,line=price*qty;total+=line;
-   const img=item.image?'<img class="thumb" src="'+esc(item.image)+'" alt="'+esc(name)+'">':'<div class="placeholder">'+(isPackage?'🎁':'🧸')+'</div>';
+   const img=item.image?'<img class="thumb" src="'+esc(imageUrl(item.image))+'" alt="'+esc(name)+'">':'<div class="placeholder">'+(isPackage?'🎁':'🧸')+'</div>';
    return '<article class="line">'+img+'<div><div class="name">'+esc(name)+'</div><div class="code">'+esc(item.code||key)+(isPackage?' · '+t('Package','පැකේජය'):'')+'</div><div class="unit">'+money(price)+' '+t('each','එකක්')+'</div><div class="controls"><button type="button" data-dec="'+esc(key)+'" aria-label="Decrease">−</button><span>'+qty+'</span><button type="button" data-inc="'+esc(key)+'" aria-label="Increase">＋</button><button type="button" class="remove" data-remove="'+esc(key)+'">'+t('Remove','ඉවත් කරන්න')+'</button></div></div><div class="line-total">'+money(line)+'</div></article>';
   }).join('');
   document.querySelectorAll('#cartLines img').forEach(img=>img.addEventListener('error',()=>{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='🧸';img.replaceWith(placeholder);},{once:true}));
