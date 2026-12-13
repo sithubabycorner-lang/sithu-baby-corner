@@ -1768,6 +1768,25 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
         min-height: 24px;
       }
     }
+
+    /* Keep English typography consistent with the clean Sinhala presentation.
+       Product cards and product quantity controls are intentionally untouched. */
+    body[data-sbc-language="en"] {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    body[data-sbc-language="en"] header h1.sbc-brand-title,
+    body[data-sbc-language="en"] .panel h2,
+    body[data-sbc-language="en"] .sbc-video-copy h2,
+    body[data-sbc-language="en"] .package-title {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+    body[data-sbc-language="en"] .category-card .category-name-en,
+    body[data-sbc-language="en"] .category-card .category-name-si {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-weight: 800;
+    }
 </style>
 </head>
 
