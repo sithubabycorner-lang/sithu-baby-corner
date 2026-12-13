@@ -2822,50 +2822,7 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   function openProductDetail(code) {
     const lang = document.body.dataset.sbcLanguage || 'en';
     window.location.href = '/product.html?code=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang);
-    return;
-    const product = allProducts.find(item => String(item.code) === String(code));
-    if (!product) return;
-    closeProductDetail();
-    const isSinhala = document.body.dataset.sbcLanguage === 'si';
-    const name = escapeHTML(product.name || product.code);
-    const imageUrl = product.image ? escapeHTML(normalizeImageUrl(product.image)) : '';
-    const description = escapeHTML(product.description || product.details || product.shortDescription || '');
-    const category = allCategories.find(item => String(item.code) === String(product.category));
-    const categoryName = category ? escapeHTML(getCategoryDisplayName(category)) : escapeHTML(product.category || '');
-    const image = imageUrl
-      ? `<img class="sbc-product-detail-image" src="${imageUrl}" alt="${name}" onerror="this.outerHTML='<div class=&quot;sbc-product-detail-placeholder&quot;>🧸</div>'">`
-      : '<div class="sbc-product-detail-placeholder">🧸</div>';
-    const detail = description || (isSinhala ? 'මෙම භාණ්ඩය පිළිබඳ වැඩි විස්තර සඳහා අප අමතන්න.' : 'Contact us for more information about this item.');
-    const backdrop = document.createElement('div');
-    backdrop.className = 'sbc-product-detail-backdrop';
-    backdrop.id = 'sbcProductDetailBackdrop';
-    backdrop.setAttribute('role', 'presentation');
-    backdrop.innerHTML = `
-      <section class="sbc-product-detail-page" role="dialog" aria-modal="true" aria-labelledby="sbcProductDetailTitle">
-        <button type="button" class="sbc-product-detail-close" aria-label="Close" onclick="closeProductDetail()">×</button>
-        <div>${image}</div>
-        <div class="sbc-product-detail-info">
-          <div class="sbc-product-detail-code">${escapeHTML(product.code || '')} · ${categoryName}</div>
-          <h2 class="sbc-product-detail-title" id="sbcProductDetailTitle">${name}</h2>
-          <div class="sbc-product-detail-price">${money(product.price)}</div>
-          <p class="sbc-product-detail-description">${detail}</p>
-          <button type="button" class="sbc-product-detail-add" onclick="addProductToCart('${escapeHTML(product.code)}');closeProductDetail()">${isSinhala ? 'කරත්තයට එක් කරන්න' : 'Add to Cart'}</button>
-        </div>
-      </section>`;
-    backdrop.addEventListener('click', event => {
-      if (event.target === backdrop) closeProductDetail();
-    });
-    document.body.appendChild(backdrop);
   }
-
-  function closeProductDetail() {
-    const backdrop = document.getElementById('sbcProductDetailBackdrop');
-    if (backdrop) backdrop.remove();
-  }
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeProductDetail();
-  });
 
   function renderProducts() {
     const search = document.getElementById('search').value.toLowerCase().trim();
