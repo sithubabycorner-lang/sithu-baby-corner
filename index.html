@@ -1788,9 +1788,121 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
       font-weight: 800;
     }
 </style>
+
+<style id="sbc-storefrontkit-theme">
+/* StorefrontKit-inspired customer storefront skin. Existing SBC order and data logic is preserved. */
+:root{
+ --blue:#72b8d8;--dark:#254b60;--pale:#fff9f7;--white:#fff;--text:#263746;
+ --border:#e8dfe5;--header-start:#fce8ef;--header-end:#e6f5fb;
+ --product-photo-bg:#f8fbfc;--sk-ink:#243746;--sk-muted:#71818d;
+ --sk-primary:#df8ca8;--sk-primary-dark:#bd6686;--sk-surface:#fff;
+ --sk-shadow:0 12px 34px rgba(45,66,82,.08);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif;background:#fffaf9;color:var(--sk-ink);overflow-x:hidden}
+.sk-announcement{background:#29495c;color:#fff;text-align:center;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.35px}
+.sk-store-nav{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;padding:10px clamp(14px,4vw,54px);background:rgba(255,255,255,.96);border-bottom:1px solid #eee5e9;box-shadow:0 5px 22px rgba(39,61,78,.06);backdrop-filter:blur(14px)}
+.sk-store-brand{display:flex;align-items:center;gap:10px;color:#29495c;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.7px;white-space:nowrap}
+.sk-store-brand small{display:block;font-size:10px;letter-spacing:.15px;font-weight:500;color:#87949d;margin-top:3px}
+.sk-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fde5ed,#e2f4fb);font-size:24px}
+.sk-store-links,.sk-store-actions{display:flex;align-items:center;gap:clamp(10px,2vw,25px)}
+.sk-store-links a{color:#526675;text-decoration:none;font-size:13px;font-weight:700}
+.sk-store-links a:hover{color:var(--sk-primary-dark)}
+.sk-store-actions{gap:8px}
+.sk-language-link,.sk-cart-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #e8dfe5;border-radius:999px;text-decoration:none;color:#38586b;font-size:12px;font-weight:800;background:#fff}
+.sk-language-link[aria-current=page]{background:#29495c;color:#fff;border-color:#29495c}
+.sk-cart-link{background:#df8ca8;color:#fff;border-color:#df8ca8;padding-inline:16px}
+header{min-height:clamp(330px,42vw,540px);aspect-ratio:auto;justify-content:center;padding:45px 16px 42px;background:linear-gradient(125deg,#fde8ef 0%,#f7f3f8 48%,#e3f4fb 100%);border:0}
+#sbcTopBanner{z-index:0}
+#sbcTopBanner img{object-fit:cover;opacity:.38}
+header::before{background:linear-gradient(90deg,rgba(255,250,250,.76),rgba(255,255,255,.42))}
+#sbcWebsiteLogo{width:min(var(--sbc-logo-size,150px),28vw);height:min(var(--sbc-logo-size,150px),28vw);margin-bottom:12px}
+.logo{font-size:54px;margin-bottom:8px}
+header h1.sbc-brand-title{font-family:Georgia,"Noto Serif",serif;font-size:clamp(34px,5.3vw,62px);color:#29495c;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 35px rgba(56,76,90,.10);padding:12px 28px}
+header p.sbc-welcome-line{font-size:clamp(15px,2vw,21px);background:rgba(255,255,255,.8);border:1px solid #fff;color:#456577}
+header p.sbc-tagline-line{background:rgba(255,247,250,.9);border:1px solid #f4dce6;color:#956079}
+.sbc-language-switch{margin-top:12px}
+.sbc-language-switch a{background:#fff;border:1px solid #e9d9e1;color:#38586b;font-weight:800}
+.sbc-language-switch a[aria-current=page]{background:#29495c;color:#fff}
+.sbc-video-feature{max-width:1280px;margin:30px auto 12px;padding:clamp(18px,3vw,34px);border:1px solid #eee3e8;border-radius:24px;background:linear-gradient(120deg,#fff,#f5fafd);box-shadow:var(--sk-shadow)}
+.sbc-video-copy h2{font-family:Georgia,serif;color:#29495c}
+.container{max-width:1440px;margin:0 auto;padding:20px clamp(12px,3vw,42px) 46px}
+.panel{border:1px solid #eee5e9;border-radius:22px;padding:clamp(16px,2.5vw,28px);margin-bottom:24px;box-shadow:var(--sk-shadow);background:#fff}
+.panel h2{font-family:Georgia,"Noto Serif",serif;color:#29495c;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.3px}
+.panel>p,.section-heading>p{color:#7a8992;line-height:1.65}
+.categories{gap:16px}
+.category-card{border:1px solid #eee1e7!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#fff8fa)!important;box-shadow:0 8px 22px rgba(48,70,84,.06);transition:transform .2s,box-shadow .2s}
+.category-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(48,70,84,.12)}
+.products{gap:18px}
+.product{border:1px solid #eee5e9;border-radius:18px;box-shadow:0 8px 24px rgba(40,62,77,.06);transition:transform .2s,box-shadow .2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(40,62,77,.11)}
+.product img{background:#f8fbfc;padding:12px}
+.product-info{padding:15px}
+.product-name{color:#314f60;font-size:15px;line-height:1.4}
+.price{color:#bd6686;font-size:16px}
+.select-btn,.main-btn{background:#29495c;border-radius:999px;transition:background .2s,transform .2s}
+.select-btn:hover,.main-btn:hover{background:#df8ca8;transform:translateY(-1px)}
+.select-btn.selected{background:#16845a}
+.search{border:1px solid #e8dfe5;border-radius:999px;padding:14px 18px;background:#fff;box-shadow:0 5px 18px rgba(40,62,77,.04)}
+.search:focus,input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.18);border-color:#df8ca8}
+.bulk-select-btn,.back-btn,.home-btn,.individual-items-btn{border-radius:999px!important}
+.packages-grid{gap:18px}
+.package-card{border-radius:20px!important;border:1px solid #eee3e8!important;box-shadow:0 9px 24px rgba(40,62,77,.06)}
+.package-card:hover{transform:translateY(-3px)}
+#cartPanel,.home-order-panel,#customerPanel{border-radius:22px}
+.total{background:linear-gradient(120deg,#fceaf0,#eaf6fb);border-radius:16px}
+.total strong{color:#29495c}
+.form-grid{gap:16px}
+input,textarea,select{border-color:#e8dfe5;border-radius:12px}
+footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
+.whatsapp-float{box-shadow:0 8px 24px rgba(24,110,65,.22)}
+@media(max-width:760px){
+ .sk-store-nav{min-height:64px;gap:8px;padding:8px 12px;flex-wrap:wrap}
+ .sk-store-brand{font-size:11px;gap:7px}
+ .sk-brand-mark{width:34px;height:34px;font-size:20px;border-radius:11px}
+ .sk-store-brand small{font-size:9px}
+ .sk-store-links{order:3;width:100%;justify-content:center;padding:4px 0 2px;border-top:1px solid #f2e9ed}
+ .sk-store-links a{font-size:11px}
+ .sk-store-actions{margin-left:auto}
+ .sk-language-link,.sk-cart-link{min-height:32px;padding:6px 9px;font-size:11px}
+ header{min-height:320px;padding:28px 12px 26px}
+ header h1.sbc-brand-title{font-size:clamp(27px,8vw,42px);padding:10px 16px}
+ header p.sbc-welcome-line,header p.sbc-tagline-line{font-size:14px;padding:7px 12px}
+ .sbc-video-feature{margin:16px 12px;border-radius:18px}
+ .container{padding:12px 10px 32px}
+ .panel{border-radius:18px;padding:15px;margin-bottom:16px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{border-radius:14px}
+ .product-info{padding:10px}
+ .product-name{font-size:13px;min-height:0}
+ .price{font-size:14px;margin-bottom:8px}
+ .select-btn{padding:10px 8px;font-size:13px}
+ .packages-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:1}
+ .selected-item{grid-template-columns:minmax(0,1fr) 76px 76px;gap:7px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
 </head>
 
 <body data-sbc-page="home">
+<div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
+<nav class="sk-store-nav" aria-label="Main navigation">
+  <a class="sk-store-brand" href="/" aria-label="Sithu Baby Corner home"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a>
+  <div class="sk-store-links">
+    <a href="#categoriesPanel" data-i18n="navCategories">Categories</a>
+    <a href="#packagesPanel" data-i18n="navPackages">Baby Packages</a>
+    <a href="#productsPanel" data-i18n="navProducts">Products</a>
+  </div>
+  <div class="sk-store-actions">
+    <a class="sk-language-link" href="/?lang=en" data-lang-link="en">EN</a>
+    <a class="sk-language-link" href="/?lang=si" data-lang-link="si">සිං</a>
+    <a class="sk-cart-link" href="#homeOrderArea" aria-label="Go to selected products">🛒 <span data-i18n="navOrder">My Order</span></a>
+  </div>
+</nav>
+
 <div id="sbcBackground" aria-hidden="true"><div id="sbcBackgroundImage"></div><div id="sbcBackgroundOverlay"></div></div>
 
 <header>
