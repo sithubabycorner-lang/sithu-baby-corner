@@ -47,3 +47,13 @@ input,select,textarea{border-radius:3px!important;border-color:#dfe5e8!important
 .sumrow.total{border-color:var(--sbc-famms-line)!important}
 footer{background:var(--sbc-famms-ink)!important;color:#fff!important}
 @media(max-width:760px){header{min-height:285px!important} .panel{padding:16px!important}.wrap{width:calc(100% - 24px)!important}.product{padding:14px!important}}
+
+
+/* SBC baby-themed hero artwork and brand lockup */
+header.sbc-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;min-height:clamp(290px,35vw,520px)!important;aspect-ratio:1800/620!important;padding:24px 16px 34px!important;background:#edf7fb!important;border:0!important}
+#sbcTopBanner{display:block!important;position:absolute!important;inset:0!important;z-index:-2!important;width:100%!important;height:100%!important;overflow:hidden!important;line-height:0!important}
+#sbcTopBanner img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+header.sbc-hero .logo{display:grid!important;place-items:center!important;width:64px!important;height:64px!important;margin:0 auto 8px!important;border:3px solid #fff!important;border-radius:50%!important;background:rgba(255,255,255,.92)!important;box-shadow:0 5px 18px rgba(0,44,62,.16)!important;font-size:31px!important}
+header.sbc-hero h1.sbc-brand-title{color:#002c3e!important;background:rgba(255,255,255,.94)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:4px!important;box-shadow:0 5px 20px rgba(0,44,62,.12)!important;padding:9px 24px!important}
+header.sbc-hero p.sbc-welcome-line,header.sbc-hero p.sbc-tagline-line{border-radius:3px!important;box-shadow:0 4px 14px rgba(0,44,62,.1)!important}
+@media(max-width:600px){header.sbc-hero{min-height:310px!important;aspect-ratio:auto!important;padding:18px 12px 24px!important}#sbcTopBanner img{object-position:62% center!important}header.sbc-hero .logo{width:54px!important;height:54px!important;font-size:27px!important}}
