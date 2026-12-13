@@ -63,7 +63,8 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;backg
    const cat=cats.find(c=>String(c.code)===String(product.category));
    const name=String(product.name||product.code||'');
    document.title=name+' · Sithu Baby Corner';
-   document.getElementById('crumbProduct').textContent=name;\n   document.getElementById('quantityLabel').textContent=t('Quantity','ප්‍රමාණය');\n   document.getElementById('addLabel').textContent=t('Add to Cart','කරත්තයට එක් කරන්න');
+   document.getElementById('crumbProduct').textContent=name;
+   document.getElementById('quantityLabel').textContent=t('Quantity','ප්‍රමාණය');\n   document.getElementById('addLabel').textContent=t('Add to Cart','කරත්තයට එක් කරන්න');
    document.getElementById('name').textContent=name;
    document.getElementById('code').textContent=String(product.code||'');
    document.getElementById('category').textContent=cat?(lang==='si'?(cat.nameSinhala||cat.nameEnglish||cat.name||''):(cat.nameEnglish||cat.name||'')):(product.category||'');
