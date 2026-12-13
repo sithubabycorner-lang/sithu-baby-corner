@@ -134,7 +134,7 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
 
 
 /* Famms-style shop catalogue: display real SBC products as a responsive product-card grid. */
-#productsPanel .individual-product-list{
+#productsPanel #products{
  display:grid!important;
  grid-template-columns:repeat(4,minmax(0,1fr))!important;
  gap:22px!important;
@@ -241,15 +241,15 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
 #productsPanel .individual-product-qty{margin-top:10px!important}
 #productsPanel .individual-product-qty>label{font-size:11px!important}
 @media(max-width:1050px){
- #productsPanel .individual-product-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ #productsPanel #products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
 }
 @media(max-width:680px){
- #productsPanel .individual-product-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ #productsPanel #products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
  #productsPanel .individual-product-row{padding:9px!important}
  #productsPanel .individual-product-name{font-size:12px!important;min-height:40px!important}
  #productsPanel .individual-product-price{font-size:14px!important}
  #productsPanel .sbc-product-actions button{font-size:10px!important;padding:9px 6px!important}
 }
 @media(max-width:360px){
- #productsPanel .individual-product-list{grid-template-columns:1fr!important}
+ #productsPanel #products{grid-template-columns:1fr!important}
 }
