@@ -57,3 +57,29 @@ header.sbc-hero .logo{display:grid!important;place-items:center!important;width:
 header.sbc-hero h1.sbc-brand-title{color:#002c3e!important;background:rgba(255,255,255,.94)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:4px!important;box-shadow:0 5px 20px rgba(0,44,62,.12)!important;padding:9px 24px!important}
 header.sbc-hero p.sbc-welcome-line,header.sbc-hero p.sbc-tagline-line{border-radius:3px!important;box-shadow:0 4px 14px rgba(0,44,62,.1)!important}
 @media(max-width:600px){header.sbc-hero{min-height:310px!important;aspect-ratio:auto!important;padding:18px 12px 24px!important}#sbcTopBanner img{object-position:62% center!important}header.sbc-hero .logo{width:54px!important;height:54px!important;font-size:27px!important}}
+
+
+/* Visible animated hero background: keep artwork behind the header content. */
+header.sbc-hero{background:#edf7fb url('/images/sbc-baby-banner.svg') center center/cover no-repeat!important}
+header.sbc-hero #sbcTopBanner{display:none!important}
+header.sbc-hero::before{
+ content:"";position:absolute!important;inset:-3%!important;z-index:0!important;pointer-events:none!important;
+ background:url('/images/sbc-baby-banner.svg') center center/cover no-repeat!important;
+ animation:sbcNurseryDrift 24s ease-in-out infinite alternate!important;
+}
+header.sbc-hero::after{
+ content:"";position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:
+ radial-gradient(circle at 12% 22%,rgba(255,255,255,.78) 0 2px,transparent 4px),
+ radial-gradient(circle at 27% 70%,rgba(255,255,255,.7) 0 3px,transparent 5px),
+ radial-gradient(circle at 72% 18%,rgba(255,255,255,.8) 0 2px,transparent 5px),
+ radial-gradient(circle at 88% 64%,rgba(255,255,255,.75) 0 3px,transparent 6px),
+ linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.14));
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+ animation:sbcNurserySparkle 8s ease-in-out infinite alternate!important;
+}
+header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!important}
+@keyframes sbcNurseryDrift{from{transform:scale(1.02) translate3d(-.4%,0,0)}to{transform:scale(1.10) translate3d(.6%,-.5%,0)}}
+@keyframes sbcNurserySparkle{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){header.sbc-hero::before,header.sbc-hero::after{animation:none!important}}
+@media(max-width:600px){header.sbc-hero::before{background-position:62% center!important}}
