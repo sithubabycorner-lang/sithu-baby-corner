@@ -1368,22 +1368,17 @@ footer{background:#29495c!important;color:#fff!important}
       <p>Browse our baby and mother product categories. | අපගේ ළදරු සහ මව සඳහා වන භාණ්ඩ කාණ්ඩ තෝරන්න.</p>
     </div>
     <div id="categoryStatus" class="status-text"></div>
-    <button class="category-card all-products-card" type="button" onclick="openAllProducts()">
-      <div class="category-icon">🛍️</div>
-      <div class="category-name-en">All Products</div>
-      <div class="category-name-si">සියලුම භාණ්ඩ</div>
-    </button>
     <div class="categories" id="categories"></div>
   </section>
   <div id="homeCheckoutSlot"></div>
 
-  <section class="panel" id="productsPanel" style="display:none;">
-    <div class="page-nav">
+  <section class="panel" id="productsPanel">
+    <div class="page-nav" id="productsPageNav" style="display:none;">
       <button class="back-btn" type="button" onclick="backToHome()">← Back | ආපසු</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
-    <h2 id="currentCategoryTitle">Our Products | අපගේ නිෂ්පාදන</h2>
-    <p id="currentCategorySubtitle">Select the products you wish to purchase. | ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.</p>
+    <h2 id="currentCategoryTitle">🛍️ All Products | සියලුම භාණ්ඩ</h2>
+    <p id="currentCategorySubtitle">Browse and shop all our baby and mother care products. | අපගේ සියලුම ළදරු සහ මව්වරුන්ගේ භාණ්ඩ තෝරා මිලදී ගන්න.</p>
     <div class="ordering-whatsapp-support">
       <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">💬 WhatsApp Support</a>
       <span>+94 76 749 9056</span>
@@ -1534,7 +1529,7 @@ footer{background:#29495c!important;color:#fff!important}
   let allPackages = [];
   let currentCategoryCode = null;
   let currentPackageCode = null;
-  let currentProductView = 'home';
+  let currentProductView = 'all';
   const selected = window.SBCStorefrontCart ? window.SBCStorefrontCart.read() : {};
   let sbcProductsLoaded = false;
   let sbcPackagesLoaded = false;
@@ -1901,6 +1896,7 @@ footer{background:#29495c!important;color:#fff!important}
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
+    document.getElementById('productsPageNav').style.display = 'flex';
 
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
@@ -1938,14 +1934,18 @@ footer{background:#29495c!important;color:#fff!important}
 
     moveCheckoutHome();
     currentCategoryCode = null;
-    currentProductView = 'home';
+    currentProductView = 'all';
     currentPackageCode = null;
-    document.getElementById('productsPanel').style.display = 'none';
+    document.getElementById('productsPanel').style.display = 'block';
+    document.getElementById('productsPageNav').style.display = 'none';
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('packagesPanel').style.display = 'block';
     document.getElementById('categoriesPanel').style.display = 'block';
     document.getElementById('search').value = '';
+    document.getElementById('currentCategoryTitle').textContent = '🛍️ All Products | සියලුම භාණ්ඩ';
+    document.getElementById('currentCategorySubtitle').textContent = 'Browse and shop all our baby and mother care products. | අපගේ සියලුම ළදරු සහ මව්වරුන්ගේ භාණ්ඩ තෝරා මිලදී ගන්න.';
+    renderProducts();
     renderSelected();
     window.scrollTo(0, 0);
   }
