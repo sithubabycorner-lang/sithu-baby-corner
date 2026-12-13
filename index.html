@@ -2077,6 +2077,11 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
      rel="noopener">
      💬 Send Order to WhatsApp
   </a>
+  <a id="homeMenuBtn"
+     href="/"
+     style="display:none;max-width:420px;margin:12px auto 24px;padding:14px 20px;border-radius:12px;background:#29495c;color:#fff;text-align:center;text-decoration:none;font-weight:800;">
+     🏠 Return to Home Menu | මුල් පිටුවට යන්න
+  </a>
   <section class="panel" id="customerPanel" style="display:none;">
     <h2>👤 Customer Information | පාරිභෝගික තොරතුරු</h2>
 
@@ -3012,6 +3017,7 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
       document.getElementById('orderConfirmation').style.display = 'none';
       document.getElementById('whatsappBtn').style.display = 'none';
       document.getElementById('whatsappBtn').removeAttribute('href');
+      document.getElementById('homeMenuBtn').style.display = 'none';
     }
     document.getElementById('cartPanel').style.display = codes.length ? 'block' : 'none';
     document.getElementById('customerPanel').style.display = codes.length ? 'block' : 'none';
@@ -3273,6 +3279,7 @@ function placeOrder() {
     confirmation.style.display = 'block';
     whatsappBtn.href = whatsappLink;
     whatsappBtn.style.display = 'block';
+    document.getElementById('homeMenuBtn').style.display = 'block';
 
     Object.keys(selected).forEach(code => delete selected[code]);
     renderProducts();
