@@ -1375,7 +1375,88 @@
       }
     }
 
-  </style>
+  
+/* Sithu Baby Corner — warm, playful storefront refresh */
+:root{
+  --blue:#f2a9a0;--dark:#31536b;--pale:#fffaf3;--white:#fff;--text:#344553;
+  --border:#f0dfd2;--header-start:#ffe6d8;--header-end:#e1f3f5;--product-photo-bg:#fff8ef;
+  --sbc-coral:#ed927f;--sbc-mint:#b9ddd0;--sbc-yellow:#ffe3a4;--sbc-ink:#31536b;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(180deg,#fffaf3 0%,#fffdf9 48%,#f5fbf8 100%);color:#344553}
+header{border:0;border-radius:0 0 34px 34px;box-shadow:0 12px 34px rgba(83,92,94,.10);background:linear-gradient(135deg,#ffe9df,#e8f5f5 58%,#fff2d8)}
+header::before{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,250,243,.26))}
+header h1.sbc-brand-title{color:#31536b;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.91);box-shadow:0 8px 24px rgba(49,83,107,.13);font-family:Georgia,serif}
+header p.sbc-welcome-line{background:#fffdf7;color:#537b78;border-color:#d8eee5}
+header p.sbc-tagline-line{background:#fff8f1;color:#a36a62;border-color:#f5d9ce}
+.container{max-width:1500px;padding-top:26px;padding-bottom:34px}
+.panel{border:1px solid rgba(230,211,195,.8);border-radius:22px;padding:clamp(16px,2vw,26px);box-shadow:0 8px 26px rgba(75,88,91,.07);background:rgba(255,255,255,.94);transition:box-shadow .25s ease,transform .25s ease}
+.panel h2{font-family:Georgia,serif;letter-spacing:.1px;color:#31536b}
+.products{gap:20px}
+.product,.package-card,.category-card,.package-included-row,.package-item-detail-card{border:1px solid #f0dfd2;border-radius:19px;box-shadow:0 5px 18px rgba(76,92,98,.07);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+.product:hover,.package-card:hover,.category-card:hover,.package-included-row:hover,.package-item-detail-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(76,92,98,.13);border-color:#e9c5b4}
+.product img,.package-cover,.category-image{background:linear-gradient(145deg,#fff8ef,#f1faf7)}
+.product img{cursor:zoom-in;transition:transform .35s ease}
+.product:hover img{transform:scale(1.025)}
+.product-info{padding:14px}
+.product-name{color:#344f62}
+.price,.package-price{color:#bd705f}
+.select-btn,.main-btn,.package-primary,.home-btn{background:#315f70;border-radius:12px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.select-btn:hover,.main-btn:hover,.package-primary:hover,.home-btn:hover{background:#244b5b;transform:translateY(-2px);box-shadow:0 7px 15px rgba(49,95,112,.18)}
+.back-btn,.package-secondary{border-radius:12px;background:#fff0e8;color:#8c5c51;border-color:#f2d5c9}
+.category-card{background:linear-gradient(145deg,#fffdf8,#f1faf7)}
+.category-icon{filter:drop-shadow(0 4px 3px rgba(100,100,100,.10))}
+.packages-grid{gap:20px}
+.package-title{color:#31536b;font-family:Georgia,serif}
+.total{background:linear-gradient(135deg,#eaf6f0,#fff2e8);border:1px solid #dceee4;border-radius:18px}
+.total strong{color:#31536b}
+input,textarea,select{border:1px solid #e8d9cf;border-radius:12px;background:#fffefa;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#8ebeb0;box-shadow:0 0 0 3px rgba(142,190,176,.18)}
+.message{border-radius:14px}
+footer{color:#6d8587}
+.sbc-photo-viewer{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(29,45,53,.82);backdrop-filter:blur(7px)}
+.sbc-photo-viewer.is-open{display:flex;animation:sbcFadeIn .2s ease}
+.sbc-photo-viewer img{display:block;max-width:min(92vw,1100px);max-height:82vh;object-fit:contain;border-radius:18px;background:#fff;padding:8px;box-shadow:0 20px 70px rgba(0,0,0,.3);animation:sbcPopIn .24s ease}
+.sbc-photo-close{position:absolute;top:18px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#31536b;font-size:26px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.sbc-photo-caption{position:absolute;bottom:18px;left:20px;right:20px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 5px #000}
+@keyframes sbcFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sbcPopIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes sbcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:no-preference){
+  .logo{animation:sbcFloat 4s ease-in-out infinite}
+  .panel{animation:sbcFadeIn .55s ease both}
+  .category-card:nth-child(3n+1),.package-card:nth-child(3n+1){transition-delay:.02s}
+}
+@media (max-width:650px){
+  header{border-radius:0 0 24px 24px}
+  .container{padding:14px 10px 28px}
+  .panel{border-radius:18px;padding:15px}
+  .products{gap:10px}
+  .product,.package-card{border-radius:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+.sbc-language-switch{display:flex;justify-content:center;gap:8px;margin:14px auto 0;position:relative;z-index:2}
+.sbc-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:92px;padding:9px 17px;border:1px solid rgba(49,83,107,.16);border-radius:999px;background:rgba(255,255,255,.86);color:#31536b;text-decoration:none;font-weight:700;box-shadow:0 4px 12px rgba(49,83,107,.07);transition:transform .2s,background .2s}
+.sbc-language-switch a:hover,.sbc-language-switch a[aria-current="page"]{background:#315f70;color:#fff;transform:translateY(-2px)}
+.sbc-video-feature{max-width:1420px;margin:28px auto 12px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(220px,.85fr) minmax(300px,1.15fr);gap:26px;align-items:center;border:1px solid #f0dfd2;border-radius:24px;background:linear-gradient(125deg,#fff0e8,#f1faf7 68%,#fff8e8);box-shadow:0 10px 28px rgba(75,88,91,.07)}
+.sbc-video-kicker{display:inline-block;padding:7px 12px;border-radius:99px;background:#fff;color:#a36a62;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.sbc-video-copy h2{margin:14px 0 8px;color:#31536b;font-family:Georgia,serif;font-size:clamp(24px,3vw,36px)}
+.sbc-video-copy p{line-height:1.7;color:#63777b;margin:0 0 14px}
+.sbc-video-note{font-size:12px;color:#8c7770}
+.sbc-video-frame{position:relative;overflow:hidden;border-radius:18px;background:#dcebe5;box-shadow:0 12px 28px rgba(49,83,107,.16)}
+.sbc-video-frame video{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:cover}
+.sbc-video-badge{position:absolute;top:12px;left:12px;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.9);color:#31536b;font-size:10px;font-weight:800;letter-spacing:.8px;pointer-events:none}
+body[data-sbc-language="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota","Trebuchet MS",sans-serif}
+body[data-sbc-language="si"] .sbc-brand-title,body[data-sbc-language="si"] .panel h2,body[data-sbc-language="si"] .sbc-video-copy h2{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+body[data-sbc-language="si"] .category-name-en{display:none!important}
+body[data-sbc-language="en"] .category-name-si{display:none!important}
+@media(max-width:760px){.sbc-video-feature{grid-template-columns:1fr;margin:16px 10px}.sbc-video-frame video{max-height:260px}}
+
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -1388,8 +1469,28 @@
   <h1 class="sbc-brand-title">Sithu Baby Corner</h1>
   <p class="sbc-welcome-line">Welcome to our Online Product Catalogue</p>
   <p class="sbc-tagline-line">Tiny Wonders, A World of Childhood</p>
+  <nav class="sbc-language-switch" aria-label="Choose website language">
+    <a href="/en" data-lang-link="en">English</a>
+    <a href="/si" data-lang-link="si">සිංහල</a>
+  </nav>
 </header>
 
+
+<section class="sbc-video-feature" aria-labelledby="sbcVideoTitle">
+  <div class="sbc-video-copy">
+    <span class="sbc-video-kicker" data-i18n="sampleKicker">A LITTLE PREVIEW</span>
+    <h2 id="sbcVideoTitle" data-i18n="sampleTitle">A little world of wonder</h2>
+    <p data-i18n="sampleDescription">Enjoy this temporary sample video. We will replace it with Sithu Baby Corner product videos when you share them.</p>
+    <span class="sbc-video-note" data-i18n="sampleNote">Temporary sample · Your own videos can be added later</span>
+  </div>
+  <div class="sbc-video-frame">
+    <video controls playsinline preload="none" poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217">
+      <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+    <span class="sbc-video-badge" data-i18n="sampleBadge">SAMPLE VIDEO</span>
+  </div>
+</section>
 <div class="container">
 
 
@@ -1598,6 +1699,11 @@
 </footer>
 <a class="whatsapp-float" href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20some%20help." target="_blank" rel="noopener" aria-label="Contact Sithu Baby Corner on WhatsApp">💬 WhatsApp: +94 76 749 9056</a>
 
+<div class="sbc-photo-viewer" id="sbcPhotoViewer" role="dialog" aria-modal="true" aria-label="Product photo preview" aria-hidden="true">
+  <button class="sbc-photo-close" type="button" id="sbcPhotoClose" aria-label="Close photo preview">×</button>
+  <img id="sbcPhotoViewerImage" alt="Product photo preview">
+  <div class="sbc-photo-caption" id="sbcPhotoCaption">Sithu Baby Corner</div>
+</div>
 <script>
   let allProducts = [];
   let allCategories = [];
@@ -2708,6 +2814,171 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
 
 });
 
+
+
+/* Separate English and Sinhala storefront routes. All commerce/API actions remain shared. */
+(function(){
+  const path=window.location.pathname.replace(/\/+$/,'')||'/';
+  const language=path==='/si'?'si':'en';
+  document.body.dataset.sbcLanguage=language;
+  document.documentElement.lang=language==='si'?'si':'en';
+  document.title=language==='si'?'සිතු බේබි කෝනර් | ළදරු නිෂ්පාදන':'Sithu Baby Corner | Baby Products';
+  document.querySelectorAll('[data-lang-link]').forEach(link=>{
+    const current=link.getAttribute('data-lang-link')===language;
+    if(current)link.setAttribute('aria-current','page');
+  });
+  const dictionary={
+    
+    'Welcome to our Online Product Catalogue':'අපගේ අන්තර්ජාල නිෂ්පාදන නාමාවලියට සාදරයෙන් පිළිගනිමු',
+    'WhatsApp Support':'WhatsApp සහාය',
+    'Send Order to WhatsApp':'WhatsApp වෙත ඇණවුම යවන්න',
+    'Bank:':'බැංකුව:',
+    'Account Holder:':'ගිණුම් හිමිකරු:',
+    'Account Number:':'ගිණුම් අංකය:',
+    'Branch:':'ශාඛාව:',
+    'Please transfer the order total to the above account.':'කරුණාකර ඇණවුමේ මුළු මුදල ඉහත ගිණුමට බැර කරන්න.',
+    'Thank you for shopping with Sithu Baby Corner':'Sithu Baby Corner සමඟ මිලදී ගැනීම පිළිබඳව ස්තුතියි',
+    'Thank you for shopping with Sithu Baby Corner!':'Sithu Baby Corner සමඟ මිලදී ගැනීම පිළිබඳව ස්තුතියි!',
+    'Your browser does not support HTML video.':'ඔබගේ බ්‍රවුසරය වීඩියෝ ධාවනයට සහාය නොදක්වයි.',
+    'Order ID':'ඇණවුම් අංකය',
+    'Customer':'පාරිභෝගිකයා',
+    'Order Summary':'ඇණවුම් සාරාංශය',
+    'Payment Receipt':'ගෙවීම් රිසිට්පත',
+    'Uploaded successfully':'සාර්ථකව උඩුගත කරන ලදී',
+    'Delivery Address':'බෙදාහැරීමේ ලිපිනය',
+    'A LITTLE PREVIEW':'පුංචි පෙරදසුනක්',
+    'A little world of wonder':'පුංචි සතුටින් පිරුණු ලෝකයක්',
+    'Enjoy this temporary sample video. We will replace it with Sithu Baby Corner product videos when you share them.':'මෙය තාවකාලික නියැදි වීඩියෝවකි. ඔබ වීඩියෝ ලබා දුන් පසු අපි ඒවා මෙයට එක් කරන්නෙමු.',
+    'Temporary sample · Your own videos can be added later':'තාවකාලික නියැදියකි · ඔබගේම වීඩියෝ පසුව එක් කළ හැකිය',
+    'SAMPLE VIDEO':'නියැදි වීඩියෝව',
+    'Special Baby Packages':'විශේෂ ළදරු පැකේජ',
+    'Choose a package to view its items.':'භාණ්ඩ බැලීමට පැකේජයක් තෝරන්න.',
+    'Package Details':'පැකේජ විස්තර',
+    'Choose the complete package or select individual items.':'සම්පූර්ණ පැකේජය හෝ තනි භාණ්ඩ තෝරන්න.',
+    'Items Included in This Package':'මෙම පැකේජයට ඇතුළත් භාණ්ඩ',
+    'Purchase Individual Items':'තනි භාණ්ඩ මිලදී ගන්න',
+    'Select the items you want and their quantities.':'ඔබට අවශ්‍ය භාණ්ඩ සහ ප්‍රමාණ තෝරන්න.',
+    'Select All':'සියල්ල තෝරන්න',
+    'Choose a Category':'කාණ්ඩයක් තෝරන්න',
+    'Browse our baby and mother product categories.':'ළදරුවන් සහ මව්වරුන් සඳහා වන භාණ්ඩ කාණ්ඩ පිරික්සන්න.',
+    'All Products':'සියලුම භාණ්ඩ',
+    'Our Products':'අපගේ නිෂ්පාදන',
+    'Select the products you wish to purchase.':'ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.',
+    'Your Selected Products':'ඔබ තෝරාගත් භාණ්ඩ',
+    'No products selected yet.':'තවමත් භාණ්ඩ තෝරාගෙන නැත.',
+    'No products or packages selected yet.':'තවමත් භාණ්ඩ හෝ පැකේජ තෝරාගෙන නැත.',
+    'Total Quantity:':'මුළු ප්‍රමාණය:',
+    'Grand Total':'මුළු එකතුව',
+    'Order Confirmation':'ඇණවුම තහවුරු කිරීම',
+    'Customer Information':'පාරිභෝගික තොරතුරු',
+    'Customer Name':'පාරිභෝගික නම',
+    'WhatsApp Number (include country code)':'WhatsApp දුරකථන අංකය (රටේ කේතය සමඟ)',
+    'Delivery Address':'බෙදාහැරීමේ ලිපිනය',
+    'Delivery Method':'බෙදාහැරීමේ ක්‍රමය',
+    'Select delivery method':'බෙදාහැරීමේ ක්‍රමය තෝරන්න',
+    'Home Delivery':'නිවසට බෙදාහැරීම',
+    'Self Pickup':'ඔබ විසින් ලබාගැනීම',
+    'Payment Method':'ගෙවීමේ ක්‍රමය',
+    'Select payment method':'ගෙවීමේ ක්‍රමය තෝරන්න',
+    'Cash on Delivery (COD)':'භාණ්ඩ ලැබුණු පසු ගෙවීම (COD)',
+    'Bank Transfer':'බැංකු හරහා ගෙවීම',
+    'Bank Transfer Details':'බැංකු ගිණුම් විස්තර',
+    'Upload Bank Transfer Receipt':'බැංකු ගෙවීමේ රිසිට්පත උඩුගත කරන්න',
+    'Confirm & Place Order':'තහවුරු කර ඇණවුම යොමු කරන්න',
+    'View Package':'පැකේජය බලන්න',
+    'View Category':'කාණ්ඩය බලන්න',
+    'Qty':'ප්‍රමාණය',
+    'Remove':'ඉවත් කරන්න',
+    'No matching products found.':'ගැළපෙන භාණ්ඩ හමු නොවීය.',
+    'No products available.':'භාණ්ඩ නොමැත.',
+    'Back':'ආපසු',
+    'Home':'මුල් පිටුව',
+    'Loading products...':'භාණ්ඩ පූරණය වෙමින් පවතී...',
+    'Submitting Order...':'ඇණවුම යොමු කරමින් පවතී...',
+    'Order Submitted Successfully':'ඇණවුම සාර්ථකව යොමු කරන ලදී',
+    'Please complete all customer information and select a payment method.':'කරුණාකර සියලුම පාරිභෝගික තොරතුරු පුරවා ගෙවීමේ ක්‍රමයක් තෝරන්න.',
+    'Please select at least one product.':'කරුණාකර අවම වශයෙන් එක් භාණ්ඩයක්වත් තෝරන්න.',
+    'Please upload your bank transfer receipt.':'කරුණාකර බැංකු ගෙවීමේ රිසිට්පත උඩුගත කරන්න.',
+    'Please enter a valid WhatsApp number. Example: +94 77 456 8668.':'කරුණාකර නිවැරදි WhatsApp අංකයක් ඇතුළත් කරන්න. උදාහරණය: +94 77 456 8668.',
+    'Please upload a JPG, PNG, WEBP or PDF file.':'JPG, PNG, WEBP හෝ PDF ගොනුවක් උඩුගත කරන්න.',
+    'Payment slip must be 5 MB or smaller.':'ගෙවීම් රිසිට්පත 5 MB හෝ ඊට අඩු විය යුතුය.',
+    'Order submission failed.':'ඇණවුම යොමු කිරීම අසාර්ථක විය.',
+    'Unable to read the payment receipt. Please try again.':'ගෙවීම් රිසිට්පත කියවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.'
+  };
+  function localizeText(value){
+    if(language==='en')return value.replace(/\s*\|\s*[^|]+$/,'');
+    const parts=value.split(/\s*\|\s*/);
+    if(parts.length>1)return parts.slice(1).join(' | ');
+    return dictionary[value.trim()]||value;
+  }
+  function translateNode(node){
+    if(node.nodeType===Node.TEXT_NODE){
+      const original=node.nodeValue;
+      if(original.trim()&&/[A-Za-z]/.test(original)){
+        const leading=original.match(/^\s*/)[0], trailing=original.match(/\s*$/)[0];
+        const core=original.trim();
+        const translated=localizeText(core);
+        if(translated!==core)node.nodeValue=leading+translated+trailing;
+      }
+      return;
+    }
+    if(node.nodeType!==Node.ELEMENT_NODE)return;
+    if(['SCRIPT','STYLE','VIDEO','SOURCE'].includes(node.tagName))return;
+    if(node.matches('.category-name-en,.category-name-si'))return;
+    for(const attr of ['placeholder','aria-label','title']){
+      if(node.hasAttribute(attr)){
+        const val=node.getAttribute(attr);
+        node.setAttribute(attr,localizeText(val));
+      }
+    }
+    Array.from(node.childNodes).forEach(translateNode);
+  }
+  function translatePage(){
+    translateNode(document.body);
+    if(language==='si'){
+      document.querySelectorAll('.category-name-en').forEach(el=>el.style.display='none');
+      document.querySelectorAll('.category-name-si').forEach(el=>el.style.display='block');
+    }
+  }
+  translatePage();
+  const observer=new MutationObserver(records=>{
+    records.forEach(record=>record.addedNodes.forEach(node=>translateNode(node)));
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',translatePage);
+  window.addEventListener('pageshow',translatePage);
+})();
+
+/* Product and package photos open in a simple full-screen preview. */
+(function(){
+  const viewer=document.getElementById('sbcPhotoViewer');
+  const preview=document.getElementById('sbcPhotoViewerImage');
+  const caption=document.getElementById('sbcPhotoCaption');
+  const close=document.getElementById('sbcPhotoClose');
+  if(!viewer||!preview||!close)return;
+  function closeViewer(){
+    viewer.classList.remove('is-open');
+    viewer.setAttribute('aria-hidden','true');
+    preview.removeAttribute('src');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('click',function(event){
+    const photo=event.target.closest('#products img,#packages img,#packageDetail img,#packageItemDetail img,#categories img');
+    if(!photo||!photo.src)return;
+    event.preventDefault();
+    event.stopPropagation();
+    preview.src=photo.src;
+    preview.alt=photo.alt||'Sithu Baby Corner product photo';
+    caption.textContent=photo.alt||'Sithu Baby Corner';
+    viewer.classList.add('is-open');
+    viewer.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  });
+  close.addEventListener('click',closeViewer);
+  viewer.addEventListener('click',function(event){if(event.target===viewer)closeViewer();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&viewer.classList.contains('is-open'))closeViewer();});
+})();
+
 loadBackgroundSettings();
 loadPackages();
 loadCategories();
@@ -2715,6 +2986,9 @@ loadProducts();
 renderSelected();
 
 </script>
+
+
+
 
 
 </body>
