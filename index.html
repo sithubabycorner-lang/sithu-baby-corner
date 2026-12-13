@@ -2195,6 +2195,16 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
     }
   }
 
+  function getCategoryDisplayName(category) {
+    const isSinhala = document.body.dataset.sbcLanguage === 'si';
+    const english = String(category.nameEnglish || category.name || '').trim();
+    const sinhala = String(category.nameSinhala || '').trim();
+
+    // Show one language only. If a Sinhala name has not yet been entered in
+    // the Categories sheet, keep the English name rather than showing a blank.
+    return (isSinhala && sinhala) ? sinhala : (english || sinhala || category.code || '');
+  }
+
   function renderCategories() {
     const container = document.getElementById('categories');
     if (!allCategories.length) {
@@ -2204,11 +2214,10 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
 
     container.innerHTML = allCategories.map(category => {
       const code = escapeHTML(category.code);
-      const english = escapeHTML(category.nameEnglish || '');
-      const sinhala = escapeHTML(category.nameSinhala || '');
+      const displayName = escapeHTML(getCategoryDisplayName(category));
       const image = category.image ? escapeHTML(normalizeImageUrl(category.image)) : '';
       const imageHTML = image
-        ? `<img class="category-square-image" src="${image}" alt="${english}" loading="lazy" onerror="this.outerHTML='<div class=&quot;category-square-placeholder&quot;>🧸</div>'">`
+        ? `<img class="category-square-image" src="${image}" alt="${displayName}" loading="lazy" onerror="this.outerHTML='<div class=&quot;category-square-placeholder&quot;>🧸</div>'">`
         : '<div class="category-square-placeholder">🧸</div>';
 
       return `
@@ -2218,8 +2227,7 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <span class="category-code-badge">${code}</span>
           </div>
           <div class="category-card-body">
-            <div class="category-name-en">${english}</div>
-            <div class="category-name-si">${sinhala}</div>
+            <div class="category-name-en">${displayName}</div>
             <span class="category-view-button">View Category | කාණ්ඩය බලන්න</span>
           </div>
         </button>
@@ -2255,7 +2263,7 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
     applyCategoryBackground(category);
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
-      (category.nameEnglish || '') + ' | ' + (category.nameSinhala || '');
+      getCategoryDisplayName(category);
     document.getElementById('currentCategorySubtitle').textContent =
       'Select the products you wish to purchase. | ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.';
     document.getElementById('search').value = '';
