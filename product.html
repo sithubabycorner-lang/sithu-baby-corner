@@ -68,7 +68,11 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;backg
    document.getElementById('price').textContent=money(product.price);
    document.getElementById('availability').textContent=t('Available for order. Final availability is confirmed when your order is reviewed.','ඇණවුම සඳහා තෝරාගත හැක. අවසන් ලබාගත හැකි බව ඇණවුම පරීක්ෂා කිරීමේදී තහවුරු කරනු ලැබේ.');
    const photo=document.getElementById('photo');
-   if(product.image){const img=document.createElement('img');img.src=product.image;img.alt=name;img.onerror=()=>{photo.innerHTML='<div class="placeholder">🧸</div>';};photo.appendChild(img);}else photo.innerHTML='<div class="placeholder">🧸</div>';
+   if(product.image){
+    const raw=String(product.image).trim();let imageUrl=raw;
+    try{const u=new URL(raw);if(u.hostname==='drive.google.com'||u.hostname==='www.drive.google.com'){const match=u.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);const id=(match&&match[1])||u.searchParams.get('id');if(id)imageUrl='https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1000';}}catch(_){}
+    const img=document.createElement('img');img.src=imageUrl;img.alt=name;img.onerror=()=>{photo.innerHTML='<div class="placeholder">🧸</div>';};photo.appendChild(img);
+   }else photo.innerHTML='<div class="placeholder">🧸</div>';
    document.getElementById('status').hidden=true;document.getElementById('productView').hidden=false;
   }catch(error){document.getElementById('status').textContent=error.message||String(error);}
  }
