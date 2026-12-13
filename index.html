@@ -1883,6 +1883,24 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
  .selected-item{grid-template-columns:minmax(0,1fr) 76px 76px;gap:7px;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* StorefrontKit-inspired individual product detail and quick-cart actions */
+.sbc-product-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.sbc-product-actions button{border:0;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer;font-size:12px}
+.sbc-product-view-btn{background:#f7edf2;color:#74445d}
+.sbc-product-add-btn{background:#29495c;color:#fff}
+.sbc-product-detail-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(23,37,48,.58);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.sbc-product-detail-page{position:relative;width:min(920px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.22);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;color:#29495c}
+.sbc-product-detail-close{position:absolute;right:14px;top:12px;border:0;background:#f5edf1;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+.sbc-product-detail-image{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fbf7f9;border-radius:18px;padding:12px}
+.sbc-product-detail-placeholder{width:100%;aspect-ratio:1/1;background:#fbf7f9;border-radius:18px;display:grid;place-items:center;font-size:80px}
+.sbc-product-detail-info{align-self:center;padding:16px 8px}
+.sbc-product-detail-code{color:#7d8992;font-size:13px}
+.sbc-product-detail-title{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:10px 0;color:#29495c}
+.sbc-product-detail-price{font-size:25px;font-weight:800;color:#b65f82;margin:14px 0}
+.sbc-product-detail-description{line-height:1.7;color:#586a76;white-space:pre-wrap}
+.sbc-product-detail-add{margin-top:20px;width:100%;border:0;border-radius:999px;padding:14px 20px;background:#29495c;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+@media(max-width:650px){.sbc-product-detail-page{grid-template-columns:1fr;gap:8px;padding:16px;max-height:calc(100vh - 20px)}.sbc-product-detail-image,.sbc-product-detail-placeholder{max-height:36vh}.sbc-product-detail-info{padding:8px 4px}.sbc-product-detail-title{font-size:23px}.sbc-product-actions button{flex:1}}
 </style>
 
 </head>
@@ -2772,6 +2790,64 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
     }
   }
 
+  function addProductToCart(code) {
+    const product = allProducts.find(item => String(item.code) === String(code));
+    if (!product) return;
+    selected[code] = Math.max(1, Number(selected[code]) || 1);
+    renderProducts();
+    renderSelected();
+    const cart = document.getElementById('cartPanel');
+    if (cart) {
+      cart.style.display = 'block';
+      cart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function openProductDetail(code) {
+    const product = allProducts.find(item => String(item.code) === String(code));
+    if (!product) return;
+    closeProductDetail();
+    const isSinhala = document.body.dataset.sbcLanguage === 'si';
+    const name = escapeHTML(product.name || product.code);
+    const imageUrl = product.image ? escapeHTML(normalizeImageUrl(product.image)) : '';
+    const description = escapeHTML(product.description || product.details || product.shortDescription || '');
+    const category = allCategories.find(item => String(item.code) === String(product.category));
+    const categoryName = category ? escapeHTML(getCategoryDisplayName(category)) : escapeHTML(product.category || '');
+    const image = imageUrl
+      ? `<img class="sbc-product-detail-image" src="${imageUrl}" alt="${name}" onerror="this.outerHTML='<div class=&quot;sbc-product-detail-placeholder&quot;>🧸</div>'">`
+      : '<div class="sbc-product-detail-placeholder">🧸</div>';
+    const detail = description || (isSinhala ? 'මෙම භාණ්ඩය පිළිබඳ වැඩි විස්තර සඳහා අප අමතන්න.' : 'Contact us for more information about this item.');
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sbc-product-detail-backdrop';
+    backdrop.id = 'sbcProductDetailBackdrop';
+    backdrop.setAttribute('role', 'presentation');
+    backdrop.innerHTML = `
+      <section class="sbc-product-detail-page" role="dialog" aria-modal="true" aria-labelledby="sbcProductDetailTitle">
+        <button type="button" class="sbc-product-detail-close" aria-label="Close" onclick="closeProductDetail()">×</button>
+        <div>${image}</div>
+        <div class="sbc-product-detail-info">
+          <div class="sbc-product-detail-code">${escapeHTML(product.code || '')} · ${categoryName}</div>
+          <h2 class="sbc-product-detail-title" id="sbcProductDetailTitle">${name}</h2>
+          <div class="sbc-product-detail-price">${money(product.price)}</div>
+          <p class="sbc-product-detail-description">${detail}</p>
+          <button type="button" class="sbc-product-detail-add" onclick="addProductToCart('${escapeHTML(product.code)}');closeProductDetail()">${isSinhala ? 'කරත්තයට එක් කරන්න' : 'Add to Cart'}</button>
+        </div>
+      </section>`;
+    backdrop.addEventListener('click', event => {
+      if (event.target === backdrop) closeProductDetail();
+    });
+    document.body.appendChild(backdrop);
+  }
+
+  function closeProductDetail() {
+    const backdrop = document.getElementById('sbcProductDetailBackdrop');
+    if (backdrop) backdrop.remove();
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeProductDetail();
+  });
+
   function renderProducts() {
     const search = document.getElementById('search').value.toLowerCase().trim();
     const container = document.getElementById('products');
@@ -2823,6 +2899,10 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
             <div class="individual-product-name">${name}</div>
             <small>${code}</small>
             <div class="individual-product-price">${money(p.price)}</div>
+            <div class="sbc-product-actions">
+              <button type="button" class="sbc-product-view-btn" onclick="openProductDetail('${code}')">View Details</button>
+              <button type="button" class="sbc-product-add-btn" onclick="addProductToCart('${code}')">${checked ? 'Added to Cart ✓' : 'Add to Cart'}</button>
+            </div>
             <div class="individual-product-qty">
               <label for="catqty_${code}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
               <div class="quantity-stepper">
