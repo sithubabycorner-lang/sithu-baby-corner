@@ -2889,8 +2889,8 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     'Unable to read the payment receipt. Please try again.':'ගෙවීම් රිසිට්පත කියවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.'
   };
   function localizeText(value){
-    if(language==='en')return value.replace(/\\s*\\|\\s*[^|]+$/,'');
-    const parts=value.split(/\\s*\\|\\s*/);
+    if(language==='en')return value.replace(/\s*\\|\s*[^|]+$/,'');
+    const parts=value.split(/\s*\\|\s*/);
     if(parts.length>1)return parts.slice(1).join(' | ');
     return dictionary[value.trim()]||value;
   }
