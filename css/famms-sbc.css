@@ -253,3 +253,62 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
 @media(max-width:360px){
  #productsPanel #products{grid-template-columns:1fr!important}
 }
+
+
+/* Catalogue layout correction: the product renderer places cards inside
+   .individual-product-list, so grid the inner list (not its outer wrapper). */
+#productsPanel #products{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#productsPanel #products .individual-product-list{
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:22px!important;
+  margin-top:14px!important;
+}
+#productsPanel #products .individual-product-row{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  padding:14px!important;
+}
+#productsPanel #products .individual-product-thumb,
+#productsPanel #products .individual-product-thumb-placeholder{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+}
+#productsPanel #products .individual-product-details{
+  width:100%!important;
+  min-width:0!important;
+}
+#productsPanel #products .sbc-product-actions{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:8px!important;
+}
+@media(max-width:1050px){
+  #productsPanel #products .individual-product-list{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:16px!important;
+  }
+}
+@media(max-width:680px){
+  #productsPanel #products .individual-product-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:11px!important;
+  }
+  #productsPanel #products .individual-product-row{padding:9px!important}
+}
+@media(max-width:360px){
+  #productsPanel #products .individual-product-list{
+    grid-template-columns:1fr!important;
+  }
+}
