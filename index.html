@@ -828,9 +828,11 @@
     .individual-product-name { font-weight: bold; color: var(--dark); line-height: 1.3; font-size: 13px; overflow-wrap: anywhere; }
     .individual-product-row small { display:block; color:#6b8293; font-size:11px; margin-top:3px; }
     .individual-product-price { color: #0879b5; font-weight: bold; margin: 5px 0; font-size: 12px; }
-    .individual-product-qty { max-width: 105px; margin-top: 6px; }
-    .individual-product-qty label { font-size: 11px; margin-bottom: 3px; }
-    .individual-product-qty input { padding: 7px; font-size: 13px; }
+    .individual-product-qty { max-width: 170px; width: 100%; margin-top: 10px; padding: 9px; border: 1px solid #c9e4f5; border-radius: 10px; background: #f1f9ff; }
+    .individual-product-qty label { display: block; color: #315b83; font-size: 13px; line-height: 1.35; font-weight: 800; margin: 0 0 7px; }
+    .individual-product-qty input { display: block; width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid #9bc9e8; border-radius: 8px; background: #fff; color: #263746; font-size: 18px; font-weight: 800; text-align: center; }
+    .individual-product-qty input:disabled { background: #edf0f2; border-color: #d7dfe5; color: #7b8790; cursor: not-allowed; }
+    .individual-product-qty input:focus { outline: 3px solid rgba(121,189,232,.3); border-color: #315b83; }
     .individual-product-row:has(input[type=checkbox]:checked) { border-color: var(--blue); background: #f5fbff; }
     .order-checkout-area { margin-top:28px; padding-top:18px; border-top:3px solid #e4eff7; }
     .home-order-panel { border: 2px solid #c9e4f5; }
@@ -2106,7 +2108,7 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <small>${escapeHTML(item.code)}</small>
             <div class="individual-product-price">${money(item.price)}</div>
             <div class="individual-product-qty">
-              <label for="pkgqty_${escapeHTML(item.code)}">Qty | ප්‍රමාණය</label>
+              <label for="pkgqty_${escapeHTML(item.code)}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
               <input id="pkgqty_${escapeHTML(item.code)}" type="number" min="1" max="1000" step="1"
                 value="${qty}" ${checked ? '' : 'disabled'}
                 onchange="changeQuantity('${escapeHTML(item.code)}', this.value)">
@@ -2375,7 +2377,7 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <small>${code}</small>
             <div class="individual-product-price">${money(p.price)}</div>
             <div class="individual-product-qty">
-              <label for="catqty_${code}">Qty | ප්‍රමාණය</label>
+              <label for="catqty_${code}">Select Quantity | ප්‍රමාණය තෝරන්න</label>
               <input id="catqty_${code}" type="number" min="1" max="1000" step="1"
                 value="${qty}" ${checked ? '' : 'disabled'}
                 onchange="changeQuantity('${code}', this.value)">
