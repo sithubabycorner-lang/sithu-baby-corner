@@ -1076,28 +1076,7 @@
     @media (max-width: 340px) {
       .packages-grid, .categories { gap: 7px; }
       .package-body, .category-card-body { padding: 6px; }
-    }
-
-
-    /* Backgrounds are controlled by the Google Sheets "Links" tab. */
-    body { position: relative; isolation: isolate; background: var(--sbc-page-color, #DCEEFF); }
-    #sbcBackground {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden;
-      pointer-events: none; background: var(--sbc-page-color, #DCEEFF);
-    }
-    #sbcBackgroundImage {
-      position: absolute; inset: -24px;
-      background-position: center; background-size: cover; background-repeat: no-repeat;
-      filter: blur(var(--sbc-page-blur, 5px));
-      opacity: var(--sbc-page-opacity, 1);
-      transform: scale(1.04);
-    }
-    #sbcBackgroundOverlay {
-      position: absolute; inset: 0; background: var(--sbc-page-overlay, rgba(220,238,255,.35));
-    }
-
-
-    /* SBC DARAZ-STYLE PRODUCT IMAGE HOVER
+    }\n    /* SBC DARAZ-STYLE PRODUCT IMAGE HOVER
        Enlarges product photos visually without changing their layout dimensions.
        Enabled only on desktop/laptop pointers; touch layouts remain unchanged. */
     @media (hover: hover) and (pointer: fine) {
@@ -1126,668 +1105,7 @@
         transform: scale(1.35);
         filter: drop-shadow(0 7px 13px rgba(35, 70, 100, .32));
       }
-    }
-
-
-    /* Section photos are painted as the panel's own background layers.
-       This keeps them visible behind content without pseudo-element stacking issues. */
-    .sbc-section-photo-bg {
-      position: relative;
-      isolation: isolate;
-      background: var(--sbc-section-bg, #fff) !important;
-      overflow: hidden;
-    }
-    .sbc-section-photo-bg::before {
-      content: "";
-      position: absolute;
-      inset: calc(var(--sbc-section-blur, 0px) * -1);
-      z-index: 0;
-      pointer-events: none;
-      background-image: var(--sbc-section-image, none);
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      opacity: var(--sbc-section-opacity, 1);
-      filter: blur(var(--sbc-section-blur, 0px));
-    }
-    /* Keep the Individual Items photo at a fixed viewport height while
-       the product section grows. The original panel layout stays unchanged. */
-    #productsPanel.sbc-section-photo-bg::before {
-      height: 100vh;
-    }
-    /* Freeze the package-item selection photo only while that view is open. */
-    #packageItemsBackground.sbc-package-photo-frozen::before {
-      height: 100vh;
-    }
-    .sbc-section-photo-bg > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* One shared background layer for the complete Special Baby Packages flow. */
-    .sbc-package-background {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      background: #fff;
-    }
-    .sbc-package-background > .panel {
-      position: relative;
-      z-index: 1;
-      background: transparent !important;
-      margin-bottom: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-  
-    /* Sithu Baby Corner: clearer home category menu and product-focused cards */
-    #categoriesPanel {
-      background: linear-gradient(145deg, #fff7fb 0%, #f1f8ff 52%, #f7f3ff 100%);
-      border: 2px solid #e2dced;
-      box-shadow: 0 8px 24px rgba(65, 91, 125, .09);
-    }
-    #categoriesPanel .section-heading {
-      padding: 14px 16px;
-      margin: -2px -2px 16px;
-      border-radius: 13px;
-      background: linear-gradient(110deg, rgba(255,255,255,.88), rgba(232,245,255,.88));
-      border: 1px solid #e2eaf4;
-    }
-    #categoriesPanel .section-heading h2 { margin-bottom: 7px; }
-    #categoriesPanel .section-heading p { margin-bottom: 0; color: #526d83; }
-    #categoriesPanel .categories {
-      padding: 4px;
-      gap: 16px;
-    }
-    #categoriesPanel .category-card:not(.all-products-card) {
-      position: relative;
-      border: 2px solid #d9e7f2;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #ffffff 0%, #fbfdff 72%, #fff8fc 100%);
-      box-shadow: 0 4px 13px rgba(48, 82, 116, .10), inset 0 0 0 3px rgba(255,255,255,.9);
-    }
-    #categoriesPanel .category-card:not(.all-products-card):hover {
-      border-color: #9fc9e8;
-      box-shadow: 0 9px 22px rgba(48, 82, 116, .16);
-    }
-    #categoriesPanel .category-cover-frame {
-      border: 5px solid #fff;
-      border-bottom: 1px solid #dce9f3;
-      background: linear-gradient(145deg, #edf7ff, #fff1f7);
-    }
-    #categoriesPanel .category-square-image {
-      padding: 12px;
-      background: transparent;
-    }
-    #categoriesPanel .category-card-body {
-      padding: 14px 13px 13px;
-      text-align: center;
-    }
-    #categoriesPanel .category-card .category-name-en,
-    #categoriesPanel .category-card .category-name-si {
-      color: #244f75;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-    #categoriesPanel .category-view-button {
-      border-radius: 10px;
-      background: linear-gradient(110deg, #315b83, #568bb5);
-      box-shadow: 0 3px 8px rgba(49, 91, 131, .16);
-    }
-    #categoriesPanel .all-products-card {
-      max-width: 100%;
-      border: 2px solid #c8dff0;
-      border-radius: 14px;
-      background: linear-gradient(110deg, #eaf5ff, #fff0f7);
-      box-shadow: 0 3px 12px rgba(48, 82, 116, .08);
-    }
-
-    /* Compact individual-item picker: match the package included-items layout.
-       Keep the checkbox in its own easy-to-click area and keep photos small. */
-    #products:has(.individual-product-list) .individual-product-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      align-items: stretch;
-    }
-    #products .individual-product-row {
-      display: grid;
-      grid-template-columns: 36px 68px minmax(0, 1fr);
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      min-height: 94px;
-      padding: 10px;
-      border: 1px solid #dce8f1;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #ffffff, #fbfdff);
-      box-shadow: 0 2px 8px rgba(44, 77, 108, .06);
-      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-    }
-    #products .individual-product-row:hover {
-      transform: translateY(-1px);
-      border-color: #b8d6eb;
-      box-shadow: 0 5px 13px rgba(44, 77, 108, .10);
-    }
-    #products .individual-product-check {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      min-height: 68px;
-      margin: 0;
-      padding: 4px;
-      cursor: pointer;
-    }
-    #products .individual-product-row input[type="checkbox"] {
-      display: block;
-      width: 28px;
-      height: 28px;
-      margin: 0;
-      padding: 0;
-      accent-color: #315b83;
-      cursor: pointer;
-      flex: 0 0 auto;
-    }
-    #products .individual-product-thumb,
-    #products .individual-product-thumb-placeholder {
-      display: flex;
-      width: 68px;
-      height: 68px;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      padding: 4px;
-      border: 1px solid #edf2f7;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #f0f8ff, #fff7fb);
-    }
-    #products .individual-product-details {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 0;
-      width: 100%;
-      padding: 0;
-      text-align: left;
-    }
-    #products .individual-product-name {
-      min-height: 0;
-      margin: 0 0 3px;
-      color: #244f75;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-    #products .individual-product-row small {
-      color: #7a8e9f;
-      font-size: 10px;
-      line-height: 1.25;
-    }
-    #products .individual-product-price {
-      margin: 5px 0 2px;
-      color: #0879b5;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    #products .individual-product-qty {
-      width: 100%;
-      max-width: 105px;
-      margin-top: 4px;
-    }
-    #products .individual-product-qty label {
-      margin: 0 0 3px;
-      color: #58758a;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    #products .individual-product-qty input {
-      padding: 6px 8px;
-      border: 1px solid #d5e5f0;
-      border-radius: 7px;
-      background: #fbfdff;
-      text-align: center;
-      font-size: 13px;
-    }
-    #products .individual-product-row:has(input[type="checkbox"]:checked) {
-      border-color: #79bde8;
-      background: linear-gradient(145deg, #f2faff, #fff8fc);
-      box-shadow: 0 0 0 2px rgba(121,189,232,.12), 0 4px 12px rgba(44,77,108,.08);
-    }
-    /* Compact quantity controls sized to each product card. */
-    #products .individual-product-qty {
-      width: min(100%, 154px);
-      max-width: 154px;
-      margin-top: 7px;
-      padding: 7px 8px;
-      border: 1px solid #dceaf3;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f4faff, #fff8fb);
-      box-shadow: 0 2px 6px rgba(49,91,131,.06);
-    }
-    #products .individual-product-qty label {
-      display: block;
-      margin: 0 0 5px;
-      color: #55758d;
-      font-size: 10px;
-      line-height: 1.2;
-      font-weight: 700;
-    }
-    #products .quantity-stepper,
-    #packageItemDetail .quantity-stepper {
-      display: grid;
-      grid-template-columns: 30px minmax(32px, 1fr) 30px;
-      align-items: center;
-      gap: 5px;
-      width: 100%;
-    }
-    #products .quantity-stepper button,
-    #packageItemDetail .quantity-stepper button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 32px;
-      min-width: 30px;
-      padding: 0;
-      border: 0;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #315b83, #4d83ae);
-      color: #fff;
-      font-size: 19px;
-      line-height: 1;
-      font-weight: 800;
-      box-shadow: 0 2px 5px rgba(49,91,131,.16);
-      cursor: pointer;
-      transition: transform .12s ease, filter .12s ease;
-    }
-    #products .quantity-stepper button:hover:not(:disabled),
-    #packageItemDetail .quantity-stepper button:hover:not(:disabled) {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-    }
-    #products .quantity-stepper button:active:not(:disabled),
-    #packageItemDetail .quantity-stepper button:active:not(:disabled) {
-      transform: scale(.94);
-    }
-    #products .quantity-stepper button:disabled,
-    #packageItemDetail .quantity-stepper button:disabled {
-      background: #d9e1e8;
-      color: #8997a2;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-    #products .quantity-stepper input,
-    #packageItemDetail .quantity-stepper input {
-      width: 100%;
-      min-width: 0;
-      height: 32px;
-      min-height: 32px;
-      margin: 0;
-      padding: 3px 2px;
-      border: 1px solid #c7ddeb;
-      border-radius: 8px;
-      background: #fff;
-      color: #244f75;
-      font-size: 14px;
-      line-height: 1;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: inset 0 1px 2px rgba(49,91,131,.05);
-    }
-    #products .quantity-stepper input:disabled,
-    #packageItemDetail .quantity-stepper input:disabled {
-      background: #edf1f4;
-      color: #8a969f;
-    }
-    @media (max-width: 520px) {
-      #products .individual-product-qty { width: min(100%, 146px); max-width: 146px; }
-      #products .quantity-stepper,
-      #packageItemDetail .quantity-stepper { grid-template-columns: 29px minmax(30px,1fr) 29px; gap: 4px; }
-      #products .quantity-stepper button,
-      #packageItemDetail .quantity-stepper button { width: 29px; min-width: 29px; height: 31px; font-size: 18px; }
-      #products .quantity-stepper input,
-      #packageItemDetail .quantity-stepper input { height: 31px; min-height: 31px; font-size: 13px; }
-    }
-
-    @media (max-width: 900px) {
-      #products:has(.individual-product-list) .individual-product-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 520px) {
-      #products:has(.individual-product-list) .individual-product-list {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      #products .individual-product-row {
-        grid-template-columns: 36px 64px minmax(0, 1fr);
-        min-height: 88px;
-        padding: 8px;
-        gap: 8px;
-      }
-      #products .individual-product-thumb,
-      #products .individual-product-thumb-placeholder {
-        width: 64px;
-        height: 64px;
-      }
-    }
-
-  
-/* Sithu Baby Corner — warm, playful storefront refresh */
-:root{
-  --blue:#f2a9a0;--dark:#31536b;--pale:#fffaf3;--white:#fff;--text:#344553;
-  --border:#f0dfd2;--header-start:#ffe6d8;--header-end:#e1f3f5;--product-photo-bg:#fff8ef;
-  --sbc-coral:#ed927f;--sbc-mint:#b9ddd0;--sbc-yellow:#ffe3a4;--sbc-ink:#31536b;
-}
-html{scroll-behavior:smooth}
-body{font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(180deg,#fffaf3 0%,#fffdf9 48%,#f5fbf8 100%);color:#344553}
-header{border:0;border-radius:0 0 34px 34px;box-shadow:0 12px 34px rgba(83,92,94,.10);background:linear-gradient(135deg,#ffe9df,#e8f5f5 58%,#fff2d8)}
-header::before{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,250,243,.26))}
-header h1.sbc-brand-title{color:#31536b;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.91);box-shadow:0 8px 24px rgba(49,83,107,.13);font-family:Georgia,serif}
-header p.sbc-welcome-line{background:#fffdf7;color:#537b78;border-color:#d8eee5}
-header p.sbc-tagline-line{background:#fff8f1;color:#a36a62;border-color:#f5d9ce}
-.container{max-width:1500px;padding-top:26px;padding-bottom:34px}
-.panel{border:1px solid rgba(230,211,195,.8);border-radius:22px;padding:clamp(16px,2vw,26px);box-shadow:0 8px 26px rgba(75,88,91,.07);background:rgba(255,255,255,.94);transition:box-shadow .25s ease,transform .25s ease}
-.panel h2{font-family:Georgia,serif;letter-spacing:.1px;color:#31536b}
-.products{gap:20px}
-.product,.package-card,.category-card,.package-included-row,.package-item-detail-card{border:1px solid #f0dfd2;border-radius:19px;box-shadow:0 5px 18px rgba(76,92,98,.07);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
-.product:hover,.package-card:hover,.category-card:hover,.package-included-row:hover,.package-item-detail-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(76,92,98,.13);border-color:#e9c5b4}
-.product img,.package-cover,.category-image{background:linear-gradient(145deg,#fff8ef,#f1faf7)}
-.product img{cursor:zoom-in;transition:transform .35s ease}
-.product:hover img{transform:scale(1.025)}
-.product-info{padding:14px}
-.product-name{color:#344f62}
-.price,.package-price{color:#bd705f}
-.select-btn,.main-btn,.package-primary,.home-btn{background:#315f70;border-radius:12px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-.select-btn:hover,.main-btn:hover,.package-primary:hover,.home-btn:hover{background:#244b5b;transform:translateY(-2px);box-shadow:0 7px 15px rgba(49,95,112,.18)}
-.back-btn,.package-secondary{border-radius:12px;background:#fff0e8;color:#8c5c51;border-color:#f2d5c9}
-.category-card{background:linear-gradient(145deg,#fffdf8,#f1faf7)}
-.category-icon{filter:drop-shadow(0 4px 3px rgba(100,100,100,.10))}
-.packages-grid{gap:20px}
-.package-title{color:#31536b;font-family:Georgia,serif}
-.total{background:linear-gradient(135deg,#eaf6f0,#fff2e8);border:1px solid #dceee4;border-radius:18px}
-.total strong{color:#31536b}
-input,textarea,select{border:1px solid #e8d9cf;border-radius:12px;background:#fffefa;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus,select:focus{outline:none;border-color:#8ebeb0;box-shadow:0 0 0 3px rgba(142,190,176,.18)}
-.message{border-radius:14px}
-footer{color:#6d8587}
-.sbc-photo-viewer{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(29,45,53,.82);backdrop-filter:blur(7px)}
-.sbc-photo-viewer.is-open{display:flex;animation:sbcFadeIn .2s ease}
-.sbc-photo-viewer img{display:block;max-width:min(92vw,1100px);max-height:82vh;object-fit:contain;border-radius:18px;background:#fff;padding:8px;box-shadow:0 20px 70px rgba(0,0,0,.3);animation:sbcPopIn .24s ease}
-.sbc-photo-close{position:absolute;top:18px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#31536b;font-size:26px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-.sbc-photo-caption{position:absolute;bottom:18px;left:20px;right:20px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 5px #000}
-@keyframes sbcFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes sbcPopIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes sbcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:no-preference){
-  .logo{animation:sbcFloat 4s ease-in-out infinite}
-  .panel{animation:sbcFadeIn .55s ease both}
-  .category-card:nth-child(3n+1),.package-card:nth-child(3n+1){transition-delay:.02s}
-}
-@media (max-width:650px){
-  header{border-radius:0 0 24px 24px}
-  .container{padding:14px 10px 28px}
-  .panel{border-radius:18px;padding:15px}
-  .products{gap:10px}
-  .product,.package-card{border-radius:15px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-
-.sbc-language-switch{display:flex;justify-content:center;gap:8px;margin:14px auto 0;position:relative;z-index:2}
-.sbc-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:92px;padding:9px 17px;border:1px solid rgba(49,83,107,.16);border-radius:999px;background:rgba(255,255,255,.86);color:#31536b;text-decoration:none;font-weight:700;box-shadow:0 4px 12px rgba(49,83,107,.07);transition:transform .2s,background .2s}
-.sbc-language-switch a:hover,.sbc-language-switch a[aria-current="page"]{background:#315f70;color:#fff;transform:translateY(-2px)}
-.sbc-video-feature{max-width:1420px;margin:28px auto 12px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(220px,.85fr) minmax(300px,1.15fr);gap:26px;align-items:center;border:1px solid #f0dfd2;border-radius:24px;background:linear-gradient(125deg,#fff0e8,#f1faf7 68%,#fff8e8);box-shadow:0 10px 28px rgba(75,88,91,.07)}
-.sbc-video-kicker{display:inline-block;padding:7px 12px;border-radius:99px;background:#fff;color:#a36a62;font-size:11px;font-weight:800;letter-spacing:1.2px}
-.sbc-video-copy h2{margin:14px 0 8px;color:#31536b;font-family:Georgia,serif;font-size:clamp(24px,3vw,36px)}
-.sbc-video-copy p{line-height:1.7;color:#63777b;margin:0 0 14px}
-.sbc-video-note{font-size:12px;color:#8c7770}
-.sbc-video-frame{position:relative;overflow:hidden;border-radius:18px;background:#dcebe5;box-shadow:0 12px 28px rgba(49,83,107,.16)}
-.sbc-video-frame video{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:cover}
-.sbc-video-badge{position:absolute;top:12px;left:12px;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.9);color:#31536b;font-size:10px;font-weight:800;letter-spacing:.8px;pointer-events:none}
-body[data-sbc-language="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota","Trebuchet MS",sans-serif}
-body[data-sbc-language="si"] .sbc-brand-title,body[data-sbc-language="si"] .panel h2,body[data-sbc-language="si"] .sbc-video-copy h2{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif}
-body[data-sbc-language="si"] .category-name-en{display:none!important}
-body[data-sbc-language="en"] .category-name-si{display:none!important}
-@media(max-width:760px){.sbc-video-feature{grid-template-columns:1fr;margin:16px 10px}.sbc-video-frame video{max-height:260px}}
-
-
-    /* Final compact product picker layout: product first, controls secondary. */
-    #products .individual-product-list,
-    #packageItemDetail .individual-product-list {
-      gap: 9px;
-    }
-    #products .individual-product-row,
-    #packageItemDetail .individual-product-row {
-      display: grid;
-      grid-template-columns: 18px 64px minmax(0,1fr);
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      padding: 8px;
-      border: 1px solid #e3eaf0;
-      border-radius: 11px;
-      background: #fff;
-      box-shadow: 0 1px 4px rgba(35,65,90,.045);
-    }
-    #products .individual-product-row input[type="checkbox"],
-    #packageItemDetail .individual-product-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      min-width: 17px;
-      margin: 0;
-      padding: 0;
-      accent-color: #315b83;
-      cursor: pointer;
-    }
-    #products .individual-product-thumb,
-    #products .individual-product-thumb-placeholder,
-    #packageItemDetail .individual-product-thumb,
-    #packageItemDetail .individual-product-thumb-placeholder {
-      width: 64px;
-      height: 64px;
-      max-width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      padding: 3px;
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    #products .individual-product-details,
-    #packageItemDetail .individual-product-details {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      width: 100%;
-      min-width: 0;
-      gap: 1px;
-    }
-    #products .individual-product-name,
-    #packageItemDetail .individual-product-name {
-      min-width: 0;
-      margin: 0;
-      color: #244f75;
-      font-size: 12px;
-      line-height: 1.25;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-    #products .individual-product-row small,
-    #packageItemDetail .individual-product-row small {
-      margin: 1px 0 0;
-      color: #8795a1;
-      font-size: 9px;
-      line-height: 1.15;
-    }
-    #products .individual-product-price,
-    #packageItemDetail .individual-product-price {
-      margin: 2px 0 3px;
-      color: #0879b5;
-      font-size: 11px;
-      line-height: 1.2;
-      font-weight: 800;
-    }
-    #products .individual-product-qty,
-    #packageItemDetail .individual-product-qty {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      width: auto;
-      max-width: 100%;
-      min-width: 0;
-      margin: 2px 0 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    #products .individual-product-qty label,
-    #packageItemDetail .individual-product-qty label {
-      flex: 0 0 auto;
-      margin: 0;
-      color: #718397;
-      font-size: 9px;
-      line-height: 1;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    #products .quantity-stepper,
-    #packageItemDetail .quantity-stepper {
-      display: inline-grid;
-      grid-template-columns: 24px 30px 24px;
-      align-items: center;
-      gap: 3px;
-      width: auto;
-      min-width: 0;
-    }
-    #products .quantity-stepper button,
-    #packageItemDetail .quantity-stepper button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      min-width: 24px;
-      height: 25px;
-      padding: 0;
-      border: 1px solid #dce6ee;
-      border-radius: 7px;
-      background: #edf5fb;
-      color: #315b83;
-      box-shadow: none;
-      font-size: 16px;
-      line-height: 1;
-      font-weight: 800;
-    }
-    #products .quantity-stepper button:hover:not(:disabled),
-    #packageItemDetail .quantity-stepper button:hover:not(:disabled) {
-      background: #dcecf8;
-      color: #173f60;
-      transform: none;
-    }
-    #products .quantity-stepper button:disabled,
-    #packageItemDetail .quantity-stepper button:disabled {
-      background: #f0f2f4;
-      color: #aab4bc;
-      border-color: #e8ecef;
-    }
-    #products .quantity-stepper input,
-    #packageItemDetail .quantity-stepper input {
-      width: 30px;
-      min-width: 30px;
-      height: 25px;
-      min-height: 25px;
-      margin: 0;
-      padding: 1px;
-      border: 1px solid #dce6ee;
-      border-radius: 6px;
-      background: #fff;
-      color: #244f75;
-      font-size: 12px;
-      line-height: 1;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: none;
-    }
-    #products .quantity-stepper input:focus,
-    #packageItemDetail .quantity-stepper input:focus {
-      outline: 1px solid #9bbbd3;
-      border-color: #9bbbd3;
-    }
-    #products .individual-product-row:has(input[type="checkbox"]:checked),
-    #packageItemDetail .individual-product-row:has(input[type="checkbox"]:checked) {
-      border-color: #8abbdc;
-      background: #f5faff;
-      box-shadow: 0 2px 7px rgba(49,91,131,.08);
-    }
-    @media (max-width: 520px) {
-      #products .individual-product-row,
-      #packageItemDetail .individual-product-row {
-        grid-template-columns: 17px 58px minmax(0,1fr);
-        gap: 7px;
-        padding: 7px;
-      }
-      #products .individual-product-thumb,
-      #products .individual-product-thumb-placeholder,
-      #packageItemDetail .individual-product-thumb,
-      #packageItemDetail .individual-product-thumb-placeholder {
-        width: 58px;
-        height: 58px;
-      }
-      #products .individual-product-qty,
-      #packageItemDetail .individual-product-qty {
-        gap: 4px;
-      }
-      #products .individual-product-qty label,
-      #packageItemDetail .individual-product-qty label {
-        font-size: 8px;
-      }
-      #products .quantity-stepper,
-      #packageItemDetail .quantity-stepper {
-        grid-template-columns: 22px 28px 22px;
-        gap: 2px;
-      }
-      #products .quantity-stepper button,
-      #packageItemDetail .quantity-stepper button {
-        width: 22px;
-        min-width: 22px;
-        height: 24px;
-      }
-      #products .quantity-stepper input,
-      #packageItemDetail .quantity-stepper input {
-        width: 28px;
-        min-width: 28px;
-        height: 24px;
-        min-height: 24px;
-      }
-    }
-
-    /* Keep English typography consistent with the clean Sinhala presentation.
-       Product cards and product quantity controls are intentionally untouched. */
-    body[data-sbc-language="en"] {
-      font-family: "Trebuchet MS", Arial, sans-serif;
-    }
-    body[data-sbc-language="en"] header h1.sbc-brand-title,
-    body[data-sbc-language="en"] .panel h2,
-    body[data-sbc-language="en"] .sbc-video-copy h2,
-    body[data-sbc-language="en"] .package-title {
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      letter-spacing: 0;
-      font-weight: 800;
-    }
-    body[data-sbc-language="en"] .category-card .category-name-en,
-    body[data-sbc-language="en"] .category-card .category-name-si {
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      font-weight: 800;
-    }
-</style>
+    }\n</style>
 
 <style id="sbc-storefrontkit-theme">
 /* StorefrontKit-inspired customer storefront skin. Existing SBC order and data logic is preserved. */
@@ -1904,9 +1222,44 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style id="sbc-shared-storefrontkit-typography">
-/* Shared StorefrontKit typography and canvas across every customer page. */
-body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:linear-gradient(125deg,#fffaf9 0%,#f7f3f8 48%,#e3f4fb 100%)!important;color:#29495c}
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="sbc-storefrontkit-refresh">
+/* SBC refreshed StorefrontKit theme — static design; no Links-sheet theme settings. */
+:root{--sk-ink:#29495c;--sk-muted:#71818d;--sk-pink:#df8ca8;--sk-pink-dark:#bd6686;--sk-line:#eee3e9;--sk-shadow:0 14px 38px rgba(41,73,92,.09);--sk-canvas:linear-gradient(135deg,#fff9f7 0%,#f7f1f7 48%,#e5f4fa 100%)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",Arial,sans-serif!important;background:var(--sk-canvas)!important;color:var(--sk-ink)!important;overflow-x:hidden}
+header{position:relative;isolation:isolate;min-height:clamp(330px,40vw,510px)!important;aspect-ratio:auto!important;justify-content:center!important;padding:48px 18px 42px!important;background:linear-gradient(125deg,#fce7ee 0%,#f6eff6 48%,#e0f2fa 100%)!important;border:0!important}
+header::before{background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.8),rgba(255,255,255,.08) 68%)!important}
+.logo{font-size:clamp(54px,8vw,86px)!important;margin:0 0 14px!important;filter:drop-shadow(0 8px 12px rgba(41,73,92,.12))}
+header h1.sbc-brand-title{font-family:"DM Sans",Arial,sans-serif!important;font-weight:900!important;letter-spacing:-1.4px!important;font-size:clamp(34px,5.2vw,64px)!important;color:#29495c!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:24px!important;padding:15px 28px!important;box-shadow:var(--sk-shadow)!important}
+header p.sbc-welcome-line,header p.sbc-tagline-line{font-family:"DM Sans",Arial,sans-serif!important;font-size:clamp(14px,1.8vw,19px)!important;background:rgba(255,255,255,.78)!important;border:1px solid #fff!important;border-radius:999px!important;color:#627887!important;padding:9px 18px!important}
+.sk-announcement{background:#29495c!important;color:#fff!important;letter-spacing:.45px}
+.sk-store-nav{position:sticky;top:0;z-index:500;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--sk-line)!important;box-shadow:0 6px 24px rgba(41,73,92,.07)!important;backdrop-filter:blur(16px)}
+.sk-store-brand{font-family:"DM Sans",Arial,sans-serif!important;color:var(--sk-ink)!important;font-weight:900!important}
+.sk-brand-mark{background:linear-gradient(135deg,#fde5ed,#e2f4fb)!important}
+.sk-store-links a{font-family:inherit!important;color:#526675!important;font-weight:700!important}
+.sk-language-link,.sk-cart-link,.sbc-language-switch a{border-radius:999px!important;font-weight:800!important}
+.sk-cart-link{background:var(--sk-pink)!important;border-color:var(--sk-pink)!important}
+.sbc-language-switch a[aria-current=page],.sk-language-link[aria-current=page]{background:var(--sk-ink)!important;border-color:var(--sk-ink)!important;color:#fff!important}
+.sbc-video-feature{border:1px solid var(--sk-line)!important;border-radius:26px!important;background:linear-gradient(130deg,#fff,#f6fafd)!important;box-shadow:var(--sk-shadow)!important}
+.sbc-video-copy h2,.panel h2{font-family:"DM Sans",Arial,sans-serif!important;color:var(--sk-ink)!important;font-weight:850!important;letter-spacing:-.6px!important}
+.container{max-width:1440px!important;padding:24px clamp(12px,3vw,42px) 52px!important}
+.panel{border:1px solid var(--sk-line)!important;border-radius:24px!important;background:rgba(255,255,255,.94)!important;box-shadow:var(--sk-shadow)!important;padding:clamp(17px,2.6vw,30px)!important}
+.categories,.products,.packages-grid{gap:18px!important}
+.category-card,.product,.package-card{border:1px solid var(--sk-line)!important;border-radius:20px!important;background:#fff!important;box-shadow:0 8px 24px rgba(41,73,92,.065)!important;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.category-card:hover,.product:hover,.package-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(41,73,92,.12)!important}
+.product img,.package-square-image{background:#f8f6f8!important}
+.product-info,.package-body{font-family:inherit!important}
+.product-name,.package-title{color:#314f60!important;font-weight:750!important}
+.price,.package-price{color:var(--sk-pink-dark)!important;font-weight:850!important}
+.select-btn,.main-btn,.package-primary,.sbc-product-add-btn,.sbc-product-detail-add{background:var(--sk-ink)!important;border-radius:999px!important;font-family:inherit!important;font-weight:800!important}
+.select-btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-btn:hover,.sbc-product-detail-add:hover{background:var(--sk-pink)!important}
+.search,input,textarea,select{font-family:inherit!important;border:1px solid var(--sk-line)!important;border-radius:14px!important;background:#fff!important}
+.search:focus,input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.2)!important;border-color:var(--sk-pink)!important}
+.total{background:linear-gradient(120deg,#fceaf0,#eaf6fb)!important;border-radius:18px!important}
+footer{background:#29495c!important;color:#fff!important}
+@media(max-width:760px){header{min-height:300px!important;padding:30px 12px!important}.container{padding:13px 10px 34px!important}.panel{border-radius:19px!important}.products,.categories{gap:10px!important}.category-card,.product,.package-card{border-radius:15px!important}.sk-store-nav{padding:8px 12px!important;gap:8px!important}}
 </style>
 </head>
 
@@ -1926,12 +1279,8 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
   </div>
 </nav>
 
-<div id="sbcBackground" aria-hidden="true"><div id="sbcBackgroundImage"></div><div id="sbcBackgroundOverlay"></div></div>
-
 <header>
-  <div id="sbcTopBanner" aria-label="Sithu Baby Corner banner"><img id="sbcTopBannerImage" alt="Sithu Baby Corner banner"></div>
-  <div class="logo" id="sbcLogoFallback">🧸💙</div>
-  <img id="sbcWebsiteLogo" alt="Sithu Baby Corner logo">
+  <div class="logo">🧸💙</div>
   <h1 class="sbc-brand-title">Sithu Baby Corner</h1>
   <p class="sbc-welcome-line">Welcome to our Online Product Catalogue</p>
   <p class="sbc-tagline-line">Tiny Wonders, A World of Childhood</p>
@@ -2231,204 +1580,6 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
 
 
 
-  let backgroundSettings = null;
-
-  const defaultBackgroundSettings = {
-    home: {
-      imageUrl: '', backgroundColor: '#DCEEFF', blueOverlay: 35, blur: 5, opacity: 100, enabled: true,
-      gradientEnabled: true, gradientColors: ['#DCEEFF', '#FCE4EC', '#F3E5F5'], gradientDirection: '110deg'
-    },
-    other: {
-      imageUrl: '', backgroundColor: '#EAF5FF', blueOverlay: 45, blur: 7, opacity: 100, enabled: true,
-      gradientEnabled: true, gradientColors: ['#D6ECFF', '#E8F5E9', '#FFFDE7'], gradientDirection: '110deg'
-    },
-    sections: {
-    },
-    websiteAssets: { bannerUrl: '', logoUrl: '', bannerEnabled: true, logoEnabled: true, bannerHeight: 220, logoSize: 120, bannerFit: 'cover' }
-  };
-
-  function safeBackgroundColor(value, fallback) {
-    const color = String(value || '').trim();
-    return /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%]+\))$/i.test(color) ? color : fallback;
-  }
-
-  function applyBackgroundPage(page) {
-    const key = page === 'home' ? 'home' : 'other';
-    document.body.dataset.sbcPage = key;
-    const settings = (backgroundSettings && backgroundSettings[key]) || defaultBackgroundSettings[key];
-    const fallback = defaultBackgroundSettings[key];
-    const color = safeBackgroundColor(settings.backgroundColor, fallback.backgroundColor);
-    const imageLayer = document.getElementById('sbcBackgroundImage');
-    const overlayLayer = document.getElementById('sbcBackgroundOverlay');
-    const backgroundLayer = document.getElementById('sbcBackground');
-    const enabled = settings.enabled !== false;
-    const rawImage = enabled ? String(settings.imageUrl || '').trim() : '';
-    let imageUrl = '';
-    if (rawImage) {
-      try {
-        const normalized = normalizeImageUrl(rawImage);
-        const parsed = new URL(normalized, window.location.href);
-        if (parsed.protocol === 'https:') imageUrl = parsed.href;
-      } catch (error) {}
-    }
-    const blur = Math.max(0, Math.min(30, Number(settings.blur) || 0));
-    const opacity = Math.max(0, Math.min(100, Number(settings.opacity ?? 100))) / 100;
-    const overlay = Math.max(0, Math.min(100, Number(settings.blueOverlay) || 0)) / 100;
-    const colors = Array.isArray(settings.gradientColors)
-      ? settings.gradientColors.map(value => safeBackgroundColor(value, '')).filter(Boolean).slice(0, 4)
-      : [];
-    const gradientEnabled = enabled && settings.gradientEnabled !== false && colors.length >= 2;
-    const directionRaw = String(settings.gradientDirection || fallback.gradientDirection || '110deg').trim();
-    const direction = /^(?:\\d{1,3}deg|to (?:top|bottom|left|right)(?: (?:top|bottom|left|right))?)$/i.test(directionRaw)
-      ? directionRaw : '110deg';
-    const backgroundPaint = gradientEnabled
-      ? 'linear-gradient(' + direction + ', ' + colors.join(', ') + ')'
-      : color;
-    document.documentElement.style.setProperty('--sbc-page-color', enabled ? backgroundPaint : '#DCEEFF');
-    imageLayer.style.backgroundImage = imageUrl ? 'url("' + imageUrl.replace(/["\\\\]/g, '') + '")' : 'none';
-    imageLayer.style.filter = 'blur(' + blur + 'px)';
-    imageLayer.style.opacity = String(opacity);
-    overlayLayer.style.backgroundColor = 'rgba(70, 155, 220, ' + overlay + ')';
-    backgroundLayer.style.background = enabled ? backgroundPaint : '#DCEEFF';
-  }
-
-  function buildSectionBackgroundStyle(setting, defaults = {}) {
-    const color = safeBackgroundColor(setting.backgroundColor, defaults.backgroundColor || '#FFFFFF');
-    const imageEnabled = setting.imageEnabled !== undefined
-      ? setting.imageEnabled !== false
-      : setting.enabled !== false;
-    const gradientColors = Array.isArray(setting.gradientColors)
-      ? setting.gradientColors.map(value => safeBackgroundColor(value, '')).filter(Boolean).slice(0, 4)
-      : [];
-    const gradientEnabled = setting.gradientEnabled === true && gradientColors.length >= 2;
-    const directionRaw = String(setting.gradientDirection || '110deg').trim();
-    const direction = /^(?:\\d{1,3}deg|to (?:top|bottom|left|right)(?: (?:top|bottom|left|right))?)$/i.test(directionRaw)
-      ? directionRaw : '110deg';
-    const basePaint = gradientEnabled
-      ? 'linear-gradient(' + direction + ', ' + gradientColors.join(', ') + ')'
-      : color;
-    let imageUrl = '';
-    if (imageEnabled && setting.imageUrl) {
-      try {
-        const parsed = new URL(normalizeImageUrl(String(setting.imageUrl).trim()), window.location.href);
-        if (parsed.protocol === 'https:') imageUrl = parsed.href;
-      } catch (error) {}
-    }
-    const opacity = Math.max(0, Math.min(100, Number(setting.opacity ?? 100))) / 100;
-    const overlay = Math.max(0, Math.min(100, Number(setting.overlay ?? 0))) / 100;
-    const blur = Math.max(0, Math.min(30, Number(setting.blur) || 0));
-    return {
-      color, basePaint, imageUrl, blur, opacity,
-      imagePaint: imageUrl
-        ? 'linear-gradient(rgba(255,255,255,' + overlay + '), rgba(255,255,255,' + overlay + ')), url("' + imageUrl.replace(/["\\]/g, '') + '")'
-        : 'none'
-    };
-  }
-
-  function applySectionBackgrounds(sectionSettings) {
-    const config = sectionSettings || {};
-    const groups = {
-      individualItems: ['categoriesPanel', 'productsPanel'],
-      packageItems: ['packageItemsBackground'],
-      customerDetails: ['homeOrderArea', 'cartPanel', 'customerPanel', 'orderConfirmation']
-    };
-    Object.keys(groups).forEach(key => {
-      // Package Items share the Individual Items background settings from the Links sheet.
-      const setting = config[key === 'packageItems' ? 'individualItems' : key] || {};
-      const paint = buildSectionBackgroundStyle(setting, { backgroundColor: '#FFFFFF' });
-      groups[key].forEach(id => {
-        const element = document.getElementById(id);
-        if (!element) return;
-        element.classList.add('sbc-section-photo-bg');
-        element.style.setProperty('--sbc-section-bg', paint.basePaint);
-        element.style.setProperty('--sbc-section-image', paint.imageUrl ? paint.imagePaint : 'none');
-        element.style.setProperty('--sbc-section-blur', paint.blur + 'px');
-        element.style.setProperty('--sbc-section-opacity', String(paint.opacity));
-        element.style.background = paint.basePaint;
-      });
-    });
-  }
-
-  function applyCategoryBackground(category) {
-    const panel = document.getElementById('productsPanel');
-    if (!panel) return;
-
-    // Start with the independent Individual Items background from the Links sheet.
-    // A category-specific background is applied only when that category has a
-    // real custom image, non-default colour, or enabled gradient.
-    applySectionBackgrounds(backgroundSettings?.sections || {});
-
-    if (!category) return;
-    const categoryImage = String(category.backgroundImageUrl || '').trim();
-    const categoryColor = String(category.backgroundColor || '').trim();
-    const categoryGradientEnabled = category.backgroundGradientEnabled === true;
-    const hasCategoryOverride = Boolean(categoryImage) ||
-      categoryGradientEnabled ||
-      (categoryColor && categoryColor.toUpperCase() !== '#FFFFFF');
-
-    if (!hasCategoryOverride) return;
-
-    const setting = {
-      imageUrl: categoryImage,
-      imageEnabled: category.backgroundImageEnabled !== false,
-      backgroundColor: categoryColor || '#FFFFFF',
-      gradientEnabled: categoryGradientEnabled,
-      gradientColors: category.backgroundGradientColors || [],
-      gradientDirection: category.backgroundGradientDirection || '110deg',
-      opacity: category.backgroundImageOpacity ?? 35,
-      overlay: category.backgroundImageOverlay ?? 55,
-      blur: category.backgroundImageBlur ?? 0
-    };
-    const paint = buildSectionBackgroundStyle(setting, { backgroundColor: '#FFFFFF' });
-    panel.style.backgroundColor = paint.color;
-    panel.style.backgroundImage = paint.imageUrl ? paint.imagePaint : 'none';
-    panel.style.backgroundSize = 'cover';
-    panel.style.backgroundPosition = 'center';
-    panel.style.backgroundRepeat = 'no-repeat';
-    if (!paint.imageUrl) panel.style.background = paint.basePaint;
-  }
-
-  function applyWebsiteAssets(settings) {
-    const banner = document.getElementById('sbcTopBanner');
-    const bannerImage = document.getElementById('sbcTopBannerImage');
-    const logo = document.getElementById('sbcWebsiteLogo');
-    const logoFallback = document.getElementById('sbcLogoFallback');
-    const safeUrl = value => {
-      const raw = String(value || '').trim();
-      if (!raw) return '';
-      try {
-        const parsed = new URL(normalizeImageUrl(raw), window.location.href);
-        return parsed.protocol === 'https:' ? parsed.href : '';
-      } catch (error) { return ''; }
-    };
-    const bannerUrl = settings.bannerEnabled !== false ? safeUrl(settings.bannerUrl) : '';
-    const logoUrl = settings.logoEnabled !== false ? safeUrl(settings.logoUrl) : '';
-    const bannerHeight = Math.max(100, Math.min(600, Number(settings.bannerHeight) || 220));
-    const logoSize = Math.max(50, Math.min(260, Number(settings.logoSize) || 190));
-    document.documentElement.style.setProperty('--sbc-banner-height', bannerHeight + 'px');
-    document.documentElement.style.setProperty('--sbc-logo-size', logoSize + 'px');
-    document.documentElement.style.setProperty('--sbc-banner-fit', settings.bannerFit === 'cover' ? 'cover' : 'contain');
-    if (bannerUrl) { bannerImage.src = bannerUrl; banner.style.display = 'block'; }
-    else { bannerImage.removeAttribute('src'); banner.style.display = 'none'; }
-    if (logoUrl) { logo.src = logoUrl; logo.style.display = 'block'; logoFallback.style.display = 'none'; }
-    else { logo.removeAttribute('src'); logo.style.display = 'none'; logoFallback.style.display = 'block'; }
-  }
-
-  async function loadBackgroundSettings() {
-    try {
-      backgroundSettings = await sbcApiRequest('settings');
-      applyBackgroundPage(document.body.dataset.sbcPage || 'home');
-      applySectionBackgrounds(backgroundSettings.sections || {});
-      applyWebsiteAssets(backgroundSettings.websiteAssets || defaultBackgroundSettings.websiteAssets);
-    } catch (error) {
-      backgroundSettings = defaultBackgroundSettings;
-      applyBackgroundPage(document.body.dataset.sbcPage || 'home');
-      applySectionBackgrounds({});
-      applyWebsiteAssets(defaultBackgroundSettings.websiteAssets);
-      console.warn('Background settings could not be loaded:', error);
-    }
-  }
-
   async function sbcApiRequest(path, options = {}) {
     const response = await fetch('/api/' + path, {
       method: options.method || 'GET',
@@ -2498,7 +1649,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
   }
 
   function openPackage(code) {
-    applyBackgroundPage('other');
+
     const pkg = allPackages.find(item => item.code === code);
     if (!pkg) return;
 
@@ -2557,7 +1708,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
   }
 
   function openPackageIndividualItems(packageCode) {
-    applyBackgroundPage('other');
+
     const pkg = allPackages.find(item => item.code === packageCode);
     if (!pkg) return;
     currentPackageCode = packageCode;
@@ -2735,7 +1886,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
   }
 
   function openCategory(code) {
-    applyBackgroundPage('other');
+
     const category = allCategories.find(item => item.code === code);
     if (!category) return;
 
@@ -2747,7 +1898,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
-    applyCategoryBackground(category);
+
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       getCategoryDisplayName(category);
@@ -2759,7 +1910,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
   }
 
   function openAllProducts() {
-    applyBackgroundPage('other');
+
     currentCategoryCode = null;
     currentProductView = 'all';
     currentPackageCode = null;
@@ -2768,7 +1919,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
     document.getElementById('packageDetailPanel').style.display = 'none';
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
-    applySectionBackgrounds(backgroundSettings?.sections || {});
+
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
       'All Products | සියලුම භාණ්ඩ';
@@ -2781,7 +1932,7 @@ body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:
 
   function backToHome() {
     document.getElementById('packageItemsBackground').classList.remove('sbc-package-photo-frozen');
-    applyBackgroundPage('home');
+
     moveCheckoutHome();
     currentCategoryCode = null;
     currentProductView = 'home';
@@ -3554,8 +2705,6 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
   viewer.addEventListener('click',function(event){if(event.target===viewer)closeViewer();});
   document.addEventListener('keydown',function(event){if(event.key==='Escape'&&viewer.classList.contains('is-open'))closeViewer();});
 })();
-
-loadBackgroundSettings();
 loadPackages();
 loadCategories();
 loadProducts();
