@@ -24,7 +24,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
 .brand small{display:block;margin-top:3px;color:#87939a;font-size:9px;font-weight:600;letter-spacing:.12em}
 .top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
 .top-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--detail-line);background:#fff;color:var(--detail-ink);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.top-link.primary{background:var(--detail-pink);border-color:var(--detail-pink);color:#fff}
+.top-link.primary{background:var(--detail-pink);border-color:var(--detail-pink);color:#fff}\n.cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:5px;padding:0 4px;border-radius:999px;background:#fff;color:var(--detail-ink);font-size:10px}
 .page-wrap{width:min(1170px,calc(100% - 36px));margin:28px auto 70px}
 .breadcrumb{margin:0 0 22px;color:#87939a;font-size:11px;font-weight:600;letter-spacing:.04em}
 .breadcrumb a{color:var(--detail-ink)}
@@ -105,7 +105,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  <nav class="top-actions" aria-label="Store navigation">
   <a class="top-link" id="langEn" href="#">EN</a><a class="top-link" id="langSi" href="#">සිං</a>
   <a class="top-link" id="backLink" href="/">Continue Shopping</a>
-  <a class="top-link primary" id="cartLink" href="/cart.html">🛒 My Cart <span id="cartCount">0</span></a>
+  <a class="top-link primary" id="cartLink" href="/cart.html">🛒 <span>My Cart</span><span class="cart-count" id="cartCount">0</span></a>
  </nav>
 </header>
 <main class="page-wrap">
@@ -163,7 +163,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  document.getElementById('navCategories').textContent=t('Categories','කාණ්ඩ');
  document.getElementById('navPackages').textContent=t('Baby Packages','ළදරු පැකේජ');
  document.getElementById('navProducts').textContent=t('Products','නිෂ්පාදන');
- ['homeLink','backLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);
+ ['homeLink','backLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);\n document.getElementById('backLink').textContent=t('Continue Shopping','දිගටම සාප්පු සවාරි යන්න');
  document.getElementById('cartLink').href='/cart.html?lang='+lang;
  document.getElementById('langEn').href='/product.html?code='+encodeURIComponent(code)+'&lang=en';
  document.getElementById('langSi').href='/product.html?code='+encodeURIComponent(code)+'&lang=si';
