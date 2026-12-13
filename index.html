@@ -1272,7 +1272,7 @@ footer{background:#29495c!important;color:#fff!important}
     <a href="/" data-i18n="navHome">Home</a>
     <a href="#categoriesPanel" data-i18n="navCategories">Categories</a>
     <a href="#packagesPanel" data-i18n="navPackages">Baby Packages</a>
-    <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();openAllProducts();">Products</a>
+    <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();jumpToHomeAllProducts();">Products</a>
   </div>
   <div class="sk-store-actions">
     <a class="sk-language-link" href="/?lang=en" data-lang-link="en">EN</a>
@@ -1906,6 +1906,18 @@ footer{background:#29495c!important;color:#fff!important}
     document.getElementById('search').value = '';
     renderProducts();
     window.scrollTo(0, 0);
+  }
+
+  function jumpToHomeAllProducts() {
+    // Keep the visitor on the homepage and reveal the complete catalogue.
+    // If they are viewing a category/package detail, restore the homepage first.
+    backToHome();
+    window.setTimeout(() => {
+      const productsSection = document.getElementById('productsPanel');
+      if (productsSection) {
+        productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
   }
 
   function openAllProducts() {
