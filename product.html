@@ -14,6 +14,31 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;backg
 .info{align-self:center;padding:10px 6px}.eyebrow{font-size:12px;color:var(--pink);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.name{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:12px 0;color:var(--ink)}.code{font-size:13px;color:var(--muted)}.price{font-size:28px;font-weight:900;color:#b65f82;margin:22px 0}.meta{padding:15px 17px;background:#f7fbfd;border-radius:15px;color:#526c7b;font-size:14px;line-height:1.7}.qtyrow{display:flex;align-items:center;gap:12px;margin-top:22px}.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}.stepper button{width:40px;height:42px;border:0;background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}.stepper input{width:48px;text-align:center;border:0;font-weight:800;font-size:15px;color:var(--ink)}.add{display:block;width:100%;margin-top:18px;padding:16px 20px;border:0;border-radius:999px;background:var(--ink);color:white;font-weight:900;font-size:15px;cursor:pointer}.message{min-height:22px;color:#27734f;font-size:13px;margin-top:10px}
 @media(max-width:720px){.top{padding:10px 14px}.brand{font-size:12px}.brand small{font-size:9px}.mark{width:36px;height:36px}.pill{padding:9px 11px;font-size:11px}.wrap{margin:18px auto 40px}.product{grid-template-columns:1fr;gap:18px;border-radius:20px;padding:14px}.photo{min-height:250px;max-height:42vh}.photo img{max-height:42vh}.info{padding:4px}.name{font-size:27px}.price{font-size:24px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="sbc-shared-storefrontkit-theme">
+/* Shared StorefrontKit visual system — presentation only; no order/API logic changed. */
+:root{--sk-ink:#29495c;--sk-muted:#71808b;--sk-pink:#df8ca8;--sk-pink-dark:#bd6686;--sk-line:#eee3e9;--sk-shadow:0 12px 34px rgba(45,66,82,.08)}
+*{box-sizing:border-box}
+body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:linear-gradient(125deg,#fffaf9 0%,#f7f3f8 48%,#e3f4fb 100%)!important;color:var(--sk-ink)!important}
+a{color:inherit}
+.top{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--sk-line)!important;box-shadow:0 5px 22px rgba(39,61,78,.06)!important;backdrop-filter:blur(14px)}
+.brand{color:var(--sk-ink)!important;font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;font-weight:900;letter-spacing:.55px}
+.brand small{color:#87949d!important;font-weight:500}
+.mark{background:linear-gradient(135deg,#fde5ed,#e2f4fb)!important;border-radius:14px!important}
+.pill{border-color:#e8dfe5!important;color:#38586b!important;font-family:inherit!important;transition:background .2s,color .2s,transform .2s}
+.pill.primary{background:var(--sk-ink)!important;border-color:var(--sk-ink)!important;color:#fff!important}
+.pill:hover,.pill.primary:hover{background:var(--sk-pink)!important;border-color:var(--sk-pink)!important;color:#fff!important}
+.wrap{font-family:inherit}
+h1,h2,h3,.name,.heading,.summary,.card{font-family:inherit}
+.heading h1,.name{color:var(--sk-ink)}
+.card,.items,.summary,.product,.empty,.error{border-color:var(--sk-line)!important;border-radius:22px!important;box-shadow:var(--sk-shadow)!important}
+.thumb,.placeholder,.photo{background:linear-gradient(145deg,#fff5f8,#f0f9fc)!important}
+.primary-btn,.checkout,.add{background:var(--sk-ink)!important;border-radius:999px!important;transition:background .2s,transform .2s}
+.primary-btn:hover,.checkout:hover,.add:hover{background:var(--sk-pink)!important;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(223,140,168,.28);outline-offset:2px}
+input,textarea,select{font-family:inherit}
+@media(max-width:760px){.top{background:rgba(255,255,255,.97)!important}.card,.items,.summary,.product,.empty,.error{border-radius:18px!important}}
+</style>
 </head>
 <body>
 <header class="top">
