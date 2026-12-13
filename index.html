@@ -3279,7 +3279,9 @@ function placeOrder() {
     confirmation.style.display = 'block';
     whatsappBtn.href = whatsappLink;
     whatsappBtn.style.display = 'block';
-    document.getElementById('homeMenuBtn').style.display = 'block';
+    const homeMenuBtn = document.getElementById('homeMenuBtn');
+    homeMenuBtn.href = '/?lang=' + (document.body.dataset.sbcLanguage || 'en');
+    homeMenuBtn.style.display = 'block';
 
     Object.keys(selected).forEach(code => delete selected[code]);
     renderProducts();
