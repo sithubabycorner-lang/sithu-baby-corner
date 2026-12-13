@@ -2818,7 +2818,7 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
 
 /* Separate English and Sinhala storefront routes. All commerce/API actions remain shared. */
 (function(){
-  const path=window.location.pathname.replace(/\\/+$/,'')||'/';
+  const path=window.location.pathname.replace(/\/+$/,'')||'/';
   const language=path==='/si'?'si':'en';
   document.body.dataset.sbcLanguage=language;
   document.documentElement.lang=language==='si'?'si':'en';
@@ -2915,7 +2915,7 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     if(node.nodeType===Node.TEXT_NODE){
       const original=node.nodeValue;
       if(original.trim()&&/[A-Za-z]/.test(original)){
-        const leading=original.match(/^\\s*/)[0], trailing=original.match(/\\s*$/)[0];
+        const leading=original.match(/^\s*/)[0], trailing=original.match(/\s*$/)[0];
         const core=original.trim();
         const translated=localizeText(core);
         if(translated!==core)node.nodeValue=leading+translated+trailing;
