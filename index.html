@@ -2548,7 +2548,7 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
             <span class="category-code-badge">${code}</span>
           </div>
           <div class="category-card-body">
-            <div class="category-name-en">${displayName}</div>
+            <div class="${document.body.dataset.sbcLanguage === 'si' ? 'category-name-si' : 'category-name-en'}">${displayName}</div>
             <span class="category-view-button">View Category | කාණ්ඩය බලන්න</span>
           </div>
         </button>
