@@ -227,10 +227,8 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  }
  function textValue(value){
   if(value===null||value===undefined)return '';
-  if(Array.isArray(value))return value.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).filter(Boolean).join('
-');
-  if(typeof value==='object')return Object.entries(value).map(([k,v])=>k+': '+String(v)).join('
-');
+  if(Array.isArray(value))return value.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).filter(Boolean).join('\n');
+  if(typeof value==='object')return Object.entries(value).map(([k,v])=>k+': '+String(v)).join('\n');
   return String(value).trim();
  }
  function firstValue(obj,keys){for(const key of keys){const value=textValue(obj[key]);if(value)return value;}return '';}
