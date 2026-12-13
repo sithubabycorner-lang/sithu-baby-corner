@@ -1360,6 +1360,102 @@
       background: linear-gradient(145deg, #f2faff, #fff8fc);
       box-shadow: 0 0 0 2px rgba(121,189,232,.12), 0 4px 12px rgba(44,77,108,.08);
     }
+    /* Compact quantity controls sized to each product card. */
+    #products .individual-product-qty {
+      width: min(100%, 154px);
+      max-width: 154px;
+      margin-top: 7px;
+      padding: 7px 8px;
+      border: 1px solid #dceaf3;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f4faff, #fff8fb);
+      box-shadow: 0 2px 6px rgba(49,91,131,.06);
+    }
+    #products .individual-product-qty label {
+      display: block;
+      margin: 0 0 5px;
+      color: #55758d;
+      font-size: 10px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    #products .quantity-stepper,
+    #packageItemDetail .quantity-stepper {
+      display: grid;
+      grid-template-columns: 30px minmax(32px, 1fr) 30px;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+    #products .quantity-stepper button,
+    #packageItemDetail .quantity-stepper button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 32px;
+      min-width: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #315b83, #4d83ae);
+      color: #fff;
+      font-size: 19px;
+      line-height: 1;
+      font-weight: 800;
+      box-shadow: 0 2px 5px rgba(49,91,131,.16);
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    #products .quantity-stepper button:hover:not(:disabled),
+    #packageItemDetail .quantity-stepper button:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+    #products .quantity-stepper button:active:not(:disabled),
+    #packageItemDetail .quantity-stepper button:active:not(:disabled) {
+      transform: scale(.94);
+    }
+    #products .quantity-stepper button:disabled,
+    #packageItemDetail .quantity-stepper button:disabled {
+      background: #d9e1e8;
+      color: #8997a2;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    #products .quantity-stepper input,
+    #packageItemDetail .quantity-stepper input {
+      width: 100%;
+      min-width: 0;
+      height: 32px;
+      min-height: 32px;
+      margin: 0;
+      padding: 3px 2px;
+      border: 1px solid #c7ddeb;
+      border-radius: 8px;
+      background: #fff;
+      color: #244f75;
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: inset 0 1px 2px rgba(49,91,131,.05);
+    }
+    #products .quantity-stepper input:disabled,
+    #packageItemDetail .quantity-stepper input:disabled {
+      background: #edf1f4;
+      color: #8a969f;
+    }
+    @media (max-width: 520px) {
+      #products .individual-product-qty { width: min(100%, 146px); max-width: 146px; }
+      #products .quantity-stepper,
+      #packageItemDetail .quantity-stepper { grid-template-columns: 29px minmax(30px,1fr) 29px; gap: 4px; }
+      #products .quantity-stepper button,
+      #packageItemDetail .quantity-stepper button { width: 29px; min-width: 29px; height: 31px; font-size: 18px; }
+      #products .quantity-stepper input,
+      #packageItemDetail .quantity-stepper input { height: 31px; min-height: 31px; font-size: 13px; }
+    }
+
     @media (max-width: 900px) {
       #products:has(.individual-product-list) .individual-product-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
