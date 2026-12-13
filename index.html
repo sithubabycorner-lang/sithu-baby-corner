@@ -1917,7 +1917,7 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   <div class="sk-store-actions">
     <a class="sk-language-link" href="/?lang=en" data-lang-link="en">EN</a>
     <a class="sk-language-link" href="/?lang=si" data-lang-link="si">සිං</a>
-    <a class="sk-cart-link" href="#homeOrderArea" aria-label="Go to selected products">🛒 <span data-i18n="navOrder">My Order</span></a>
+    <a class="sk-cart-link" href="/cart.html" onclick="this.href='/cart.html?lang='+(document.body.dataset.sbcLanguage||'en')" aria-label="Open shopping cart">🛒 <span data-i18n="navOrder">My Cart</span> <span id="sbcCartCount">0</span></a>
   </div>
 </nav>
 
@@ -2165,6 +2165,7 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   <img id="sbcPhotoViewerImage" alt="Product photo preview">
   <div class="sbc-photo-caption" id="sbcPhotoCaption">Sithu Baby Corner</div>
 </div>
+<script src="/storefront-cart.js"></script>
 <script>
   let allProducts = [];
   let allCategories = [];
@@ -2172,7 +2173,10 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   let currentCategoryCode = null;
   let currentPackageCode = null;
   let currentProductView = 'home';
-  const selected = {};
+  const selected = window.SBCStorefrontCart ? window.SBCStorefrontCart.read() : {};
+  let sbcProductsLoaded = false;
+  let sbcPackagesLoaded = false;
+  let sbcCheckoutScrollDone = false;
 
   function money(value) {
     return 'Rs. ' + Number(value).toLocaleString('en-LK', {
@@ -2442,7 +2446,13 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
       allPackages = await sbcApiRequest('packages') || [];
       document.getElementById('packageStatus').textContent = '';
       renderPackages();
+      sbcPackagesLoaded = true;
+      renderSelected();
+      maybeScrollToCheckout();
     } catch (error) {
+      sbcPackagesLoaded = true;
+      renderSelected();
+      maybeScrollToCheckout();
       document.getElementById('packageStatus').textContent =
         'Unable to load packages: ' + (error.message || error);
     }
@@ -2784,7 +2794,13 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
           ? allProducts.length + ' active products loaded'
           : 'No active products found.';
       if (currentCategoryCode || currentProductView === 'all') renderProducts();
+      sbcProductsLoaded = true;
+      renderSelected();
+      maybeScrollToCheckout();
     } catch (error) {
+      sbcProductsLoaded = true;
+      renderSelected();
+      maybeScrollToCheckout();
       document.getElementById('productStatus').textContent =
         'Unable to load products: ' + (error.message || error);
     }
@@ -2804,6 +2820,9 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
   }
 
   function openProductDetail(code) {
+    const lang = document.body.dataset.sbcLanguage || 'en';
+    window.location.href = '/product.html?code=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang);
+    return;
     const product = allProducts.find(item => String(item.code) === String(code));
     if (!product) return;
     closeProductDetail();
@@ -3018,7 +3037,18 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
     renderSelected();
   }
 
+  function maybeScrollToCheckout() {
+    const params = new URLSearchParams(window.location.search);
+    if (sbcCheckoutScrollDone || params.get('checkout') !== '1' || !sbcProductsLoaded || !sbcPackagesLoaded || !Object.keys(selected).length) return;
+    sbcCheckoutScrollDone = true;
+    const target = document.getElementById('homeOrderArea');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderSelected() {
+    if (window.SBCStorefrontCart) window.SBCStorefrontCart.save(selected);
+    const count = document.getElementById('sbcCartCount');
+    if (count) count.textContent = Object.keys(selected).length;
     const container = document.getElementById('selectedList');
     const codes = Object.keys(selected);
     if (codes.length) {
