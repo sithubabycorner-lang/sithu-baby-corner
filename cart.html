@@ -13,6 +13,31 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.items,.summary{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.line{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #f2edf0}.line:last-child{border:0}.thumb{width:78px;height:78px;object-fit:contain;border-radius:14px;background:#f8f5f7;padding:5px}.placeholder{width:78px;height:78px;border-radius:14px;background:#f8f5f7;display:grid;place-items:center;font-size:30px}.name{font-weight:800;line-height:1.35}.code{font-size:11px;color:var(--muted);margin-top:4px}.unit{font-size:13px;color:#b65f82;font-weight:800;margin-top:7px}.controls{display:flex;align-items:center;gap:7px;margin-top:9px}.controls button{width:28px;height:28px;border:1px solid var(--line);background:white;border-radius:50%;cursor:pointer}.controls span{font-weight:800;min-width:20px;text-align:center}.remove{border:0;background:none;color:#b45d70;font-size:12px;cursor:pointer;margin-left:6px}.line-total{font-weight:900;white-space:nowrap}.summary h2{margin:0 0 16px;font-size:18px}.sumrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;color:#60727e;font-size:14px}.sumrow.total{border-top:1px solid var(--line);margin-top:7px;padding-top:16px;color:var(--ink);font-size:17px;font-weight:900}.checkout{display:block;text-align:center;padding:15px;border-radius:999px;background:var(--ink);color:white;font-weight:900;margin-top:16px}.continue{display:block;text-align:center;padding:12px;color:#617684;font-size:13px}.empty{text-align:center;padding:45px 18px}.empty .emoji{font-size:56px}.empty h2{margin:12px 0 7px}.empty p{color:var(--muted);line-height:1.6}.empty a{display:inline-block;margin-top:12px;background:var(--ink);color:white;padding:13px 20px;border-radius:999px;font-weight:800}
 @media(max-width:760px){.top{padding:10px 14px}.brand{font-size:12px}.brand small{font-size:9px}.mark{width:36px;height:36px}.pill{padding:9px 11px;font-size:11px}.wrap{margin:20px auto 40px}.layout{grid-template-columns:1fr}.items,.summary{padding:14px;border-radius:18px}.line{grid-template-columns:62px minmax(0,1fr);gap:10px}.thumb,.placeholder{width:62px;height:62px}.line-total{grid-column:2;justify-self:end;margin-top:-5px}.heading{align-items:flex-start;flex-direction:column}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="sbc-shared-storefrontkit-theme">
+/* Shared StorefrontKit visual system — presentation only; no order/API logic changed. */
+:root{--sk-ink:#29495c;--sk-muted:#71808b;--sk-pink:#df8ca8;--sk-pink-dark:#bd6686;--sk-line:#eee3e9;--sk-shadow:0 12px 34px rgba(45,66,82,.08)}
+*{box-sizing:border-box}
+body{font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;background:linear-gradient(125deg,#fffaf9 0%,#f7f3f8 48%,#e3f4fb 100%)!important;color:var(--sk-ink)!important}
+a{color:inherit}
+.top{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--sk-line)!important;box-shadow:0 5px 22px rgba(39,61,78,.06)!important;backdrop-filter:blur(14px)}
+.brand{color:var(--sk-ink)!important;font-family:"DM Sans","Trebuchet MS",Arial,sans-serif!important;font-weight:900;letter-spacing:.55px}
+.brand small{color:#87949d!important;font-weight:500}
+.mark{background:linear-gradient(135deg,#fde5ed,#e2f4fb)!important;border-radius:14px!important}
+.pill{border-color:#e8dfe5!important;color:#38586b!important;font-family:inherit!important;transition:background .2s,color .2s,transform .2s}
+.pill.primary{background:var(--sk-ink)!important;border-color:var(--sk-ink)!important;color:#fff!important}
+.pill:hover,.pill.primary:hover{background:var(--sk-pink)!important;border-color:var(--sk-pink)!important;color:#fff!important}
+.wrap{font-family:inherit}
+h1,h2,h3,.name,.heading,.summary,.card{font-family:inherit}
+.heading h1,.name{color:var(--sk-ink)}
+.card,.items,.summary,.product,.empty,.error{border-color:var(--sk-line)!important;border-radius:22px!important;box-shadow:var(--sk-shadow)!important}
+.thumb,.placeholder,.photo{background:linear-gradient(145deg,#fff5f8,#f0f9fc)!important}
+.primary-btn,.checkout,.add{background:var(--sk-ink)!important;border-radius:999px!important;transition:background .2s,transform .2s}
+.primary-btn:hover,.checkout:hover,.add:hover{background:var(--sk-pink)!important;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(223,140,168,.28);outline-offset:2px}
+input,textarea,select{font-family:inherit}
+@media(max-width:760px){.top{background:rgba(255,255,255,.97)!important}.card,.items,.summary,.product,.empty,.error{border-radius:18px!important}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" id="homeLink" href="/"><span class="mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a><div style="display:flex;gap:8px;align-items:center"><a class="pill" id="langEn" href="#">EN</a><a class="pill" id="langSi" href="#">සිං</a><a class="pill" id="continueTop" href="/">Continue Shopping</a></div></header>
