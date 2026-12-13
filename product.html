@@ -18,7 +18,7 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;backg
 <body>
 <header class="top">
  <a class="brand" id="homeLink" href="/"><span class="mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a>
- <div class="actions"><a class="pill" id="backLink" href="/">Continue Shopping</a><a class="pill primary" id="cartLink" href="/cart.html">🛒 My Cart <span id="cartCount">0</span></a></div>
+ <div class="actions"><a class="pill" id="langEn" href="#">EN</a><a class="pill" id="langSi" href="#">සිං</a><a class="pill" id="backLink" href="/">Continue Shopping</a><a class="pill primary" id="cartLink" href="/cart.html">🛒 My Cart <span id="cartCount">0</span></a></div>
 </header>
 <main class="wrap">
  <p class="crumb"><a id="crumbHome" href="/">Home</a> / <span id="crumbProduct">Product</span></p>
@@ -42,6 +42,8 @@ a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:10;backg
  const home='/?lang='+lang;
  ['homeLink','backLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);
  document.getElementById('cartLink').href='/cart.html?lang='+lang;
+ document.getElementById('langEn').href='/product.html?code='+encodeURIComponent(code)+'&lang=en';
+ document.getElementById('langSi').href='/product.html?code='+encodeURIComponent(code)+'&lang=si';
  const money=v=>'Rs. '+Number(v||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let product=null;
