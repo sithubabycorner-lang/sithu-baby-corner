@@ -1413,6 +1413,17 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 }
 #packageDetailPanel #packageDetail> .package-included-list{margin-top:20px}
 </style>
+
+<style id="sbc-famms-focused-navigation">
+body.sbc-catalog-focus .sbc-hero,
+body.sbc-catalog-focus .sbc-video-feature{display:none!important}
+body.sbc-catalog-focus .container{padding-top:24px!important}
+body.sbc-catalog-focus #packagesPanel,
+body.sbc-catalog-focus #categoriesPanel,
+body.sbc-catalog-focus #productsPanel,
+body.sbc-catalog-focus #packageDetailPanel,
+body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px;margin-left:auto!important;margin-right:auto!important}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -1421,8 +1432,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   <a class="sk-store-brand" href="/" aria-label="Sithu Baby Corner home"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
   <div class="sk-store-links">
     <a href="/" data-i18n="navHome">Home</a>
-    <a href="#categoriesPanel" data-i18n="navCategories">Categories</a>
-    <a href="#packagesPanel" data-i18n="navPackages">Baby Packages</a>
+    <a href="#categoriesPanel" data-i18n="navCategories" onclick="event.preventDefault();showCategoriesMenu();">Categories</a>
+    <a href="#packagesPanel" data-i18n="navPackages" onclick="event.preventDefault();showPackagesMenu();">Baby Packages</a>
     <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();jumpToHomeAllProducts();">Products</a>
   </div>
   <div class="sk-store-actions">
@@ -1475,7 +1486,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
   <section class="panel" id="packageDetailPanel" style="display:none;">
     <div class="page-nav">
-      <button class="back-btn" type="button" onclick="backToHome()">← Back | ආපසු</button>
+      <button class="back-btn" type="button" onclick="backToPackages()">← Back to Packages | පැකේජ වෙත</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
     <h2 id="packageDetailTitle">Package Details | පැකේජ විස්තර</h2>
@@ -1525,7 +1536,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
   <section class="panel" id="productsPanel">
     <div class="page-nav" id="productsPageNav" style="display:none;">
-      <button class="back-btn" type="button" onclick="backToHome()">← Back | ආපසු</button>
+      <button class="back-btn" type="button" onclick="backToCategories()">← Back to Categories | කාණ්ඩ වෙත</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
     <h2 id="currentCategoryTitle">🛍️ All Products | සියලුම භාණ්ඩ</h2>
@@ -1805,7 +1816,43 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
     }).join('');
   }
 
+
+  function focusCatalogView(targetId) {
+    document.body.classList.add("sbc-catalog-focus");
+    ["packagesPanel","categoriesPanel","packageDetailPanel","packageItemPanel","productsPanel"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === targetId ? "block" : "none";
+    });
+    const target = document.getElementById(targetId);
+    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function showPackagesMenu() {
+    currentPackageCode = null; currentCategoryCode = null;
+    document.getElementById("packageItemsBackground").classList.remove("sbc-package-photo-frozen");
+    document.getElementById("productsPageNav").style.display = "none";
+    focusCatalogView("packagesPanel");
+  }
+  function showCategoriesMenu() {
+    currentPackageCode = null; currentCategoryCode = null;
+    document.getElementById("packageItemsBackground").classList.remove("sbc-package-photo-frozen");
+    document.getElementById("productsPageNav").style.display = "none";
+    focusCatalogView("categoriesPanel");
+  }
+  function backToPackages() {
+    document.getElementById("packageItemsBackground").classList.remove("sbc-package-photo-frozen");
+    currentPackageCode = null;
+    focusCatalogView("packagesPanel");
+  }
+  function backToCategories() {
+    currentCategoryCode = null; currentProductView = "all";
+    document.getElementById("productsPageNav").style.display = "none";
+    document.getElementById("search").value = "";
+    renderProducts();
+    focusCatalogView("categoriesPanel");
+  }
+
   function openPackage(code) {
+    document.body.classList.add("sbc-catalog-focus");
     if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const pkg = allPackages.find(item => item.code === code);
@@ -2056,6 +2103,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   }
 
   function openCategory(code) {
+    document.body.classList.add("sbc-catalog-focus");
     if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const category = allCategories.find(item => item.code === code);
@@ -2117,7 +2165,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   }
 
   function backToHome() {
-    document.getElementById('packageItemsBackground').classList.remove('sbc-package-photo-frozen');
+    document.body.classList.remove("sbc-catalog-focus");
+    document.getElementById("packageItemsBackground").classList.remove('sbc-package-photo-frozen');
 
     moveCheckoutHome();
     currentCategoryCode = null;
