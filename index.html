@@ -1481,8 +1481,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
       <strong id="grandTotal">Rs. 0.00</strong>
     </div>
 
-    <button type="button" class="sbc-checkout-continue" id="continueCustomerBtn" onclick="document.getElementById('customerPanel').scrollIntoView({behavior:'smooth',block:'start'});">
-      <span>Continue to Customer Information | පාරිභෝගික තොරතුරු වෙත යන්න</span><span aria-hidden="true">→</span>
+    <button type="button" class="sbc-checkout-continue" id="continueCustomerBtn" onclick="window.location.href='/cart.html?lang='+(document.body.dataset.sbcLanguage||'en');">
+      <span>Proceed with Cart | කරත්තය සමඟ ඉදිරියට යන්න</span><span aria-hidden="true">→</span>
     </button>
     <p class="sbc-checkout-hint">Review your selected items above, then complete your delivery and payment details below. | ඉහත තෝරාගත් භාණ්ඩ පරීක්ෂා කර පහතින් බෙදාහැරීමේ සහ ගෙවීම් විස්තර පුරවන්න.</p>
 
