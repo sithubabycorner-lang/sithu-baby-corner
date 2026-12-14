@@ -33,8 +33,34 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.2)!i
 @media(max-width:760px){.top{padding:10px 13px!important}.wrap{margin:22px auto 42px!important;padding:0 11px!important}.card,.items,.summary,.empty,.error{border-radius:19px!important}.heading h1{font-size:clamp(25px,7vw,34px)!important}}
 </style>
   <link rel="stylesheet" href="/css/famms-sbc.css?v=1">
+
+<style id="sbc-unified-header">
+.sk-announcement{background:#29495c;color:#fff;text-align:center;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.35px}
+.sk-store-nav{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;padding:10px clamp(14px,4vw,54px);background:rgba(255,255,255,.96);border-bottom:1px solid #eee5e9;box-shadow:0 5px 22px rgba(39,61,78,.06);backdrop-filter:blur(14px)}
+.sk-store-brand{display:flex;align-items:center;gap:10px;color:#29495c;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.7px;white-space:nowrap}
+.sk-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fde5ed,#e2f4fb);font-size:25px}
+.sk-store-brand small{display:block;margin-top:3px;color:#9a7186;font-size:10px;font-weight:700;letter-spacing:.2px}
+.sk-store-links,.sk-store-actions{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px)}
+.sk-store-links a{color:#526675;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.sk-store-links a:hover{color:#29495c}
+.sk-language-link,.sk-cart-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #e8dfe5;border-radius:999px;text-decoration:none;color:#38586b;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.sk-cart-link{background:#df8ca8;color:#fff;border-color:#df8ca8;padding-inline:16px}
+.sk-cart-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:999px;background:#fff;color:#29495c;font-size:10px}
+@media(max-width:760px){.sk-store-nav{min-height:64px;gap:8px;padding:8px 12px;flex-wrap:wrap}.sk-store-brand{font-size:11px;gap:7px}.sk-brand-mark{width:34px;height:34px;font-size:20px;border-radius:11px}.sk-store-brand small{font-size:9px}.sk-store-links{order:3;width:100%;justify-content:center;padding:4px 0 2px;border-top:1px solid #f2e9ed;gap:14px}.sk-store-links a{font-size:11px}.sk-store-actions{margin-left:auto;gap:5px}.sk-language-link,.sk-cart-link{min-height:32px;padding:6px 9px;font-size:11px}}
+@media(max-width:420px){.sk-store-brand{font-size:10px}.sk-store-brand small{font-size:8px}.sk-store-links{gap:9px}.sk-store-links a{font-size:10px}}
+</style>
 </head><body>
-<header class="top"><a class="brand" id="homeLink" href="/"><span class="mark">🧸</span><span>SITHU BABY CORNER<small>Little essentials, lots of love</small></span></a><div class="actions"><a class="pill" id="langEn" href="#">EN</a><a class="pill" id="langSi" href="#">සිං</a><a class="pill primary" id="cartLink" href="/cart.html">🛒 <span>My Cart</span> <span class="cart-count" id="cartCount">0</span></a></div></header>
+<div class="sk-announcement">Welcome to Sithu Baby Corner · Baby &amp; Mother Care</div>
+<nav class="sk-store-nav" aria-label="Main navigation">
+ <a class="sk-store-brand" id="homeLink" href="/"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
+ <div class="sk-store-links">
+  <a href="/">Home</a><a href="/#categoriesPanel">Categories</a><a href="/#packagesPanel">Baby Packages</a><a href="/#productsPanel">Products</a>
+ </div>
+ <div class="sk-store-actions">
+  <a class="sk-language-link" id="langEn" href="#">EN</a><a class="sk-language-link" id="langSi" href="#">සිං</a>
+  <a class="sk-cart-link" id="cartLink" href="/cart.html">🛒 <span>My Cart</span> <span class="sk-cart-count" id="cartCount">0</span></a>
+ </div>
+</nav>
 <main class="wrap"><div class="steps"><span class="step"><span class="dot">✓</span><span id="stepCart">CART</span></span><span class="step-line"></span><span class="step active"><span class="dot">2</span><span id="stepCheckout">CHECKOUT</span></span><span class="step-line"></span><span class="step"><span class="dot">3</span><span id="stepConfirm">CONFIRMATION</span></span></div>
 <div class="heading"><h1 id="title">Review your order</h1><p id="subtitle">Please check your selected items before continuing to customer details and payment.</p></div>
 <div id="loading" class="card">Loading your order…</div><div id="error" class="error" hidden><h2 id="errorTitle">We couldn't load your order</h2><p id="errorText"></p><a class="secondary-btn" id="retry" href="">Try again</a></div>
