@@ -708,3 +708,13 @@ body .sbc-shooting-stars .sbc-shooting-star::after{
     transform:rotate(45deg)!important;
   }
 }
+
+
+/* The storefront explicitly requests animated shooting stars, including on
+   devices that prefer reduced motion. Keep the motion gentle and continuous. */
+@media(prefers-reduced-motion:reduce){
+  body .sbc-shooting-stars .sbc-shooting-star{
+    animation:sbcShootingStarAlways 7s ease-in-out var(--star-delay) infinite!important;
+    animation-play-state:running!important;
+  }
+}
