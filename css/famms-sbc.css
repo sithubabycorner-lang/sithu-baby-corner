@@ -457,3 +457,36 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
 @media(prefers-reduced-motion:reduce){
   .sbc-fireflies .firefly{animation:none!important;opacity:.8!important}
 }
+
+
+/* Soft floating star particles inspired by the supplied sky animation.
+   Kept inside the home hero so catalogue, product and checkout pages remain clear. */
+header.sbc-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+header.sbc-hero::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  opacity:.88!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,transparent 2.8px),
+    radial-gradient(circle,rgba(177,235,255,.9) 0 1.8px,transparent 3.2px),
+    radial-gradient(circle,rgba(255,220,239,.9) 0 1.3px,transparent 2.8px),
+    radial-gradient(circle,rgba(255,255,255,.72) 0 1px,transparent 2.3px);
+  background-size:115px 135px,173px 187px,227px 211px,83px 97px;
+  background-position:12px 8px,54px 42px,98px 76px,21px 64px;
+  animation:sbcSkyParticles 22s linear infinite!important;
+}
+@keyframes sbcSkyParticles{
+  from{background-position:12px 8px,54px 42px,98px 76px,21px 64px;opacity:.55}
+  50%{opacity:.95}
+  to{background-position:12px -260px,54px -330px,98px -210px,21px -290px;opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+  header.sbc-hero::after{animation:none!important}
+}
