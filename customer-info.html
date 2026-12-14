@@ -5,6 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <style>
+    /* Elegant boutique typography for the Special Baby Packages heading. */
+    .sbc-special-packages-title {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:0 0 12px;
+      color:#754b70;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size:clamp(25px,3vw,36px);
+      font-weight:800;
+      letter-spacing:.35px;
+      line-height:1.2;
+      text-wrap:balance;
+      text-shadow:0 2px 0 #fff, 0 5px 16px rgba(117,75,112,.12);
+    }
+    .sbc-special-packages-title::after {
+      content:"";
+      display:block;
+      flex:1 1 54px;
+      height:3px;
+      min-width:54px;
+      border-radius:99px;
+      background:linear-gradient(90deg,#e7a9c9,#c6e6f6);
+    }
+    @media(max-width:600px){
+      .sbc-special-packages-title{font-size:clamp(22px,6vw,29px);gap:9px}
+    }
+
     /* QUICK THEME SETTINGS
        Edit these colour values to customise the app later.
        Product photos stay square (1:1) when you change the colours. */
@@ -1379,7 +1408,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   <div id="packageItemsBackground" class="sbc-package-background">
 
   <section class="panel" id="packagesPanel">
-    <h2>🎁 Special Baby Packages | විශේෂ ළදරු පැකේජ</h2>
+    <h2 class="sbc-special-packages-title">🎁 Special Baby Packages | විශේෂ ළදරු පැකේජ</h2>
     <p>Choose a package to view its items. | භාණ්ඩ බැලීමට පැකේජයක් තෝරන්න.</p>
     <div id="packageStatus" class="status-text"></div>
     <div class="packages-grid" id="packages"></div>
