@@ -1391,6 +1391,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   body #categoriesPanel .category-count{color:#287c91!important}
 </style>
 
+<style id="sbc-clickable-product-photo-style">.sbc-clickable-product-photo{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.sbc-clickable-product-photo:hover,.sbc-clickable-product-photo:focus-visible{transform:scale(1.04);outline:2px solid #287c91;outline-offset:2px}</style>
 </head>
 
 <body data-sbc-page="home">
@@ -1860,7 +1861,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
       const product = allProducts.find(p => String(p.code).trim() === String(item.code).trim());
       const imageUrl = (product && product.image) ? escapeHTML(normalizeImageUrl(product.image)) : '';
       const imageHTML = imageUrl
-        ? `<img class="individual-product-thumb" src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
+        ? `<img class="individual-product-thumb sbc-clickable-product-photo" role="button" tabindex="0" data-sbc-product-photo src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
         : '<div class="individual-product-thumb-placeholder">🧸</div>';
       return `
         <div class="individual-product-row">
@@ -2841,8 +2842,9 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     document.body.style.overflow='';
   }
   document.addEventListener('click',function(event){
-    const photo=event.target.closest('#products img,#packages img,#packageDetail img,#packageItemDetail img,#categories img');
+    const photo=event.target.closest('#products img[data-sbc-product-photo],#packages img,#packageDetail img,#packageItemDetail img,#categories img');
     if(!photo||!photo.src)return;
+    if(photo.matches('[data-sbc-product-photo]')){openProductDetail(photo.closest('.individual-product-row')?.querySelector('[data-category-product-code]')?.dataset.categoryProductCode || photo.alt);return;}
     event.preventDefault();
     event.stopPropagation();
     preview.src=photo.src;
