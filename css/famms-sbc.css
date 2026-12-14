@@ -415,3 +415,50 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
   #categoriesPanel .category-card{min-height:140px!important;padding:14px 9px!important}
 }
 
+
+
+/* Gentle fireflies across every customer storefront page.
+   Decorative only: no external images, no click interception, and reduced-motion support. */
+.sbc-fireflies{
+  position:fixed!important;
+  inset:0!important;
+  z-index:20!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  opacity:.62!important;
+  mix-blend-mode:screen!important;
+}
+.sbc-fireflies .firefly{
+  position:absolute!important;
+  left:var(--start-x)!important;
+  top:var(--start-y)!important;
+  width:4px!important;
+  height:4px!important;
+  margin:0!important;
+  border-radius:50%!important;
+  background:#fff9b8!important;
+  box-shadow:0 0 5px 2px rgba(255,239,125,.72),0 0 13px 4px rgba(255,213,91,.28)!important;
+  opacity:0!important;
+  animation:sbcFirefly-drift var(--duration) ease-in-out var(--delay) infinite alternate,
+            sbcFirefly-glow var(--twinkle) ease-in-out var(--delay) infinite!important;
+  will-change:transform,opacity!important;
+}
+.sbc-fireflies .firefly:nth-child(3n){width:3px!important;height:3px!important;background:#fff!important;box-shadow:0 0 5px 2px rgba(255,255,220,.75),0 0 12px 3px rgba(255,244,180,.3)!important}
+.sbc-fireflies .firefly:nth-child(4n){width:5px!important;height:5px!important;box-shadow:0 0 7px 3px rgba(255,225,130,.72),0 0 17px 5px rgba(255,196,90,.28)!important}
+@keyframes sbcFirefly-drift{
+  0%{transform:translate3d(0,0,0) scale(.7)}
+  25%{transform:translate3d(var(--move-x),var(--move-y),0) scale(1)}
+  55%{transform:translate3d(var(--move-x2),var(--move-y2),0) scale(.8)}
+  100%{transform:translate3d(var(--move-x3),var(--move-y3),0) scale(1.15)}
+}
+@keyframes sbcFirefly-glow{
+  0%,100%{opacity:.08}
+  18%{opacity:.8}
+  34%{opacity:.18}
+  57%{opacity:.95}
+  72%{opacity:.25}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbc-fireflies .firefly{animation:none!important;opacity:.22!important}
+}
