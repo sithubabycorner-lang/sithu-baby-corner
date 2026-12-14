@@ -892,3 +892,43 @@ header.sbc-hero .sk-language-link{
     transform:none!important;
   }
 }
+
+
+/* Final compact sizing for the header language pills (EN / Sinhala). */
+header.sbc-hero .sbc-language-switch a,
+header.sbc-hero .sbc-language-switch .sk-language-link,
+header.sbc-hero a.sk-language-link{
+  box-sizing:border-box!important;
+  flex:0 0 82px!important;
+  width:82px!important;
+  min-width:82px!important;
+  max-width:82px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  padding:4px 7px!important;
+  margin:0!important;
+  font-size:9px!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+  border-radius:999px!important;
+}
+header.sbc-hero .sbc-language-switch{
+  gap:3px!important;
+  padding:3px!important;
+}
+@media(max-width:520px){
+  header.sbc-hero .sbc-language-switch a,
+  header.sbc-hero .sbc-language-switch .sk-language-link,
+  header.sbc-hero a.sk-language-link{
+    flex-basis:74px!important;
+    width:74px!important;
+    min-width:74px!important;
+    max-width:74px!important;
+    height:31px!important;
+    min-height:31px!important;
+    max-height:31px!important;
+    padding:3px 6px!important;
+    font-size:8px!important;
+  }
+}
