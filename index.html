@@ -1527,6 +1527,64 @@ body.sbc-package-browse .sbc-bubble{
 }
 </style>
 
+
+<style id="sbc-sitewide-bubble-background">
+/* One continuous animated background behind every customer-facing section. */
+html,body{min-height:100%;background:#f8f6f8!important}
+body{position:relative!important;isolation:isolate!important}
+body .sbc-bubble-area{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  background:linear-gradient(135deg,#fff8fb 0%,#f6f4fa 48%,#eaf6fa 100%)!important;
+}
+body>.sk-announcement,
+body>.sk-store-nav,
+body>header,
+body>.sbc-hero,
+body>.sbc-video-feature,
+body>.container,
+body>footer{
+  position:relative;
+  z-index:1;
+}
+body>.container,
+body #packageItemsBackground,
+body .sbc-package-background{
+  background:transparent!important;
+  background-image:none!important;
+}
+body .sbc-bubble-circles{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  margin:0!important;
+  padding:0!important;
+  pointer-events:none!important;
+}
+body .sbc-bubble{
+  opacity:.58!important;
+  animation:sbcBubbleFloat 25s linear infinite!important;
+}
+body .panel{
+  background:rgba(255,255,255,.88)!important;
+}
+body #packagesPanel,
+body #packageDetailPanel,
+body #packageItemPanel{
+  background:rgba(255,255,255,.82)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body .sbc-bubble{animation:none!important;opacity:.38!important;bottom:10vh!important}
+}
+</style>
+
 </head>
 
 <body data-sbc-page="home">
