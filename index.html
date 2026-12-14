@@ -2089,14 +2089,12 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   function addProductToCart(code) {
     const product = allProducts.find(item => String(item.code) === String(code));
     if (!product) return;
+    // Add the item without moving the customer's view away from the product.
+    const currentScrollY = window.scrollY;
     selected[code] = Math.max(1, Number(selected[code]) || 1);
     renderProducts();
     renderSelected();
-    const cart = document.getElementById('cartPanel');
-    if (cart) {
-      cart.style.display = 'block';
-      cart.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    requestAnimationFrame(() => window.scrollTo({ top: currentScrollY, behavior: 'instant' }));
   }
 
   function openProductDetail(code) {
