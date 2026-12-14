@@ -1454,6 +1454,79 @@ body.sbc-package-browse #packagesPanel,body.sbc-package-browse #packageDetailPan
 @keyframes sbcBubbleFloat{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}10%{opacity:.72}85%{opacity:.52}100%{transform:translate3d(35px,-115vh,0) rotate(360deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sbc-bubble{animation:none;display:none}}
 </style>
+
+<style id="sbc-bubble-layer-final">
+/* Keep the animated nursery background in the page layer, below every control. */
+body.sbc-package-browse{
+  background:#f8f6f8!important;
+  isolation:isolate!important;
+}
+body.sbc-package-browse .sbc-bubble-area{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  background:linear-gradient(135deg,#fff8fb 0%,#f6f4fa 48%,#eaf6fa 100%)!important;
+}
+body.sbc-package-browse>.sk-announcement,
+body.sbc-package-browse>.sk-store-nav,
+body.sbc-package-browse>.container,
+body.sbc-package-browse>footer{
+  position:relative!important;
+  z-index:1!important;
+  background-color:transparent!important;
+}
+body.sbc-package-browse .container,
+body.sbc-package-browse #packageItemsBackground,
+body.sbc-package-browse .sbc-package-background{
+  background:transparent!important;
+  background-image:none!important;
+}
+body.sbc-package-browse #packageItemsBackground::before,
+body.sbc-package-browse #packageItemsBackground::after,
+body.sbc-package-browse .sbc-package-background::before,
+body.sbc-package-browse .sbc-package-background::after{
+  background:transparent!important;
+  content:none!important;
+}
+body.sbc-package-browse #packagesPanel,
+body.sbc-package-browse #packageDetailPanel,
+body.sbc-package-browse #packageItemPanel{
+  position:relative!important;
+  z-index:1!important;
+  background:rgba(255,255,255,.72)!important;
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+}
+body.sbc-package-browse #packageItemsBackground>.panel{
+  background:rgba(255,255,255,.72)!important;
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+}
+body.sbc-package-browse .sbc-bubble-circles{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+body.sbc-package-browse .sbc-bubble{
+  opacity:.45;
+  animation:sbcBubbleFloat 25s linear infinite!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.sbc-package-browse .sbc-bubble{
+    animation:none!important;
+    opacity:.32!important;
+    bottom:12vh!important;
+  }
+}
+</style>
+
 </head>
 
 <body data-sbc-page="home">
