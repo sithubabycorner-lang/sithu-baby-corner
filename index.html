@@ -1431,188 +1431,14 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 
 
 
-<style id="sbc-pastel-bubble-background">
-body{position:relative;isolation:isolate;background:#fffaf9}
-.sbc-bubble-area{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#fff9fb 0%,#f8f6fb 48%,#eef8fc 100%)}
-body.sbc-package-browse .sbc-bubble-area{display:block}
-body.sbc-package-browse>.sk-announcement,body.sbc-package-browse>.sk-store-nav,body.sbc-package-browse>.sbc-hero,body.sbc-package-browse>.sbc-video-feature,body.sbc-package-browse>.container,body.sbc-package-browse>footer{position:relative;z-index:1}
-body.sbc-package-browse #packageItemsBackground{background:transparent!important}
-body.sbc-package-browse #packageItemsBackground>.panel{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(3px)}
-body.sbc-package-browse #packagesPanel,body.sbc-package-browse #packageDetailPanel,body.sbc-package-browse #packageItemPanel{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(3px)}
-.sbc-bubble-circles{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;list-style:none}
-.sbc-bubble{position:absolute;display:block;bottom:-170px;border-radius:50%;border:1px solid rgba(255,255,255,.78);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.78),rgba(248,190,211,.22) 48%,rgba(180,222,238,.15) 100%);box-shadow:inset -5px -7px 14px rgba(255,255,255,.16),0 5px 18px rgba(183,151,177,.06);animation:sbcBubbleFloat 28s linear infinite;will-change:transform,opacity}
-.sbc-bubble:nth-child(1){width:78px;height:78px;left:8%;animation-delay:0s;animation-duration:27s}
-.sbc-bubble:nth-child(2){width:24px;height:24px;left:18%;animation-delay:4s;animation-duration:19s;background:rgba(196,229,240,.28)}
-.sbc-bubble:nth-child(3){width:42px;height:42px;left:32%;animation-delay:8s;animation-duration:31s;background:rgba(248,202,220,.25)}
-.sbc-bubble:nth-child(4){width:95px;height:95px;left:46%;animation-delay:2s;animation-duration:34s}
-.sbc-bubble:nth-child(5){width:19px;height:19px;left:58%;animation-delay:11s;animation-duration:22s;background:rgba(190,226,226,.30)}
-.sbc-bubble:nth-child(6){width:64px;height:64px;left:69%;animation-delay:6s;animation-duration:29s}
-.sbc-bubble:nth-child(7){width:115px;height:115px;left:82%;animation-delay:14s;animation-duration:37s;background:rgba(222,210,239,.20)}
-.sbc-bubble:nth-child(8){width:28px;height:28px;left:91%;animation-delay:3s;animation-duration:24s}
-.sbc-bubble:nth-child(9){width:52px;height:52px;left:25%;animation-delay:17s;animation-duration:33s;background:rgba(190,226,226,.20)}
-.sbc-bubble:nth-child(10){width:17px;height:17px;left:75%;animation-delay:20s;animation-duration:20s}
-@keyframes sbcBubbleFloat{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}10%{opacity:.72}85%{opacity:.52}100%{transform:translate3d(35px,-115vh,0) rotate(360deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.sbc-bubble{animation:none;display:none}}
-</style>
-
-<style id="sbc-bubble-layer-final">
-/* Keep the animated nursery background in the page layer, below every control. */
-body.sbc-package-browse{
-  background:#f8f6f8!important;
-  isolation:isolate!important;
-}
-body.sbc-package-browse .sbc-bubble-area{
-  display:block!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:0!important;
-  width:100%!important;
-  height:100vh!important;
-  height:100dvh!important;
-  overflow:hidden!important;
-  pointer-events:none!important;
-  background:linear-gradient(135deg,#fff8fb 0%,#f6f4fa 48%,#eaf6fa 100%)!important;
-}
-body.sbc-package-browse>.sk-announcement,
-body.sbc-package-browse>.sk-store-nav,
-body.sbc-package-browse>.container,
-body.sbc-package-browse>footer{
-  position:relative!important;
-  z-index:1!important;
-  background-color:transparent!important;
-}
-body.sbc-package-browse .container,
-body.sbc-package-browse #packageItemsBackground,
-body.sbc-package-browse .sbc-package-background{
-  background:transparent!important;
-  background-image:none!important;
-}
-body.sbc-package-browse #packageItemsBackground::before,
-body.sbc-package-browse #packageItemsBackground::after,
-body.sbc-package-browse .sbc-package-background::before,
-body.sbc-package-browse .sbc-package-background::after{
-  background:transparent!important;
-  content:none!important;
-}
-body.sbc-package-browse #packagesPanel,
-body.sbc-package-browse #packageDetailPanel,
-body.sbc-package-browse #packageItemPanel{
-  position:relative!important;
-  z-index:1!important;
-  background:rgba(255,255,255,.72)!important;
-  backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(2px);
-}
-body.sbc-package-browse #packageItemsBackground>.panel{
-  background:rgba(255,255,255,.72)!important;
-  backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(2px);
-}
-body.sbc-package-browse .sbc-bubble-circles{
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
-}
-body.sbc-package-browse .sbc-bubble{
-  opacity:.45;
-  animation:sbcBubbleFloat 25s linear infinite!important;
-}
-@media(prefers-reduced-motion:reduce){
-  body.sbc-package-browse .sbc-bubble{
-    animation:none!important;
-    opacity:.32!important;
-    bottom:12vh!important;
-  }
-}
-</style>
 
 
 
 
-<style id="sbc-sitewide-bubble-background">
-/* One continuous animated background behind every customer-facing section. */
-html,body{min-height:100%;background:#f8f6f8!important}
-body{position:relative!important;isolation:isolate!important}
-body .sbc-bubble-area{
-  display:block!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:1!important;
-  width:100%!important;
-  height:100vh!important;
-  height:100dvh!important;
-  overflow:hidden!important;
-  pointer-events:none!important;
-  background:linear-gradient(135deg,#fff8fb 0%,#f6f4fa 48%,#eaf6fa 100%)!important;
-}
-body>.sk-announcement,
-body>.sk-store-nav,
-body>header,
-body>.sbc-hero,
-body>.sbc-video-feature,
-body>.container,
-body>footer{
-  position:relative;
-  z-index:1;
-}
-body>.container,
-body #packageItemsBackground,
-body .sbc-package-background{
-  background:transparent!important;
-  background-image:none!important;
-}
-body .sbc-bubble-circles{
-  display:block!important;
-  visibility:visible!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:1!important;
-  margin:0!important;
-  padding:0!important;
-  pointer-events:none!important;
-}
-body .sbc-bubble{
-  display:block!important;
-  visibility:visible!important;
-  opacity:.64!important;
-  animation:sbcBubbleFloat 72s linear infinite!important;
-  border:2px solid rgba(160,145,180,.42)!important;
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.52),rgba(242,155,190,.22) 52%,rgba(140,202,224,.18) 100%)!important;
-  box-shadow:inset -8px -10px 22px rgba(255,255,255,.24),0 8px 24px rgba(150,125,165,.12)!important;
-}
-body .sbc-bubble:nth-child(1){width:190px!important;height:190px!important;left:5%!important;animation-delay:-8s!important}
-body .sbc-bubble:nth-child(2){width:125px!important;height:125px!important;left:23%!important;animation-delay:-34s!important}
-body .sbc-bubble:nth-child(3){width:165px!important;height:165px!important;left:42%!important;animation-delay:-18s!important}
-body .sbc-bubble:nth-child(4){width:230px!important;height:230px!important;left:62%!important;animation-delay:-49s!important}
-body .sbc-bubble:nth-child(5){width:115px!important;height:115px!important;left:83%!important;animation-delay:-27s!important}
-body .sbc-bubble:nth-child(6){width:175px!important;height:175px!important;left:13%!important;animation-delay:-58s!important}
-body .sbc-bubble:nth-child(7){width:215px!important;height:215px!important;left:35%!important;animation-delay:-41s!important}
-body .sbc-bubble:nth-child(8){width:135px!important;height:135px!important;left:55%!important;animation-delay:-12s!important}
-body .sbc-bubble:nth-child(9){width:185px!important;height:185px!important;left:75%!important;animation-delay:-63s!important}
-body .sbc-bubble:nth-child(10){width:120px!important;height:120px!important;left:91%!important;animation-delay:-22s!important}
-body>.sk-announcement,
-body>.sk-store-nav,
-body>header,
-body>.sbc-hero,
-body>.sbc-video-feature,
-body>.container,
-body>footer{
-  position:relative!important;
-  z-index:2!important;
-}
-body .panel{
-  background:rgba(255,255,255,.88)!important;
-}
-body #packagesPanel,
-body #packageDetailPanel,
-body #packageItemPanel{
-  background:rgba(255,255,255,.82)!important;
-}
-@media(prefers-reduced-motion:reduce){
-  body .sbc-bubble{display:block!important;visibility:visible!important;animation:none!important;opacity:.42!important;bottom:10vh!important}
-}
-</style>
+
+
+
+
 
 <style id="sbc-disable-card-bubble-overlays">
 /* Explicitly disable decorative bubble overlays inside catalogue cards. */
@@ -1627,7 +1453,7 @@ body #packageItemPanel{
 </head>
 
 <body data-sbc-page="home">
-<div class="sbc-bubble-area" aria-hidden="true"><ul class="sbc-bubble-circles"><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li><li class="sbc-bubble"></li></ul></div>
+
 <div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
 <nav class="sk-store-nav" aria-label="Main navigation">
   <a class="sk-store-brand" href="/" aria-label="Sithu Baby Corner home"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
