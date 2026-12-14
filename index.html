@@ -1528,76 +1528,7 @@ body.sbc-package-browse .sbc-bubble{
 </style>
 
 
-<style id="sbc-card-bubble-accents">
-/* Visible translucent bubble overlay across every package, category and product card.
-   The overlay never captures clicks; card content remains readable and controls stay usable. */
-.package-card,.category-card,.product{
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:hidden!important;
-}
-.package-card::before,.category-card::before,.product::before,
-.package-card::after,.category-card::after,.product::after{
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  border-radius:50%;
-  z-index:2;
-  mix-blend-mode:normal;
-  will-change:transform;
-}
-.package-card::before,.category-card::before,.product::before{
-  width:clamp(170px,52%,245px);
-  aspect-ratio:1;
-  top:-48px;
-  right:-38px;
-  opacity:.78;
-  background:
-    radial-gradient(circle at 35% 35%,rgba(255,255,255,.62) 0 7%,rgba(255,255,255,.18) 8% 22%,transparent 23%),
-    radial-gradient(circle at 50% 50%,rgba(238,164,202,.24) 0 43%,rgba(171,213,231,.20) 58%,rgba(255,255,255,.05) 70%,transparent 72%);
-  border:1px solid rgba(255,255,255,.50);
-  box-shadow:inset -9px -12px 22px rgba(255,255,255,.20),0 5px 20px rgba(147,135,173,.08);
-  animation:sbcCardBubbleOverlayA 48s ease-in-out infinite alternate;
-}
-.package-card::after,.category-card::after,.product::after{
-  width:clamp(125px,38%,185px);
-  aspect-ratio:1;
-  left:-34px;
-  bottom:-42px;
-  opacity:.68;
-  background:
-    radial-gradient(circle at 35% 32%,rgba(255,255,255,.58) 0 8%,rgba(255,255,255,.14) 9% 24%,transparent 25%),
-    radial-gradient(circle at 50% 50%,rgba(170,213,232,.24) 0 44%,rgba(239,174,205,.20) 60%,rgba(255,255,255,.04) 72%,transparent 74%);
-  border:1px solid rgba(255,255,255,.42);
-  box-shadow:inset -7px -9px 18px rgba(255,255,255,.18);
-  animation:sbcCardBubbleOverlayB 58s ease-in-out infinite alternate;
-}
-.package-card>* ,.category-card>* ,.product>*{
-  position:relative;
-  z-index:1;
-}
-/* Keep buttons and other interactive controls visually above the bubble overlay. */
-.package-card button,.category-card button,.product button,
-.package-card a,.category-card a,.product a,
-.package-card input,.category-card input,.product input{
-  position:relative;
-  z-index:3;
-}
-@keyframes sbcCardBubbleOverlayA{
-  0%{transform:translate3d(0,0,0) scale(.94)}
-  50%{transform:translate3d(-16px,13px,0) scale(1.06)}
-  100%{transform:translate3d(8px,-12px,0) scale(1)}
-}
-@keyframes sbcCardBubbleOverlayB{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(13px,-12px,0) scale(.94)}
-  100%{transform:translate3d(-8px,8px,0) scale(1.05)}
-}
-@media(prefers-reduced-motion:reduce){
-  .package-card::before,.category-card::before,.product::before,
-  .package-card::after,.category-card::after,.product::after{animation:none}
-}
-</style>
+
 
 <style id="sbc-sitewide-bubble-background">
 /* One continuous animated background behind every customer-facing section. */
