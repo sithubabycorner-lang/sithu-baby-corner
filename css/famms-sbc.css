@@ -603,9 +603,7 @@ header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
   38%{width:28px;opacity:.95}
   65%{width:0;opacity:0}
 }
-@media(prefers-reduced-motion:reduce){
-  .sbc-shooting-star,.sbc-shooting-star::before,.sbc-shooting-star::after{animation:none!important;display:none!important}
-}
+
 
 /* Visibility override: keep shooting stars above every storefront layer. */
 body .sbc-shooting-stars{
@@ -647,5 +645,13 @@ body .sbc-shooting-stars .sbc-shooting-star::after{
   60%{width:0;opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
-  body .sbc-shooting-stars{display:none!important}
+  body .sbc-shooting-stars{display:block!important;visibility:visible!important}
+  body .sbc-shooting-stars .sbc-shooting-star{
+    display:block!important;width:88px!important;opacity:.9!important;
+    animation:none!important;transform:rotate(45deg)!important;
+  }
+  body .sbc-shooting-stars .sbc-shooting-star::before,
+  body .sbc-shooting-stars .sbc-shooting-star::after{
+    display:block!important;width:22px!important;animation:none!important;
+  }
 }
