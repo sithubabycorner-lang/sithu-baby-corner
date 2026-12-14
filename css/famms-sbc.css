@@ -655,3 +655,56 @@ body .sbc-shooting-stars .sbc-shooting-star::after{
     display:block!important;width:22px!important;animation:none!important;
   }
 }
+
+
+/* Reliable shooting-star visibility: keep a visible trail even when the
+   browser pauses or disables CSS animations. Animation now moves/fades it,
+   rather than making its width zero outside the active frame. */
+body .sbc-shooting-stars{
+  position:fixed!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:100vh!important;
+  z-index:2147483647!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  overflow:hidden!important;pointer-events:none!important;
+  isolation:isolate!important;mix-blend-mode:normal!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star{
+  position:absolute!important;
+  display:block!important;
+  width:110px!important;height:3px!important;
+  opacity:.95!important;
+  background:linear-gradient(90deg,transparent 0%,rgba(130,199,255,.8) 58%,#fff 100%)!important;
+  border-radius:999px!important;
+  filter:drop-shadow(0 0 5px #78bdff) drop-shadow(0 0 12px rgba(100,170,255,.95))!important;
+  transform:rotate(45deg)!important;
+  transform-origin:left center!important;
+  animation:sbcShootingStarAlways 4.6s ease-in-out var(--star-delay) infinite!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star::before,
+body .sbc-shooting-stars .sbc-shooting-star::after{
+  content:""!important;display:block!important;
+  position:absolute!important;right:0!important;top:50%!important;
+  width:30px!important;height:3px!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,transparent,rgba(190,225,255,.95),#fff,transparent)!important;
+  filter:drop-shadow(0 0 5px rgba(120,190,255,.95))!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star::before{
+  transform:translate(50%,-50%) rotate(45deg)!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star::after{
+  transform:translate(50%,-50%) rotate(-45deg)!important;
+}
+@keyframes sbcShootingStarAlways{
+  0%{opacity:.85;transform:translate3d(0,0,0) rotate(45deg)}
+  12%{opacity:1}
+  55%{opacity:.9;transform:translate3d(230px,230px,0) rotate(45deg)}
+  100%{opacity:.85;transform:translate3d(0,0,0) rotate(45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  body .sbc-shooting-stars .sbc-shooting-star{
+    width:110px!important;opacity:.95!important;animation:none!important;
+    transform:rotate(45deg)!important;
+  }
+}
