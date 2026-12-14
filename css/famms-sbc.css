@@ -700,3 +700,64 @@ header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
   .sbc-language-switch a,.sk-language-link,
   .sbc-language-switch a::before,.sk-language-link::before{transition:none!important}
 }
+
+
+/* Compact hero language switch + consistent Famms hover motion for interactive controls. */
+header.sbc-hero .sbc-language-switch{
+  gap:3px!important;
+  padding:3px!important;
+  margin-top:9px!important;
+  border-radius:999px!important;
+  box-shadow:0 5px 16px rgba(0,44,62,.10)!important;
+}
+header.sbc-hero .sbc-language-switch a{
+  min-width:76px!important;
+  min-height:32px!important;
+  padding:6px 12px!important;
+  font-size:10px!important;
+  letter-spacing:.035em!important;
+  line-height:1!important;
+}
+@media(max-width:520px){
+  header.sbc-hero .sbc-language-switch{gap:2px!important;padding:3px!important}
+  header.sbc-hero .sbc-language-switch a{
+    min-width:70px!important;
+    min-height:30px!important;
+    padding:5px 10px!important;
+    font-size:9px!important;
+  }
+}
+/* Subtle lift, rose highlight and smooth return when the pointer leaves. */
+button:not(:disabled),.btn:not(:disabled),[role="button"]:not([aria-disabled="true"]),
+a.button,.pill,.package-primary,.package-secondary,
+#productsPanel .sbc-product-actions button{
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,
+    background-color .24s ease,border-color .24s ease,color .24s ease!important;
+  transform-origin:center!important;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover,a.button:hover,
+.pill:hover,.package-primary:hover,.package-secondary:hover,
+#productsPanel .sbc-product-actions button:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 9px 20px rgba(0,44,62,.16)!important;
+}
+button:not(:disabled):active,.btn:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,a.button:active,
+.pill:active,.package-primary:active,.package-secondary:active,
+#productsPanel .sbc-product-actions button:active{
+  transform:translateY(-1px) scale(.97)!important;
+  box-shadow:0 3px 9px rgba(0,44,62,.13)!important;
+}
+button:disabled,.btn:disabled,[aria-disabled="true"]{
+  cursor:not-allowed!important;
+}
+@media(prefers-reduced-motion:reduce){
+  button,.btn,[role="button"],a.button,.pill,.package-primary,.package-secondary{
+    transition:none!important;
+  }
+  button:hover,.btn:hover,[role="button"]:hover,a.button:hover,.pill:hover,
+  .package-primary:hover,.package-secondary:hover{
+    transform:none!important;
+  }
+}
