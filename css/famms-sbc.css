@@ -490,3 +490,40 @@ header.sbc-hero::after{
 @media(prefers-reduced-motion:reduce){
   header.sbc-hero::after{animation:none!important}
 }
+
+
+/* Famms pastel colour-flow animation, adapted from the supplied moving-dot effect.
+   Soft rose, champagne, mist-blue and sage light move behind the home hero content. */
+header.sbc-hero::after{
+  background-image:
+    radial-gradient(ellipse at 18% 28%,rgba(229,138,166,.30) 0%,rgba(229,138,166,0) 43%),
+    radial-gradient(ellipse at 78% 22%,rgba(170,211,224,.38) 0%,rgba(170,211,224,0) 46%),
+    radial-gradient(ellipse at 72% 82%,rgba(224,205,170,.28) 0%,rgba(224,205,170,0) 42%),
+    radial-gradient(ellipse at 24% 78%,rgba(174,202,188,.28) 0%,rgba(174,202,188,0) 45%),
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1.3px,transparent 2.7px),
+    radial-gradient(circle,rgba(229,138,166,.82) 0 1.5px,transparent 3px),
+    radial-gradient(circle,rgba(174,211,224,.9) 0 1.6px,transparent 3px),
+    radial-gradient(circle,rgba(255,239,214,.9) 0 1.4px,transparent 2.8px)!important;
+  background-size:
+    150% 150%,160% 160%,150% 150%,160% 160%,
+    115px 135px,173px 187px,227px 211px,83px 97px!important;
+  background-position:
+    0% 0%,100% 0%,100% 100%,0% 100%,
+    12px 8px,54px 42px,98px 76px,21px 64px!important;
+  animation:sbcFammsColourFlow 44s ease-in-out infinite alternate!important;
+  mix-blend-mode:screen!important;
+}
+@keyframes sbcFammsColourFlow{
+  0%{
+    background-position:0% 0%,100% 0%,100% 100%,0% 100%,12px 8px,54px 42px,98px 76px,21px 64px;
+    opacity:.56;
+  }
+  50%{opacity:.9}
+  100%{
+    background-position:65% 35%,25% 75%,45% 15%,85% 80%,-80px -180px,140px -220px,-120px -140px,90px -160px;
+    opacity:.72;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  header.sbc-hero::after{animation:none!important}
+}
