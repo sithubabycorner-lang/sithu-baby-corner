@@ -606,3 +606,46 @@ header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
 @media(prefers-reduced-motion:reduce){
   .sbc-shooting-star,.sbc-shooting-star::before,.sbc-shooting-star::after{animation:none!important;display:none!important}
 }
+
+/* Visibility override: keep shooting stars above every storefront layer. */
+body .sbc-shooting-stars{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  display:block!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  visibility:visible!important;
+  mix-blend-mode:normal!important;
+  pointer-events:none!important;
+  isolation:isolate!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star{
+  z-index:2147483647!important;
+  height:3px!important;
+  background:linear-gradient(90deg,transparent 0%,rgba(160,211,255,.85) 55%,#fff 100%)!important;
+  filter:drop-shadow(0 0 5px #78bdff) drop-shadow(0 0 11px rgba(100,170,255,.9))!important;
+  animation:sbcShootingStarFront 4.6s linear var(--star-delay) infinite!important;
+}
+body .sbc-shooting-stars .sbc-shooting-star::before,
+body .sbc-shooting-stars .sbc-shooting-star::after{
+  height:3px!important;
+  background:linear-gradient(90deg,transparent,rgba(190,225,255,.95),#fff,transparent)!important;
+  filter:drop-shadow(0 0 4px rgba(120,190,255,.95))!important;
+  animation:sbcShootingShineFront 4.6s linear var(--star-delay) infinite!important;
+}
+@keyframes sbcShootingStarFront{
+  0%{width:0;opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
+  8%{width:125px;opacity:1}
+  42%{width:95px;opacity:.95;transform:translate3d(220px,220px,0) rotate(45deg)}
+  58%,100%{width:0;opacity:0;transform:translate3d(330px,330px,0) rotate(45deg)}
+}
+@keyframes sbcShootingShineFront{
+  0%,100%{width:0;opacity:0}
+  15%{width:34px;opacity:1}
+  45%{width:22px;opacity:.8}
+  60%{width:0;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  body .sbc-shooting-stars{display:none!important}
+}
