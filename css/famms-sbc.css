@@ -761,3 +761,134 @@ button:disabled,.btn:disabled,[aria-disabled="true"]{
     transform:none!important;
   }
 }
+
+
+/* Advanced, site-wide Famms button motion: applies to real controls across
+   Home, Packages, Categories, Product, Cart and Checkout. */
+:where(
+  button:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  .btn:not(:disabled),
+  a.btn,
+  a.button,
+  [role="button"]:not([aria-disabled="true"]),
+  .package-primary,
+  .package-secondary,
+  .sbc-product-actions a,
+  .sbc-product-actions button,
+  .sbc-language-switch a,
+  .sk-language-link
+){
+  position:relative!important;
+  transform:translateZ(0);
+  transition:
+    transform .32s cubic-bezier(.2,.85,.25,1),
+    box-shadow .32s ease,
+    filter .32s ease,
+    background-color .32s ease,
+    border-color .32s ease,
+    color .32s ease!important;
+  will-change:transform;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(
+  button:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  .btn:not(:disabled),
+  a.btn,
+  a.button,
+  [role="button"]:not([aria-disabled="true"]),
+  .package-primary,
+  .package-secondary,
+  .sbc-product-actions a,
+  .sbc-product-actions button,
+  .sbc-language-switch a,
+  .sk-language-link
+):hover{
+  transform:translate3d(0,-4px,0) scale(1.025)!important;
+  filter:saturate(1.12) brightness(1.035)!important;
+  box-shadow:0 12px 26px rgba(0,44,62,.17),0 3px 9px rgba(201,110,140,.13)!important;
+}
+:where(
+  button:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  .btn:not(:disabled),
+  a.btn,
+  a.button,
+  [role="button"]:not([aria-disabled="true"]),
+  .package-primary,
+  .package-secondary,
+  .sbc-product-actions a,
+  .sbc-product-actions button,
+  .sbc-language-switch a,
+  .sk-language-link
+):active{
+  transform:translate3d(0,-1px,0) scale(.96)!important;
+  filter:brightness(.98)!important;
+  box-shadow:0 3px 8px rgba(0,44,62,.13)!important;
+}
+:where(
+  button:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  .btn:not(:disabled),
+  a.btn,
+  a.button,
+  [role="button"]:not([aria-disabled="true"]),
+  .package-primary,
+  .package-secondary,
+  .sbc-product-actions a,
+  .sbc-product-actions button,
+  .sbc-language-switch a,
+  .sk-language-link
+):focus-visible{
+  outline:3px solid rgba(201,110,140,.42)!important;
+  outline-offset:3px!important;
+}
+header.sbc-hero .sbc-language-switch a,
+header.sbc-hero .sk-language-link{
+  min-width:68px!important;
+  min-height:29px!important;
+  padding:5px 9px!important;
+  font-size:9px!important;
+}
+@media(max-width:520px){
+  header.sbc-hero .sbc-language-switch a,
+  header.sbc-hero .sk-language-link{
+    min-width:62px!important;
+    min-height:27px!important;
+    padding:4px 8px!important;
+    font-size:8.5px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(
+    button,.btn,a.btn,a.button,[role="button"],
+    input[type="button"],input[type="submit"],input[type="reset"],
+    .package-primary,.package-secondary,.sbc-product-actions a,
+    .sbc-product-actions button,.sbc-language-switch a,.sk-language-link
+  ){
+    transition:none!important;
+    will-change:auto!important;
+  }
+  :where(
+    button,.btn,a.btn,a.button,[role="button"],
+    input[type="button"],input[type="submit"],input[type="reset"],
+    .package-primary,.package-secondary,.sbc-product-actions a,
+    .sbc-product-actions button,.sbc-language-switch a,.sk-language-link
+  ):hover,:where(
+    button,.btn,a.btn,a.button,[role="button"],
+    input[type="button"],input[type="submit"],input[type="reset"],
+    .package-primary,.package-secondary,.sbc-product-actions a,
+    .sbc-product-actions button,.sbc-language-switch a,.sk-language-link
+  ):active{
+    transform:none!important;
+  }
+}
