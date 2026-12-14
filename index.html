@@ -1418,6 +1418,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 body.sbc-catalog-focus .sbc-hero,
 body.sbc-catalog-focus .sbc-video-feature{display:none!important}
 body.sbc-catalog-focus .container{padding-top:24px!important}
+body.sbc-package-browse #homeOrderArea{display:none!important}
 body.sbc-catalog-focus #packagesPanel,
 body.sbc-catalog-focus #categoriesPanel,
 body.sbc-catalog-focus #productsPanel,
@@ -1819,6 +1820,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 
   function focusCatalogView(targetId) {
     document.body.classList.add("sbc-catalog-focus");
+    document.body.classList.toggle("sbc-package-browse", ["packagesPanel","packageDetailPanel","packageItemPanel"].includes(targetId));
     ["packagesPanel","categoriesPanel","packageDetailPanel","packageItemPanel","productsPanel"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = id === targetId ? "block" : "none";
@@ -1852,7 +1854,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
   }
 
   function openPackage(code) {
-    document.body.classList.add("sbc-catalog-focus");
+    document.body.classList.add("sbc-catalog-focus", "sbc-package-browse");
     if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const pkg = allPackages.find(item => item.code === code);
@@ -2104,6 +2106,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 
   function openCategory(code) {
     document.body.classList.add("sbc-catalog-focus");
+    document.body.classList.remove("sbc-package-browse");
     if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const category = allCategories.find(item => item.code === code);
@@ -2165,7 +2168,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
   }
 
   function backToHome() {
-    document.body.classList.remove("sbc-catalog-focus");
+    document.body.classList.remove("sbc-catalog-focus", "sbc-package-browse");
     document.getElementById("packageItemsBackground").classList.remove('sbc-package-photo-frozen');
 
     moveCheckoutHome();
