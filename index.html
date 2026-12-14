@@ -1806,6 +1806,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   }
 
   function openPackage(code) {
+    if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const pkg = allPackages.find(item => item.code === code);
     if (!pkg) return;
@@ -2164,8 +2165,9 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   }
 
   function openProductDetail(code) {
+    if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
     const lang = document.body.dataset.sbcLanguage || 'en';
-    window.location.href = '/product.html?code=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang);
+    window.location.href = '/product.html?code=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang) + '&returnView=1';
   }
 
   function renderProducts() {
@@ -2900,6 +2902,48 @@ renderSelected();
 
 
 
+
+
+<script id="sbc-remember-last-view">
+(function () {
+  const key = 'sbcLastBrowseView';
+  function rememberCurrentView() {
+    try {
+      const state = {
+        scrollY: Math.max(0, window.scrollY || window.pageYOffset || 0),
+        lang: document.body.dataset.sbcLanguage || 'en',
+        savedAt: Date.now()
+      };
+      sessionStorage.setItem(key, JSON.stringify(state));
+    } catch (e) {}
+  }
+  window.sbcRememberCurrentView = rememberCurrentView;
+
+  function restoreLastView() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('restoreView') !== '1') return;
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return;
+      const state = JSON.parse(raw);
+      const targetY = Math.max(0, Number(state.scrollY) || 0);
+      let attempts = 0;
+      const restore = () => {
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+        attempts += 1;
+        if (attempts < 8) window.setTimeout(restore, 180);
+      };
+      window.setTimeout(restore, 120);
+      sessionStorage.removeItem(key);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreLastView, { once: true });
+  } else {
+    restoreLastView();
+  }
+})();
+</script>
 
 </body>
 </html>
