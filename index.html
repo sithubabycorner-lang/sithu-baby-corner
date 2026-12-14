@@ -1432,8 +1432,13 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 
 
 <style id="sbc-pastel-bubble-background">
-body{position:relative;isolation:isolate;background:transparent!important}
-.sbc-bubble-area{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#fff9fb 0%,#f8f6fb 48%,#eef8fc 100%)}
+body{position:relative;isolation:isolate;background:#fffaf9}
+.sbc-bubble-area{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#fff9fb 0%,#f8f6fb 48%,#eef8fc 100%)}
+body.sbc-package-browse .sbc-bubble-area{display:block}
+body.sbc-package-browse>.sk-announcement,body.sbc-package-browse>.sk-store-nav,body.sbc-package-browse>.sbc-hero,body.sbc-package-browse>.sbc-video-feature,body.sbc-package-browse>.container,body.sbc-package-browse>footer{position:relative;z-index:1}
+body.sbc-package-browse #packageItemsBackground{background:transparent!important}
+body.sbc-package-browse #packageItemsBackground>.panel{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(3px)}
+body.sbc-package-browse #packagesPanel,body.sbc-package-browse #packageDetailPanel,body.sbc-package-browse #packageItemPanel{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(3px)}
 .sbc-bubble-circles{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;list-style:none}
 .sbc-bubble{position:absolute;display:block;bottom:-170px;border-radius:50%;border:1px solid rgba(255,255,255,.78);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.78),rgba(248,190,211,.22) 48%,rgba(180,222,238,.15) 100%);box-shadow:inset -5px -7px 14px rgba(255,255,255,.16),0 5px 18px rgba(183,151,177,.06);animation:sbcBubbleFloat 28s linear infinite;will-change:transform,opacity}
 .sbc-bubble:nth-child(1){width:78px;height:78px;left:8%;animation-delay:0s;animation-duration:27s}
