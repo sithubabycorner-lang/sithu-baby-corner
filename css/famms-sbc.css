@@ -549,3 +549,60 @@ header.sbc-hero::after{
 }
 header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
 @media(prefers-reduced-motion:reduce){header.sbc-hero::after{animation:none!important}}
+
+/* Soft blue-white shooting stars across every customer storefront page.
+   Kept transparent and pointer-free so page content and controls remain usable. */
+.sbc-shooting-stars{
+  position:fixed!important;
+  inset:0!important;
+  z-index:9998!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  opacity:.88!important;
+  mix-blend-mode:screen!important;
+}
+.sbc-shooting-star{
+  position:absolute!important;
+  top:var(--star-top)!important;
+  left:var(--star-left)!important;
+  display:block!important;
+  width:0!important;
+  height:2px!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(188,226,255,.9) 55%,rgba(255,255,255,1))!important;
+  filter:drop-shadow(0 0 4px rgba(125,190,255,.95))!important;
+  transform:rotate(45deg)!important;
+  transform-origin:left center!important;
+  animation:sbcShootingStar 3.8s ease-in-out var(--star-delay) infinite!important;
+  will-change:transform,width,opacity!important;
+}
+.sbc-shooting-star::before,
+.sbc-shooting-star::after{
+  content:""!important;
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  width:0!important;
+  height:2px!important;
+  border-radius:50%!important;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(191,229,255,.98),rgba(255,255,255,0))!important;
+  transform:translate(50%,-50%) rotate(45deg)!important;
+  animation:sbcShootingShine 3.8s ease-in-out var(--star-delay) infinite!important;
+}
+.sbc-shooting-star::after{transform:translate(50%,-50%) rotate(-45deg)!important}
+@keyframes sbcShootingStar{
+  0%{width:0;opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
+  12%{opacity:.9}
+  38%{width:105px;opacity:.85}
+  72%{width:0;opacity:0;transform:translate3d(310px,310px,0) rotate(45deg)}
+  100%{width:0;opacity:0;transform:translate3d(310px,310px,0) rotate(45deg)}
+}
+@keyframes sbcShootingShine{
+  0%,100%{width:0;opacity:0}
+  38%{width:28px;opacity:.95}
+  65%{width:0;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbc-shooting-star,.sbc-shooting-star::before,.sbc-shooting-star::after{animation:none!important;display:none!important}
+}
