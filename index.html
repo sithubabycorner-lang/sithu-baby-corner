@@ -1284,7 +1284,33 @@ footer{background:#29495c!important;color:#fff!important}
 #customerPanel #submitBtn{min-height:54px;margin-top:20px!important;font-size:15px!important}
 @media(max-width:600px){#homeOrderArea{gap:13px}#cartPanel,#customerPanel{padding:17px!important;border-radius:19px!important}#customerPanel .form-grid{grid-template-columns:1fr;gap:13px}#customerPanel .form-grid .full{grid-column:auto}.sbc-checkout-continue{padding:15px 17px;font-size:14px}}
 </style>
-</head>
+<style id="sbc-separated-checkout-flow">
+/* Home page: compact cart card only; checkout form lives on its own page. */
+body[data-sbc-page="home"] #selectedList{display:none!important}
+body[data-sbc-page="home"] #customerPanel{display:none!important}
+body[data-sbc-page="home"] #orderConfirmation{display:none!important}
+body[data-sbc-page="home"] #whatsappBtn,body[data-sbc-page="home"] #homeMenuBtn{display:none!important}
+body[data-sbc-page="home"] #homeOrderArea{display:block;margin:32px auto 44px;max-width:1180px;padding:0 16px;border:0}
+body[data-sbc-page="home"] #cartPanel{padding:clamp(20px,3vw,32px)!important;border:1px solid #f0dfe7!important;border-top:4px solid #df8ca8!important;border-radius:24px!important;background:linear-gradient(135deg,#fff,#fff7fa 58%,#f2f9fc)!important;box-shadow:0 14px 38px rgba(41,73,92,.09)!important}
+body[data-sbc-page="home"] #cartPanel h2{margin:0 0 12px!important;color:#29495c!important;font-size:clamp(21px,2.6vw,27px)!important}
+body[data-sbc-page="home"] #cartPanel .total{margin:12px 0 0!important;padding:15px 18px!important;border-radius:16px!important;text-align:left!important;background:linear-gradient(110deg,#fceaf0,#eaf6fb)!important}
+body[data-sbc-page="home"] #cartPanel .total strong{display:block;font-size:clamp(24px,4vw,31px)!important;margin-top:5px}
+.sbc-home-cart-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:17px 20px;border-radius:17px;background:#29495c;color:#fff!important;text-decoration:none!important;box-shadow:0 8px 20px rgba(41,73,92,.16);transition:transform .2s,background .2s}
+.sbc-home-cart-cta:hover{background:#df8ca8;transform:translateY(-2px)}
+.sbc-home-cart-cta strong,.sbc-home-cart-cta small{display:block}
+.sbc-home-cart-cta strong{font-size:15px;font-weight:900}
+.sbc-home-cart-cta small{margin-top:4px;color:#e9f0f3;font-size:12px}
+.sbc-home-cart-cta>span:last-child{font-size:25px}
+body[data-sbc-page="customer-info"] .sbc-hero,
+body[data-sbc-page="customer-info"] .sbc-video-feature{display:none!important}
+body[data-sbc-page="customer-info"] .container> :not(#homeOrderArea){display:none!important}
+body[data-sbc-page="customer-info"] #homeOrderArea{display:block!important;max-width:900px;margin:30px auto 55px;padding:0 16px;border:0}
+body[data-sbc-page="customer-info"] #cartPanel{display:none!important}
+body[data-sbc-page="customer-info"] #customerPanel{display:block!important;padding:clamp(20px,3vw,32px)!important;border:1px solid #eee2e9!important;border-top:4px solid #29495c!important;border-radius:24px!important;background:#fff!important;box-shadow:0 14px 38px rgba(41,73,92,.09)!important}
+body[data-sbc-page="customer-info"] #orderConfirmation{display:none!important}
+body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;font-size:clamp(22px,3vw,28px)!important}
+@media(max-width:600px){body[data-sbc-page="home"] #homeOrderArea,body[data-sbc-page="customer-info"] #homeOrderArea{padding:0 11px;margin:22px auto 38px}.sbc-home-cart-cta{padding:15px 16px}}
+</style></head>
 
 <body data-sbc-page="home">
 <div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
@@ -1426,7 +1452,7 @@ footer{background:#29495c!important;color:#fff!important}
 
   <div id="homeOrderArea" class="order-checkout-area">
   <section class="panel home-order-panel" id="cartPanel" style="display:none;">
-    <h2>🛒 Your Selected Products | ඔබ තෝරාගත් භාණ්ඩ</h2>
+    <h2>🛍️ Your Cart | ඔබගේ කරත්තය</h2>
     <div id="selectedList">
       No products selected yet.
     </div>
@@ -1443,6 +1469,9 @@ footer{background:#29495c!important;color:#fff!important}
     <p class="sbc-checkout-hint">Review your selected items above, then complete your delivery and payment details below. | ඉහත තෝරාගත් භාණ්ඩ පරීක්ෂා කර පහතින් බෙදාහැරීමේ සහ ගෙවීම් විස්තර පුරවන්න.</p>
 
     <div class="message" id="message"></div>
+    <a class="sbc-home-cart-cta" id="proceedCartBtn" href="/cart.html?lang=en" onclick="this.href='/cart.html?lang='+(document.body.dataset.sbcLanguage||'en')">
+      <span><strong>Proceed to My Cart</strong><small>Review items, quantities and your order total</small></span><span aria-hidden="true">→</span>
+    </a>
 
   </section>
   <section class="panel" id="orderConfirmation" style="display:none;border:2px solid #16845a;">
