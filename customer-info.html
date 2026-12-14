@@ -1310,6 +1310,11 @@ body[data-sbc-page="customer-info"] #customerPanel{padding:clamp(20px,3vw,32px)!
 body[data-sbc-page="customer-info"] #orderConfirmation{display:block}
 body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;font-size:clamp(22px,3vw,28px)!important}
 @media(max-width:600px){body[data-sbc-page="home"] #homeOrderArea,body[data-sbc-page="customer-info"] #homeOrderArea{padding:0 11px;margin:22px auto 38px}.sbc-home-cart-cta{padding:15px 16px}}
+</style><style id="sbc-customer-progress">
+.sbc-checkout-progress{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:14px 16px;border:1px solid #eee3e9;border-radius:16px;background:rgba(255,255,255,.9);color:#7c8b94;font-size:12px;font-weight:800}
+.sbc-checkout-progress strong{color:#b65f82}
+.sbc-checkout-progress i{width:28px;height:1px;background:#e7dce2}
+@media(max-width:520px){.sbc-checkout-progress{gap:7px;font-size:10px;padding:12px 9px}.sbc-checkout-progress i{width:12px}}
 </style></head>
 
 <body data-sbc-page="customer-info">
@@ -1323,8 +1328,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
     <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();jumpToHomeAllProducts();">Products</a>
   </div>
   <div class="sk-store-actions">
-    <a class="sk-language-link" href="/?lang=en" data-lang-link="en">EN</a>
-    <a class="sk-language-link" href="/?lang=si" data-lang-link="si">සිං</a>
+    <a class="sk-language-link" href="/customer-info.html?lang=en" data-lang-link="en">EN</a>
+    <a class="sk-language-link" href="/customer-info.html?lang=si" data-lang-link="si">සිං</a>
     <a class="sk-cart-link" href="/cart.html" onclick="this.href='/cart.html?lang='+(document.body.dataset.sbcLanguage||'en')" aria-label="Open shopping cart">🛒 <span data-i18n="navOrder">My Cart</span> <span class="sk-cart-count" id="sbcCartCount">0</span></a>
   </div>
 </nav>
@@ -1451,6 +1456,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
 
   <div id="homeOrderArea" class="order-checkout-area">
+  <div class="sbc-checkout-progress"><span>✓ Cart</span><i></i><span>✓ Review Order</span><i></i><strong>3 Customer Information</strong></div>
   <section class="panel home-order-panel" id="cartPanel" style="display:none;">
     <h2>🛍️ Your Cart | ඔබගේ කරත්තය</h2>
     <div id="selectedList">
