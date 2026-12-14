@@ -186,7 +186,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  const code=params.get('code')||'';
  const t=(en,si)=>lang==='si'?si:en;
  document.documentElement.lang=lang;
- const home='/?lang='+lang;
+ const home='/?lang='+lang+'&restoreView=1';
  document.getElementById('navHome').href=home;
  document.getElementById('navCategories').href=home+'#categoriesPanel';
  document.getElementById('navPackages').href=home+'#packagesPanel';
