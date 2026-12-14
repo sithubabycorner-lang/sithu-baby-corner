@@ -1536,7 +1536,7 @@ body .sbc-bubble-area{
   display:block!important;
   position:fixed!important;
   inset:0!important;
-  z-index:0!important;
+  z-index:1!important;
   width:100%!important;
   height:100vh!important;
   height:100dvh!important;
@@ -1565,7 +1565,7 @@ body .sbc-bubble-circles{
   visibility:visible!important;
   position:absolute!important;
   inset:0!important;
-  z-index:0!important;
+  z-index:1!important;
   margin:0!important;
   padding:0!important;
   pointer-events:none!important;
@@ -1573,11 +1573,31 @@ body .sbc-bubble-circles{
 body .sbc-bubble{
   display:block!important;
   visibility:visible!important;
-  opacity:.76!important;
-  animation:sbcBubbleFloat 25s linear infinite!important;
-  border-color:rgba(160,145,180,.38)!important;
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.96),rgba(242,155,190,.58) 52%,rgba(140,202,224,.48) 100%)!important;
-  box-shadow:inset -5px -7px 14px rgba(255,255,255,.4),0 5px 18px rgba(150,125,165,.2)!important;
+  opacity:.64!important;
+  animation:sbcBubbleFloat 72s linear infinite!important;
+  border:2px solid rgba(160,145,180,.42)!important;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.52),rgba(242,155,190,.22) 52%,rgba(140,202,224,.18) 100%)!important;
+  box-shadow:inset -8px -10px 22px rgba(255,255,255,.24),0 8px 24px rgba(150,125,165,.12)!important;
+}
+body .sbc-bubble:nth-child(1){width:190px!important;height:190px!important;left:5%!important;animation-delay:-8s!important}
+body .sbc-bubble:nth-child(2){width:125px!important;height:125px!important;left:23%!important;animation-delay:-34s!important}
+body .sbc-bubble:nth-child(3){width:165px!important;height:165px!important;left:42%!important;animation-delay:-18s!important}
+body .sbc-bubble:nth-child(4){width:230px!important;height:230px!important;left:62%!important;animation-delay:-49s!important}
+body .sbc-bubble:nth-child(5){width:115px!important;height:115px!important;left:83%!important;animation-delay:-27s!important}
+body .sbc-bubble:nth-child(6){width:175px!important;height:175px!important;left:13%!important;animation-delay:-58s!important}
+body .sbc-bubble:nth-child(7){width:215px!important;height:215px!important;left:35%!important;animation-delay:-41s!important}
+body .sbc-bubble:nth-child(8){width:135px!important;height:135px!important;left:55%!important;animation-delay:-12s!important}
+body .sbc-bubble:nth-child(9){width:185px!important;height:185px!important;left:75%!important;animation-delay:-63s!important}
+body .sbc-bubble:nth-child(10){width:120px!important;height:120px!important;left:91%!important;animation-delay:-22s!important}
+body>.sk-announcement,
+body>.sk-store-nav,
+body>header,
+body>.sbc-hero,
+body>.sbc-video-feature,
+body>.container,
+body>footer{
+  position:relative!important;
+  z-index:2!important;
 }
 body .panel{
   background:rgba(255,255,255,.88)!important;
@@ -1588,7 +1608,7 @@ body #packageItemPanel{
   background:rgba(255,255,255,.82)!important;
 }
 @media(prefers-reduced-motion:reduce){
-  body .sbc-bubble{display:block!important;visibility:visible!important;animation:none!important;opacity:.48!important;bottom:10vh!important}
+  body .sbc-bubble{display:block!important;visibility:visible!important;animation:none!important;opacity:.42!important;bottom:10vh!important}
 }
 </style>
 
