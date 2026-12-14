@@ -1499,7 +1499,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
   const pieces=segmenter?Array.from(segmenter.segment(label),part=>part.segment):Array.from(label);
   const fragment=document.createDocumentFragment();
   pieces.forEach((character,index)=>{
-   const span=document.createElement('span');span.className='sbc-wave-letter';span.style.setProperty('--sbc-wave-index',index%12);span.textContent=character===' '?'\\u00a0':character;fragment.appendChild(span);
+   const span=document.createElement('span');span.className='sbc-wave-letter';span.style.setProperty('--sbc-wave-index',index%12);span.textContent=character===' '?'\u00a0':character;fragment.appendChild(span);
   });
   link.replaceChildren(fragment);
  };
