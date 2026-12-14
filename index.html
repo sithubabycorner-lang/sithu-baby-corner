@@ -1872,7 +1872,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
       <div class="package-included-list">
         ${itemsHTML}
       </div>`;
-    window.scrollTo(0, 0);
+    const detailPanel = document.getElementById('packageDetailPanel');
+    if (detailPanel) detailPanel.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   function openPackageIndividualItems(packageCode) {
@@ -1978,7 +1979,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
     document.getElementById('packageItemsBackground').classList.remove('sbc-package-photo-frozen');
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('packageDetailPanel').style.display = 'block';
-    window.scrollTo(0, 0);
+    const detailPanel = document.getElementById('packageDetailPanel');
+    if (detailPanel) detailPanel.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   function addCompletePackage(code) {
@@ -2054,6 +2056,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   }
 
   function openCategory(code) {
+    if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
 
     const category = allCategories.find(item => item.code === code);
     if (!category) return;
@@ -2075,7 +2078,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
       'Select the products you wish to purchase. | ඔබ මිලදී ගැනීමට කැමති භාණ්ඩ තෝරන්න.';
     document.getElementById('search').value = '';
     renderProducts();
-    window.scrollTo(0, 0);
+    const productsPanel = document.getElementById('productsPanel');
+    if (productsPanel) productsPanel.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   function jumpToHomeAllProducts() {
