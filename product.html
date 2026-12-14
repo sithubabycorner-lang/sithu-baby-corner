@@ -195,8 +195,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  document.getElementById('navCategories').textContent=t('Categories','කාණ්ඩ');
  document.getElementById('navPackages').textContent=t('Baby Packages','ළදරු පැකේජ');
  document.getElementById('navProducts').textContent=t('Products','නිෂ්පාදන');
- ['homeLink','backLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);
- document.getElementById('backLink').textContent=t('Continue Shopping','දිගටම සාප්පු සවාරි යන්න');
+ ['homeLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);
  document.getElementById('cartLink').href='/cart.html?lang='+lang;
  document.getElementById('langEn').href='/product.html?code='+encodeURIComponent(code)+'&lang=en';
  document.getElementById('langSi').href='/product.html?code='+encodeURIComponent(code)+'&lang=si';
@@ -292,13 +291,21 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
   updateCount();
   if(!code){document.getElementById('status').textContent=t('Product code was not provided.','භාණ්ඩ කේතය ලබා දී නොමැත.');return;}
   try{
-   const response=await fetch('/api/products',{cache:'no-store'}),result=await response.json();
-   if(!response.ok||!result||result.success!==true)throw new Error(result?.error||'Unable to load products.');
+   // Load catalogue and category labels together; category lookup must not delay product details.
+   const [productsResponse,categoriesResponse]=await Promise.all([
+    fetch('/api/products',{cache:'no-store'}),
+    fetch('/api/categories',{cache:'no-store'}).catch(()=>null)
+   ]);
+   const result=await productsResponse.json();
+   if(!productsResponse.ok||!result||result.success!==true)throw new Error(result?.error||'Unable to load products.');
    const products=Array.isArray(result.data)?result.data:[];
    product=products.find(p=>String(p.code)===code);
    if(!product)throw new Error(t('This product is unavailable.','මෙම භාණ්ඩය දැනට ලබා ගත නොහැක.'));
-   const catsResult=await fetch('/api/categories',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
-   const cats=catsResult&&catsResult.success&&Array.isArray(catsResult.data)?catsResult.data:[];
+   let cats=[];
+   if(categoriesResponse&&categoriesResponse.ok){
+    const catsResult=await categoriesResponse.json().catch(()=>null);
+    cats=catsResult&&catsResult.success&&Array.isArray(catsResult.data)?catsResult.data:[];
+   }
    const cat=cats.find(c=>String(c.code)===String(product.category));
    const name=String(product.name||product.code||'');
    document.title=name+' · Sithu Baby Corner';
