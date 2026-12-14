@@ -1528,6 +1528,49 @@ body.sbc-package-browse .sbc-bubble{
 </style>
 
 
+<style id="sbc-card-bubble-accents">
+/* Small, slow pastel bubbles sit inside each catalogue card, behind its content. */
+.package-card,.category-card,.product{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.package-card::before,.category-card::before,.product::before,
+.package-card::after,.category-card::after,.product::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  border-radius:50%;
+  opacity:.58;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.72),rgba(239,164,194,.20) 48%,rgba(142,203,222,.13) 100%);
+  border:1px solid rgba(210,181,204,.28);
+  box-shadow:inset -5px -7px 12px rgba(255,255,255,.28),0 4px 14px rgba(150,125,165,.08);
+  animation:sbcCardBubbleDrift 34s ease-in-out infinite alternate;
+}
+.package-card::before,.category-card::before,.product::before{
+  width:112px;height:112px;right:-28px;top:-34px;
+}
+.package-card::after,.category-card::after,.product::after{
+  width:72px;height:72px;left:-22px;bottom:-25px;
+  animation-duration:42s;animation-delay:-13s;
+  opacity:.42;
+}
+.package-card>* ,.category-card>* ,.product>*{
+  position:relative;
+  z-index:1;
+}
+@keyframes sbcCardBubbleDrift{
+  0%{transform:translate3d(0,0,0) scale(.96)}
+  50%{transform:translate3d(-7px,9px,0) scale(1.04)}
+  100%{transform:translate3d(5px,-6px,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .package-card::before,.category-card::before,.product::before,
+  .package-card::after,.category-card::after,.product::after{animation:none}
+}
+</style>
+
 <style id="sbc-sitewide-bubble-background">
 /* One continuous animated background behind every customer-facing section. */
 html,body{min-height:100%;background:#f8f6f8!important}
