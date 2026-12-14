@@ -1614,6 +1614,16 @@ body #packageItemPanel{
 }
 </style>
 
+<style id="sbc-disable-card-bubble-overlays">
+/* Explicitly disable decorative bubble overlays inside catalogue cards. */
+.package-card::before,.package-card::after,
+.category-card::before,.category-card::after,
+.product::before,.product::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
