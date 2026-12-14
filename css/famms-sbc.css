@@ -968,3 +968,67 @@ header.sbc-hero .sbc-language-switch{
   }
   .sk-store-nav .sk-store-actions{gap:4px!important}
 }
+
+
+/* Full-storefront animated Famms gradient with translucent content layers.
+   The moving colour field stays behind content; cards retain enough opacity
+   for product photos, prices and text to remain easy to read. */
+html{
+  min-height:100%!important;
+  background:#f8edf2!important;
+}
+body{
+  min-height:100vh!important;
+  background:linear-gradient(-45deg,
+    #f4dce6 0%,
+    #e9c9d8 24%,
+    #d8eaf0 50%,
+    #d7eee7 74%,
+    #f4e8ed 100%)!important;
+  background-size:400% 400%!important;
+  background-attachment:fixed!important;
+  animation:sbcFammsGradientFlow 18s ease infinite!important;
+}
+@keyframes sbcFammsGradientFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+/* Large page sections become soft glass-like layers over the gradient. */
+.panel,
+.sbc-video-feature,
+.sbc-package-background,
+.page-wrap,
+.wrap,
+main.wrap,
+main.page-wrap{
+  background-color:rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+  border-color:rgba(255,255,255,.72)!important;
+}
+/* Keep individual product/package surfaces clearer than their parent layer. */
+.product-card,
+.package-card,
+.product-item,
+.package-item,
+.product,
+.items,
+.summary,
+.card,
+.empty,
+.error{
+  background-color:rgba(255,255,255,.91)!important;
+  -webkit-backdrop-filter:blur(6px)!important;
+  backdrop-filter:blur(6px)!important;
+  border-color:rgba(255,255,255,.82)!important;
+}
+.sk-store-nav,
+.top{
+  background:rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body{animation:none!important;background-position:50% 50%!important}
+}
