@@ -1263,6 +1263,27 @@ footer{background:#29495c!important;color:#fff!important}
 @media(max-width:760px){header{min-height:300px!important;padding:30px 12px!important}.container{padding:13px 10px 34px!important}.panel{border-radius:19px!important}.products,.categories{gap:10px!important}.category-card,.product,.package-card{border-radius:15px!important}.sk-store-nav{padding:8px 12px!important;gap:8px!important}}
 </style>
   <link rel="stylesheet" href="/css/famms-sbc.css?v=1">
+<style id="sbc-checkout-layout">
+/* Clear, attractive two-step checkout at the bottom of the storefront */
+#homeOrderArea{scroll-margin-top:105px;display:grid;gap:18px}
+#cartPanel,#customerPanel{padding:clamp(18px,3vw,30px)!important;border:1px solid #eee2e9!important;border-radius:24px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 14px 38px rgba(41,73,92,.09)!important}
+#cartPanel{border-top:4px solid #df8ca8!important}
+#customerPanel{border-top:4px solid #29495c!important;scroll-margin-top:105px}
+#cartPanel h2,#customerPanel h2{display:flex;align-items:center;gap:10px;margin:0 0 18px!important;font-size:clamp(20px,2.4vw,26px)!important}
+#cartPanel .total{margin-top:18px!important;padding:18px 20px!important;border-radius:18px!important;text-align:left!important}
+#cartPanel .total strong{display:block;margin-top:5px;font-size:clamp(25px,4vw,32px)!important}
+.sbc-checkout-continue{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:16px 20px;border:0;border-radius:999px;background:#29495c;color:#fff;font:800 15px "DM Sans",Arial,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(41,73,92,.16);transition:background .2s,transform .2s}
+.sbc-checkout-continue:hover{background:#df8ca8;transform:translateY(-2px)}
+.sbc-checkout-continue span:last-child{font-size:22px}
+.sbc-checkout-hint{margin:10px 2px 0;color:#788892;font-size:12px;line-height:1.6}
+#customerPanel .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#customerPanel .form-grid .full{grid-column:1/-1}
+#customerPanel label{display:block;margin-bottom:7px;color:#526675;font-size:13px;font-weight:800}
+#customerPanel input:not([type=file]),#customerPanel textarea,#customerPanel select{width:100%;min-height:46px;padding:12px 14px;background:#fff}
+#customerPanel textarea{min-height:100px;resize:vertical}
+#customerPanel #submitBtn{min-height:54px;margin-top:20px!important;font-size:15px!important}
+@media(max-width:600px){#homeOrderArea{gap:13px}#cartPanel,#customerPanel{padding:17px!important;border-radius:19px!important}#customerPanel .form-grid{grid-template-columns:1fr;gap:13px}#customerPanel .form-grid .full{grid-column:auto}.sbc-checkout-continue{padding:15px 17px;font-size:14px}}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -1415,6 +1436,11 @@ footer{background:#29495c!important;color:#fff!important}
       <p>Grand Total | මුළු එකතුව</p>
       <strong id="grandTotal">Rs. 0.00</strong>
     </div>
+
+    <button type="button" class="sbc-checkout-continue" id="continueCustomerBtn" onclick="document.getElementById('customerPanel').scrollIntoView({behavior:'smooth',block:'start'});">
+      <span>Continue to Customer Information</span><span aria-hidden="true">→</span>
+    </button>
+    <p class="sbc-checkout-hint">Review your selected items above, then complete your delivery and payment details below.</p>
 
     <div class="message" id="message"></div>
 
