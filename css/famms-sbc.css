@@ -527,3 +527,25 @@ header.sbc-hero::after{
 @media(prefers-reduced-motion:reduce){
   header.sbc-hero::after{animation:none!important}
 }
+
+
+/* Visibility correction: bring the animated Famms colour wash and particles
+   forward over the hero artwork, while keeping all hero text and controls above it. */
+header.sbc-hero::after{
+  z-index:2!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  background-image:
+    radial-gradient(ellipse at 18% 24%,rgba(238,142,177,.52) 0%,rgba(238,142,177,0) 48%),
+    radial-gradient(ellipse at 82% 22%,rgba(126,199,224,.55) 0%,rgba(126,199,224,0) 48%),
+    radial-gradient(ellipse at 76% 82%,rgba(246,211,151,.48) 0%,rgba(246,211,151,0) 46%),
+    radial-gradient(ellipse at 20% 80%,rgba(145,194,166,.48) 0%,rgba(145,194,166,0) 48%),
+    radial-gradient(circle,rgba(255,255,255,1) 0 1.8px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,225,239,.98) 0 1.8px,transparent 3.5px),
+    radial-gradient(circle,rgba(207,244,255,.98) 0 2px,transparent 3.6px),
+    radial-gradient(circle,rgba(255,239,199,.98) 0 1.8px,transparent 3.4px)!important;
+  background-size:150% 150%,160% 160%,150% 150%,160% 160%,95px 105px,137px 151px,177px 183px,73px 89px!important;
+  animation:sbcFammsColourFlow 30s ease-in-out infinite alternate!important;
+}
+header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
+@media(prefers-reduced-motion:reduce){header.sbc-hero::after{animation:none!important}}
