@@ -932,3 +932,39 @@ header.sbc-hero .sbc-language-switch{
     font-size:8px!important;
   }
 }
+
+
+/* Compact language controls in the top navigation (EN / සිං), not only the hero. */
+.sk-store-nav .sk-store-actions a.sk-language-link{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:30px!important;
+  min-height:30px!important;
+  max-height:30px!important;
+  padding:4px 9px!important;
+  margin:0!important;
+  font-size:10px!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  border-radius:999px!important;
+}
+.sk-store-nav .sk-store-actions{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+@media(max-width:520px){
+  .sk-store-nav .sk-store-actions a.sk-language-link{
+    height:27px!important;
+    min-height:27px!important;
+    max-height:27px!important;
+    padding:3px 7px!important;
+    font-size:9px!important;
+  }
+  .sk-store-nav .sk-store-actions{gap:4px!important}
+}
