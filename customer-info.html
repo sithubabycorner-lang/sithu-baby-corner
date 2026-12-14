@@ -1310,7 +1310,8 @@ body[data-sbc-page="customer-info"] #customerPanel{padding:clamp(20px,3vw,32px)!
 body[data-sbc-page="customer-info"] #orderConfirmation{display:block}
 body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;font-size:clamp(22px,3vw,28px)!important}
 @media(max-width:600px){body[data-sbc-page="home"] #homeOrderArea,body[data-sbc-page="customer-info"] #homeOrderArea{padding:0 11px;margin:22px auto 38px}.sbc-home-cart-cta{padding:15px 16px}}
-</style><style id="sbc-customer-progress">
+</style><style id="sbc-direct-checkout-notice">.sbc-direct-checkout-notice{margin:0 0 18px;padding:17px 20px;border:1px solid #f0d6e1;border-left:4px solid #df8ca8;border-radius:16px;background:linear-gradient(120deg,#fff7fa,#f2f9fc);color:#29495c;line-height:1.65}.sbc-direct-checkout-notice strong{display:block;margin-bottom:6px;font-size:16px}.sbc-direct-checkout-notice p{margin:5px 0;font-size:13px}</style>
+<style id="sbc-customer-progress">
 .sbc-checkout-progress{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:14px 16px;border:1px solid #eee3e9;border-radius:16px;background:rgba(255,255,255,.9);color:#7c8b94;font-size:12px;font-weight:800}
 .sbc-checkout-progress strong{color:#b65f82}
 .sbc-checkout-progress i{width:28px;height:1px;background:#e7dce2}
@@ -1465,7 +1466,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
 
   <div id="homeOrderArea" class="order-checkout-area">
-  <div class="sbc-checkout-progress"><span>✓ Cart | කරත්තය</span><i></i><span>✓ Review Order | ඇණවුම පරීක්ෂා කිරීම</span><i></i><strong>3 Customer Information | පාරිභෝගික තොරතුරු</strong></div>
+  <div class="sbc-direct-checkout-notice" role="status"><strong>Direct Checkout | සෘජු ඇණවුම</strong><p>You skipped the Cart and Review Order steps. Please select your delivery and payment options below. Your order will only be confirmed after you complete the form and press Place Order.</p><p>ඔබ කරත්තය සහ ඇණවුම පරීක්ෂා කිරීමේ පියවර මඟහැර ඇත. කරුණාකර පහතින් බෙදාහැරීමේ සහ ගෙවීම් ක්‍රම තෝරන්න. පෝරමය සම්පූර්ණ කර ඇණවුම යොමු කළ පසුව පමණක් ඇණවුම තහවුරු වේ.</p></div>
   <section class="panel home-order-panel" id="cartPanel" style="display:none;">
     <h2>🛍️ Your Cart | ඔබගේ කරත්තය</h2>
     <div id="selectedList">
