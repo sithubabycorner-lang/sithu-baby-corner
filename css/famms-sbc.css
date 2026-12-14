@@ -550,171 +550,58 @@ header.sbc-hero::after{
 header.sbc-hero>*:not(#sbcTopBanner){z-index:3!important}
 @media(prefers-reduced-motion:reduce){header.sbc-hero::after{animation:none!important}}
 
-/* Soft blue-white shooting stars across every customer storefront page.
-   Kept transparent and pointer-free so page content and controls remain usable. */
+/* Clean, consistent shooting-star layer for all customer pages. */
 .sbc-shooting-stars{
   position:fixed!important;
   inset:0!important;
   z-index:9998!important;
+  display:block!important;
   overflow:hidden!important;
+  visibility:visible!important;
+  opacity:1!important;
   pointer-events:none!important;
   user-select:none!important;
-  opacity:.88!important;
-  mix-blend-mode:screen!important;
+  isolation:isolate!important;
 }
-.sbc-shooting-star{
+.sbc-shooting-stars .sbc-shooting-star{
   position:absolute!important;
   top:var(--star-top)!important;
   left:var(--star-left)!important;
   display:block!important;
-  width:0!important;
-  height:2px!important;
+  width:110px!important;
+  height:3px!important;
   border-radius:999px!important;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(188,226,255,.9) 55%,rgba(255,255,255,1))!important;
-  filter:drop-shadow(0 0 4px rgba(125,190,255,.95))!important;
   transform:rotate(45deg)!important;
   transform-origin:left center!important;
-  animation:sbcShootingStar 3.8s ease-in-out var(--star-delay) infinite!important;
-  will-change:transform,width,opacity!important;
+  opacity:0!important;
+  background:linear-gradient(90deg,transparent 0%,rgba(130,199,255,.82) 58%,#fff 100%)!important;
+  filter:drop-shadow(0 0 5px #78bdff) drop-shadow(0 0 12px rgba(100,170,255,.9))!important;
+  animation:sbcShootingStarClean 5.8s ease-in-out var(--star-delay) infinite!important;
+  will-change:transform,opacity!important;
 }
-.sbc-shooting-star::before,
-.sbc-shooting-star::after{
+.sbc-shooting-stars .sbc-shooting-star::before,
+.sbc-shooting-stars .sbc-shooting-star::after{
   content:""!important;
   position:absolute!important;
   right:0!important;
   top:50%!important;
-  width:0!important;
-  height:2px!important;
-  border-radius:50%!important;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(191,229,255,.98),rgba(255,255,255,0))!important;
-  transform:translate(50%,-50%) rotate(45deg)!important;
-  animation:sbcShootingShine 3.8s ease-in-out var(--star-delay) infinite!important;
-}
-.sbc-shooting-star::after{transform:translate(50%,-50%) rotate(-45deg)!important}
-@keyframes sbcShootingStar{
-  0%{width:0;opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
-  12%{opacity:.9}
-  38%{width:105px;opacity:.85}
-  72%{width:0;opacity:0;transform:translate3d(310px,310px,0) rotate(45deg)}
-  100%{width:0;opacity:0;transform:translate3d(310px,310px,0) rotate(45deg)}
-}
-@keyframes sbcShootingShine{
-  0%,100%{width:0;opacity:0}
-  38%{width:28px;opacity:.95}
-  65%{width:0;opacity:0}
-}
-
-
-/* Visibility override: keep shooting stars above every storefront layer. */
-body .sbc-shooting-stars{
-  position:fixed!important;
-  inset:0!important;
-  z-index:2147483647!important;
-  display:block!important;
-  overflow:hidden!important;
-  opacity:1!important;
-  visibility:visible!important;
-  mix-blend-mode:normal!important;
-  pointer-events:none!important;
-  isolation:isolate!important;
-}
-body .sbc-shooting-stars .sbc-shooting-star{
-  z-index:2147483647!important;
+  width:30px!important;
   height:3px!important;
-  background:linear-gradient(90deg,transparent 0%,rgba(160,211,255,.85) 55%,#fff 100%)!important;
-  filter:drop-shadow(0 0 5px #78bdff) drop-shadow(0 0 11px rgba(100,170,255,.9))!important;
-  animation:sbcShootingStarFront 4.6s linear var(--star-delay) infinite!important;
-}
-body .sbc-shooting-stars .sbc-shooting-star::before,
-body .sbc-shooting-stars .sbc-shooting-star::after{
-  height:3px!important;
-  background:linear-gradient(90deg,transparent,rgba(190,225,255,.95),#fff,transparent)!important;
-  filter:drop-shadow(0 0 4px rgba(120,190,255,.95))!important;
-  animation:sbcShootingShineFront 4.6s linear var(--star-delay) infinite!important;
-}
-@keyframes sbcShootingStarFront{
-  0%{width:0;opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
-  8%{width:125px;opacity:1}
-  42%{width:95px;opacity:.95;transform:translate3d(220px,220px,0) rotate(45deg)}
-  58%,100%{width:0;opacity:0;transform:translate3d(330px,330px,0) rotate(45deg)}
-}
-@keyframes sbcShootingShineFront{
-  0%,100%{width:0;opacity:0}
-  15%{width:34px;opacity:1}
-  45%{width:22px;opacity:.8}
-  60%{width:0;opacity:0}
-}
-@media(prefers-reduced-motion:reduce){
-  body .sbc-shooting-stars{display:block!important;visibility:visible!important}
-  body .sbc-shooting-stars .sbc-shooting-star{
-    display:block!important;width:88px!important;opacity:.9!important;
-    animation:none!important;transform:rotate(45deg)!important;
-  }
-  body .sbc-shooting-stars .sbc-shooting-star::before,
-  body .sbc-shooting-stars .sbc-shooting-star::after{
-    display:block!important;width:22px!important;animation:none!important;
-  }
-}
-
-
-/* Reliable shooting-star visibility: keep a visible trail even when the
-   browser pauses or disables CSS animations. Animation now moves/fades it,
-   rather than making its width zero outside the active frame. */
-body .sbc-shooting-stars{
-  position:fixed!important;
-  top:0!important;right:0!important;bottom:0!important;left:0!important;
-  width:100vw!important;height:100vh!important;
-  z-index:2147483647!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  overflow:hidden!important;pointer-events:none!important;
-  isolation:isolate!important;mix-blend-mode:normal!important;
-}
-body .sbc-shooting-stars .sbc-shooting-star{
-  position:absolute!important;
-  display:block!important;
-  width:110px!important;height:3px!important;
-  opacity:.95!important;
-  background:linear-gradient(90deg,transparent 0%,rgba(130,199,255,.8) 58%,#fff 100%)!important;
-  border-radius:999px!important;
-  filter:drop-shadow(0 0 5px #78bdff) drop-shadow(0 0 12px rgba(100,170,255,.95))!important;
-  transform:rotate(45deg)!important;
-  transform-origin:left center!important;
-  animation:sbcShootingStarAlways 4.6s ease-in-out var(--star-delay) infinite!important;
-}
-body .sbc-shooting-stars .sbc-shooting-star::before,
-body .sbc-shooting-stars .sbc-shooting-star::after{
-  content:""!important;display:block!important;
-  position:absolute!important;right:0!important;top:50%!important;
-  width:30px!important;height:3px!important;
   border-radius:999px!important;
   background:linear-gradient(90deg,transparent,rgba(190,225,255,.95),#fff,transparent)!important;
   filter:drop-shadow(0 0 5px rgba(120,190,255,.95))!important;
 }
-body .sbc-shooting-stars .sbc-shooting-star::before{
-  transform:translate(50%,-50%) rotate(45deg)!important;
-}
-body .sbc-shooting-stars .sbc-shooting-star::after{
-  transform:translate(50%,-50%) rotate(-45deg)!important;
-}
-@keyframes sbcShootingStarAlways{
-  0%{opacity:.85;transform:translate3d(0,0,0) rotate(45deg)}
-  12%{opacity:1}
-  55%{opacity:.9;transform:translate3d(230px,230px,0) rotate(45deg)}
-  100%{opacity:.85;transform:translate3d(0,0,0) rotate(45deg)}
+.sbc-shooting-stars .sbc-shooting-star::before{transform:translate(50%,-50%) rotate(45deg)!important}
+.sbc-shooting-stars .sbc-shooting-star::after{transform:translate(50%,-50%) rotate(-45deg)!important}
+@keyframes sbcShootingStarClean{
+  0%,100%{opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
+  10%{opacity:1}
+  48%{opacity:.95;transform:translate3d(170px,170px,0) rotate(45deg)}
+  72%{opacity:0;transform:translate3d(260px,260px,0) rotate(45deg)}
 }
 @media(prefers-reduced-motion:reduce){
-  body .sbc-shooting-stars .sbc-shooting-star{
-    width:110px!important;opacity:.95!important;animation:none!important;
-    transform:rotate(45deg)!important;
-  }
-}
-
-
-/* The storefront explicitly requests animated shooting stars, including on
-   devices that prefer reduced motion. Keep the motion gentle and continuous. */
-@media(prefers-reduced-motion:reduce){
-  body .sbc-shooting-stars .sbc-shooting-star{
-    animation:sbcShootingStarAlways 7s ease-in-out var(--star-delay) infinite!important;
+  .sbc-shooting-stars .sbc-shooting-star{
+    animation-duration:8s!important;
     animation-play-state:running!important;
   }
 }
