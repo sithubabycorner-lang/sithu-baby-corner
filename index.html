@@ -2130,7 +2130,8 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
     document.getElementById('currentCategorySubtitle').textContent = 'Browse and shop all our baby and mother care products. | අපගේ සියලුම ළදරු සහ මව්වරුන්ගේ භාණ්ඩ තෝරා මිලදී ගන්න.';
     renderProducts();
     renderSelected();
-    window.scrollTo(0, 0);
+    if (window.sbcRestoreSavedView) window.sbcRestoreSavedView();
+    else window.scrollTo(0, 0);
   }
 
   async function loadProducts() {
@@ -2919,10 +2920,8 @@ renderSelected();
   }
   window.sbcRememberCurrentView = rememberCurrentView;
 
-  function restoreLastView() {
+  function restoreSavedPosition() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('restoreView') !== '1') return;
       const raw = sessionStorage.getItem(key);
       if (!raw) return;
       const state = JSON.parse(raw);
@@ -2936,6 +2935,11 @@ renderSelected();
       window.setTimeout(restore, 120);
       sessionStorage.removeItem(key);
     } catch (e) {}
+  }
+  window.sbcRestoreSavedView = restoreSavedPosition;
+  function restoreLastView() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('restoreView') === '1') restoreSavedPosition();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', restoreLastView, { once: true });
