@@ -1561,6 +1561,8 @@ body .sbc-package-background{
   background-image:none!important;
 }
 body .sbc-bubble-circles{
+  display:block!important;
+  visibility:visible!important;
   position:absolute!important;
   inset:0!important;
   z-index:0!important;
@@ -1569,8 +1571,13 @@ body .sbc-bubble-circles{
   pointer-events:none!important;
 }
 body .sbc-bubble{
-  opacity:.58!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:.76!important;
   animation:sbcBubbleFloat 25s linear infinite!important;
+  border-color:rgba(160,145,180,.38)!important;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.96),rgba(242,155,190,.58) 52%,rgba(140,202,224,.48) 100%)!important;
+  box-shadow:inset -5px -7px 14px rgba(255,255,255,.4),0 5px 18px rgba(150,125,165,.2)!important;
 }
 body .panel{
   background:rgba(255,255,255,.88)!important;
@@ -1581,7 +1588,7 @@ body #packageItemPanel{
   background:rgba(255,255,255,.82)!important;
 }
 @media(prefers-reduced-motion:reduce){
-  body .sbc-bubble{animation:none!important;opacity:.38!important;bottom:10vh!important}
+  body .sbc-bubble{display:block!important;visibility:visible!important;animation:none!important;opacity:.48!important;bottom:10vh!important}
 }
 </style>
 
