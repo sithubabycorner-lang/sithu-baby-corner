@@ -1456,7 +1456,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
 
   <div id="homeOrderArea" class="order-checkout-area">
-  <div class="sbc-checkout-progress"><span>✓ Cart</span><i></i><span>✓ Review Order</span><i></i><strong>3 Customer Information</strong></div>
+  <div class="sbc-checkout-progress"><span>✓ Cart | කරත්තය</span><i></i><span>✓ Review Order | ඇණවුම පරීක්ෂා කිරීම</span><i></i><strong>3 Customer Information | පාරිභෝගික තොරතුරු</strong></div>
   <section class="panel home-order-panel" id="cartPanel" style="display:none;">
     <h2>🛍️ Your Cart | ඔබගේ කරත්තය</h2>
     <div id="selectedList">
@@ -2794,5 +2794,14 @@ renderSelected();
 
 
 
+<script>
+(function(){
+  const cart=window.SBCStorefrontCart&&window.SBCStorefrontCart.read();
+  if(!cart||!Object.keys(cart).length){
+    const lang=new URLSearchParams(location.search).get('lang')==='si'?'si':'en';
+    location.replace('/cart.html?lang='+lang);
+  }
+})();
+</script>
 </body>
 </html>
