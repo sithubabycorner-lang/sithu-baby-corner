@@ -312,3 +312,106 @@ header.sbc-hero>*:not(#sbcTopBanner){position:relative!important;z-index:2!impor
     grid-template-columns:1fr!important;
   }
 }
+
+/* Home-page Famms section identities: packages in warm ivory, categories in cool blue.
+   Keep these two browsing areas visually distinct from the pink promotional accents. */
+#packagesPanel{
+  position:relative!important;
+  overflow:hidden!important;
+  margin:0 0 22px!important;
+  padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #e6e8e4!important;
+  border-top:5px solid var(--sbc-famms-ink)!important;
+  border-radius:5px!important;
+  background:linear-gradient(135deg,#fbfaf5 0%,#f2f7f5 100%)!important;
+  box-shadow:0 12px 30px rgba(0,44,62,.075)!important;
+}
+#packagesPanel::after{
+  content:"";position:absolute;right:-48px;top:-68px;width:190px;height:190px;
+  border:1px solid rgba(0,44,62,.08);border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 22px rgba(0,44,62,.025),0 0 0 44px rgba(0,44,62,.018);
+}
+#packagesPanel .sbc-special-packages-title{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:0 0 10px!important;
+  color:var(--sbc-famms-ink)!important;
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-size:clamp(25px,3vw,36px)!important;
+  font-weight:700!important;letter-spacing:-.02em!important;
+  text-shadow:none!important;
+}
+#packagesPanel .sbc-special-packages-title::after{
+  content:"";display:block;flex:1 1 65px;min-width:65px;height:2px;
+  background:linear-gradient(90deg,var(--sbc-famms-accent-dark),#b9d3d4);
+}
+#packagesPanel>p{position:relative;z-index:1;color:#63777d!important}
+#packagesPanel .package-card{
+  border:1px solid #e2e7e4!important;border-radius:4px!important;
+  background:#fff!important;box-shadow:0 6px 20px rgba(0,44,62,.065)!important;
+}
+#packagesPanel .package-cover,
+#packagesPanel .package-placeholder{
+  background:#f1f6f4!important;
+}
+#packagesPanel .package-body{padding:16px!important}
+#packagesPanel .package-title{font-family:'Playfair Display',Georgia,serif!important;color:var(--sbc-famms-ink)!important}
+#packagesPanel .package-price{color:#287c78!important}
+#packagesPanel .package-items{background:#f2f7f6!important;border:1px solid #e3ece9!important;border-radius:3px!important}
+#packagesPanel .package-secondary{background:#edf5f5!important;color:var(--sbc-famms-ink)!important;border:1px solid #d6e5e3!important;border-radius:3px!important}
+#packagesPanel .package-primary{background:var(--sbc-famms-ink)!important;border-radius:3px!important}
+#packagesPanel .package-primary:hover{background:#287c78!important}
+
+#categoriesPanel{
+  position:relative!important;
+  overflow:hidden!important;
+  margin:22px 0 24px!important;
+  padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #dce9ed!important;
+  border-top:5px solid #287c91!important;
+  border-radius:5px!important;
+  background:linear-gradient(135deg,#f1f8fa 0%,#eaf3f6 100%)!important;
+  box-shadow:0 12px 30px rgba(0,44,62,.07)!important;
+}
+#categoriesPanel .section-heading h2{
+  color:var(--sbc-famms-ink)!important;
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-size:clamp(24px,2.8vw,34px)!important;
+  letter-spacing:-.02em!important;
+}
+#categoriesPanel .section-heading>p{color:#627983!important}
+#categoriesPanel .categories{gap:16px!important}
+#categoriesPanel .category-card{
+  min-height:160px!important;
+  padding:20px 14px!important;
+  border:1px solid #d9e6e9!important;
+  border-bottom:3px solid #8bb7c0!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  box-shadow:0 5px 16px rgba(0,44,62,.055)!important;
+  color:var(--sbc-famms-ink)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+#categoriesPanel .category-card:hover{
+  transform:translateY(-4px)!important;
+  border-bottom-color:var(--sbc-famms-accent-dark)!important;
+  box-shadow:0 12px 24px rgba(0,44,62,.11)!important;
+}
+#categoriesPanel .category-image{
+  border-radius:3px!important;
+  background:#f0f6f7!important;
+}
+#categoriesPanel .category-icon{color:#287c91!important}
+#categoriesPanel .category-name-en{color:var(--sbc-famms-ink)!important;font-weight:800!important}
+#categoriesPanel .category-name-si{color:#607780!important}
+#categoriesPanel .category-count{color:#287c91!important}
+#categoriesPanel .all-products-card{
+  background:#fff!important;
+  border:1px solid #cbdde2!important;
+  border-left:4px solid #287c91!important;
+}
+@media(max-width:600px){
+  #packagesPanel,#categoriesPanel{padding:17px!important;margin-bottom:16px!important}
+  #categoriesPanel .category-card{min-height:140px!important;padding:14px 9px!important}
+}
+
