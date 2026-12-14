@@ -1310,7 +1310,16 @@ body[data-sbc-page="customer-info"] #customerPanel{display:block!important;paddi
 body[data-sbc-page="customer-info"] #orderConfirmation{display:none!important}
 body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;font-size:clamp(22px,3vw,28px)!important}
 @media(max-width:600px){body[data-sbc-page="home"] #homeOrderArea,body[data-sbc-page="customer-info"] #homeOrderArea{padding:0 11px;margin:22px auto 38px}.sbc-home-cart-cta{padding:15px 16px}}
-</style></head>
+</style>
+<style id="sbc-photo-viewer-fix">
+/* Keep the product-photo preview hidden until a customer opens an image. */
+.sbc-photo-viewer{display:none!important;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:rgba(18,30,38,.94)}
+.sbc-photo-viewer.is-open{display:flex!important}
+.sbc-photo-viewer img{display:block;max-width:min(92vw,1100px);max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:14px}
+.sbc-photo-viewer .sbc-photo-caption{color:#fff;font-size:14px;text-align:center}
+.sbc-photo-viewer .sbc-photo-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#29495c;font-size:30px;line-height:1;cursor:pointer}
+</style>
+</head>
 
 <body data-sbc-page="home">
 <div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
