@@ -1191,3 +1191,15 @@ main.page-wrap{
   border-color:rgba(255,255,255,.72)!important;
   box-shadow:inset 0 0 42px rgba(255,255,255,.35)!important;
 }
+
+
+/* All Products: remove the nursery illustration background.
+   Keep only the animated Famms pastel gradient and glass product cards. */
+#productsPanel{
+  background-image:linear-gradient(125deg,
+    rgba(255,239,246,.96),rgba(224,243,248,.96),rgba(229,245,237,.96))!important;
+  background-color:#edf6f6!important;
+  background-position:center!important;
+  background-size:400% 400%!important;
+  background-repeat:no-repeat!important;
+}
