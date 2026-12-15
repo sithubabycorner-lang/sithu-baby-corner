@@ -1165,3 +1165,29 @@ main.page-wrap{
   #packagesPanel::before,
   #productsPanel::before{animation:none!important}
 }
+
+
+/* Refine nursery artwork: keep it softly faded behind each section,
+   rather than allowing large illustration details to dominate the cards. */
+#categoriesPanel,
+#packagesPanel,
+#productsPanel{
+  background-image:
+    linear-gradient(rgba(248,252,252,.88),rgba(248,252,252,.88)),
+    url('/images/sbc-baby-banner.svg')!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-color:#edf6f6!important;
+}
+#categoriesPanel::before,
+#packagesPanel::before,
+#productsPanel::before{
+  opacity:.72!important;
+}
+#categoriesPanel::after,
+#packagesPanel::after,
+#productsPanel::after{
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 0 42px rgba(255,255,255,.35)!important;
+}
