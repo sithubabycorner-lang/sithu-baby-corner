@@ -1049,3 +1049,64 @@ main.page-wrap{
 #packagesPanel{border-top:5px solid var(--sbc-famms-ink)!important}
 #categoriesPanel{border-top:5px solid #287c91!important}
 #productsPanel{border-top:5px solid var(--sbc-famms-accent-dark)!important}
+
+
+/* Category gallery: nursery artwork + animated Famms gradient + translucent frames.
+   The artwork sits behind category cards; card photos and labels stay readable. */
+#categoriesPanel{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    linear-gradient(125deg,rgba(255,239,246,.78),rgba(224,243,248,.76),rgba(229,245,237,.78)),
+    url('/images/sbc-baby-banner.svg') center/cover no-repeat!important;
+}
+#categoriesPanel::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background:linear-gradient(-45deg,
+    rgba(238,157,186,.42),rgba(184,218,235,.46),
+    rgba(180,220,201,.40),rgba(248,226,235,.44))!important;
+  background-size:400% 400%!important;
+  animation:sbcCategoryGradient 20s ease infinite!important;
+}
+#categoriesPanel::after{
+  content:""!important;
+  position:absolute!important;
+  inset:12px!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 0 36px rgba(255,255,255,.22)!important;
+}
+@keyframes sbcCategoryGradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+/* Glass frame around each category tile without washing out its contents. */
+#categoriesPanel .category-card,
+#categoriesPanel .category-item,
+#categoriesPanel .category,
+#categoriesPanel [class*="category-card"]{
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.76)!important;
+  box-shadow:0 9px 24px rgba(0,44,62,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+  backdrop-filter:blur(9px)!important;
+  overflow:hidden!important;
+}
+#categoriesPanel .category-card img,
+#categoriesPanel .category-item img,
+#categoriesPanel .category img,
+#categoriesPanel [class*="category-card"] img{
+  background:linear-gradient(135deg,rgba(255,238,246,.82),rgba(226,241,250,.82))!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #categoriesPanel::before{animation:none!important}
+}
