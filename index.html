@@ -1588,14 +1588,11 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
     padding:clamp(20px,3vw,34px)!important;
   }
   body #categoriesPanel .section-heading h2{
+    /* Keep only the section decoration here. Typography is controlled by
+       #sbc-final-two-heading-font-override below, shared with Special Baby Packages. */
     color:#173e50!important;
-    font-family:'Playfair Display',Georgia,serif!important;
-    font-size:clamp(26px,3vw,36px)!important;
-    font-weight:700!important;
-    letter-spacing:-.02em!important;
     border-bottom:2px solid #8bb7c0!important;
     padding-bottom:12px!important;
-    display:block!important;
   }
   body #categoriesPanel .section-heading>p{color:#536f7a!important}
   body #categoriesPanel .category-card{
@@ -1612,11 +1609,20 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 
 <style id="sbc-clickable-product-photo-style">.sbc-clickable-product-photo{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.sbc-clickable-product-photo:hover,.sbc-clickable-product-photo:focus-visible{transform:scale(1.04);outline:2px solid #287c91;outline-offset:2px}</style>
 <style id="sbc-famms-package-description">
+#packageDetailPanel,
+#packageDetailPanel #packageDetail,
 #packageDetailPanel .sbc-package-story{
-  margin:22px 0 26px;padding:clamp(20px,3vw,30px);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#packageDetailPanel .sbc-package-story{
+  margin:22px 0 26px;padding:clamp(16px,3vw,30px);
   background:linear-gradient(135deg,#fbfaf5 0%,#eef5f2 100%);
   border:1px solid #e0e8e2;border-left:5px solid #287c78;border-radius:5px;
-  box-shadow:0 10px 26px rgba(0,44,62,.065)
+  box-shadow:0 10px 26px rgba(0,44,62,.065);
+  overflow-wrap:anywhere;
 }
 #packageDetailPanel .sbc-package-story-kicker{
   display:inline-block;color:#287c78;font:700 10px/1.4 Montserrat,Arial,sans-serif;
@@ -1625,7 +1631,11 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
 #packageDetailPanel .sbc-package-story h3{
   margin:0 0 10px;color:#173e50;font:700 clamp(23px,2.7vw,32px)/1.2 'Playfair Display',Georgia,serif
 }
-#packageDetailPanel .sbc-package-story p{margin:0;color:#536c70;line-height:1.8;font-size:15px;white-space:pre-line}
+#packageDetailPanel .sbc-package-story p{
+  width:100%;max-width:100%;min-width:0;margin:0;
+  color:#536c70;line-height:1.8;font-size:15px;
+  white-space:pre-line;overflow-wrap:anywhere;word-break:normal;
+}
 #packageDetailPanel .sbc-package-story-meta{
   display:inline-block;margin-top:16px;padding:7px 12px;background:#fff;
   border:1px solid #dce8e1;border-radius:3px;color:#287c78;font-size:12px;font-weight:700
