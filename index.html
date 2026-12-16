@@ -1636,8 +1636,6 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();jumpToHomeAllProducts();">Products</a>
   </div>
   <div class="sk-store-actions">
-    <a class="sk-language-link" href="/?lang=en" data-lang-link="en">EN</a>
-    <a class="sk-language-link" href="/?lang=si" data-lang-link="si">සිං</a>
     <a class="sk-cart-link" href="/cart.html" onclick="this.href='/cart.html?lang='+(document.body.dataset.sbcLanguage||'en')" aria-label="Open shopping cart">🛒 <span data-i18n="navOrder">My Cart</span> <span class="sk-cart-count" id="sbcCartCount">0</span></a>
   </div>
 </nav>
@@ -1664,11 +1662,6 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
  observer.observe(nav,{subtree:true,childList:true,characterData:true});
 })();
 </script>
-
-<div class="sbc-language-switch" aria-label="Choose website language">
-    <a href="/?lang=en" data-lang-link="en">English</a>
-    <a href="/?lang=si" data-lang-link="si">සිංහල</a>
-  </div>
 
 <section id="sbc-home-photo-slider" aria-label="Sithu Baby Corner nursery photo slideshow">
   <div class="sbc-home-slide is-active" style="background-image:url('https://drive.google.com/thumbnail?id=1YabUiH4IincGsEYtkIS6nMvdLT0HJpYc&sz=w1600')" role="img" aria-label="Baby nursery with cot and soft furnishings"></div>
