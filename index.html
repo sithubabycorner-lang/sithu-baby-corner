@@ -1152,29 +1152,42 @@
 @media(prefers-reduced-motion:reduce){.sk-store-links a .sbc-wave-letter{animation:none!important;transform:none!important}}
 
 
-    /* Automatic pearl-light sweep across catalogue photos.
-       Kept on the image area only; existing card layout and zoom remain unchanged. */
+    /* Center-out flash: triggered when a catalogue card is hovered, focused or touched.
+       The reflection expands symmetrically from the image centre towards both sides. */
     .package-cover-frame::after,
     .category-cover-frame::after,
     .sbc-product-image-flash::after {
       content: "";
       position: absolute;
       z-index: 1;
-      top: -65%;
-      left: -95%;
-      width: 42%;
-      height: 230%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      transform: rotate(27deg);
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: center center;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(255,255,255,.08) 28%,
-        rgba(255,255,255,.62) 50%,
-        rgba(255,255,255,.12) 72%,
+        rgba(255,255,255,.10) 18%,
+        rgba(255,255,255,.48) 42%,
+        rgba(255,255,255,.88) 50%,
+        rgba(255,255,255,.48) 58%,
+        rgba(255,255,255,.10) 82%,
         transparent 100%
       );
-      animation: sbcImageLightSweep 5.8s ease-in-out infinite;
+    }
+    .package-card:hover .package-cover-frame::after,
+    .package-card:focus-visible .package-cover-frame::after,
+    .package-card:active .package-cover-frame::after,
+    .category-card:hover .category-cover-frame::after,
+    .category-card:focus-visible .category-cover-frame::after,
+    .category-card:active .category-cover-frame::after,
+    .individual-product-row:hover .sbc-product-image-flash::after,
+    .individual-product-row:focus-within .sbc-product-image-flash::after,
+    .individual-product-row:active .sbc-product-image-flash::after {
+      animation: sbcCenterOutFlash 850ms ease-out both;
     }
     .package-cover-frame > img,
     .category-cover-frame > img {
@@ -1204,11 +1217,11 @@
       max-width: 100%;
       object-fit: contain;
     }
-    @keyframes sbcImageLightSweep {
-      0%, 58% { left: -95%; opacity: 0; }
-      62% { opacity: .95; }
-      82% { left: 155%; opacity: .75; }
-      83%, 100% { left: 155%; opacity: 0; }
+    @keyframes sbcCenterOutFlash {
+      0% { opacity: 0; transform: scaleX(0); }
+      22% { opacity: .95; transform: scaleX(.45); }
+      58% { opacity: .78; transform: scaleX(1); }
+      100% { opacity: 0; transform: scaleX(1); }
     }
     @media (max-width: 520px) {
       .sbc-product-image-flash { width: 76px; height: 76px; }
