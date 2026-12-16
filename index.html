@@ -1233,6 +1233,110 @@
       .sbc-product-image-flash::after { animation: none; display: none; }
     }
 
+
+    /* Home nursery photo slideshow — images are managed separately from shop data. */
+    #sbc-home-photo-slider {
+      position:relative;
+      isolation:isolate;
+      width:100%;
+      height:clamp(280px, 38vw, 500px);
+      min-height:280px;
+      overflow:hidden;
+      background:#f5e9ec;
+    }
+    #sbc-home-photo-slider .sbc-home-slide {
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center center;
+      background-repeat:no-repeat;
+      opacity:0;
+      transform:scale(1.035);
+      transition:opacity 1.2s ease, transform 6s ease;
+      will-change:opacity,transform;
+    }
+    #sbc-home-photo-slider .sbc-home-slide.is-active {
+      opacity:1;
+      transform:scale(1);
+    }
+    #sbc-home-photo-slider::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      background:linear-gradient(90deg,rgba(255,249,251,.60),rgba(255,249,251,.18) 58%,rgba(255,249,251,.04));
+    }
+    #sbc-home-photo-slider .sbc-home-slide-copy {
+      position:absolute;
+      z-index:2;
+      left:clamp(20px,6vw,86px);
+      top:50%;
+      transform:translateY(-50%);
+      width:min(490px,calc(100% - 40px));
+      padding:clamp(18px,3vw,30px);
+      border:1px solid rgba(255,255,255,.78);
+      border-radius:22px;
+      background:rgba(255,255,255,.74);
+      box-shadow:0 16px 45px rgba(70,50,65,.13);
+      backdrop-filter:blur(8px);
+      -webkit-backdrop-filter:blur(8px);
+    }
+    #sbc-home-photo-slider .sbc-home-slide-kicker {
+      color:#936b89;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+    #sbc-home-photo-slider .sbc-home-slide-copy h2 {
+      margin:10px 0;
+      color:#574653;
+      font-family:Georgia,"Palatino Linotype",serif;
+      font-size:clamp(28px,4vw,48px);
+      line-height:1.08;
+    }
+    #sbc-home-photo-slider .sbc-home-slide-copy p {
+      margin:0;
+      color:#6c626a;
+      font-size:clamp(13px,1.3vw,16px);
+      line-height:1.6;
+    }
+    #sbc-home-photo-slider .sbc-home-slide-dots {
+      position:absolute;
+      z-index:3;
+      left:50%;
+      bottom:20px;
+      display:flex;
+      gap:9px;
+      transform:translateX(-50%);
+    }
+    #sbc-home-photo-slider .sbc-home-slide-dot {
+      width:9px;
+      height:9px;
+      padding:0;
+      border:0;
+      border-radius:99px;
+      background:rgba(255,255,255,.65);
+      box-shadow:0 1px 5px rgba(0,0,0,.22);
+      cursor:pointer;
+      transition:width .25s ease,background .25s ease;
+    }
+    #sbc-home-photo-slider .sbc-home-slide-dot.is-active {
+      width:25px;
+      background:#fff;
+    }
+    @media(max-width:600px) {
+      #sbc-home-photo-slider {height:clamp(270px,72vw,390px);min-height:270px}
+      #sbc-home-photo-slider::after {background:linear-gradient(90deg,rgba(255,249,251,.50),rgba(255,249,251,.12))}
+      #sbc-home-photo-slider .sbc-home-slide-copy {left:16px;width:min(390px,calc(100% - 32px));padding:17px;border-radius:17px}
+      #sbc-home-photo-slider .sbc-home-slide-copy h2 {font-size:clamp(25px,7vw,34px)}
+      #sbc-home-photo-slider .sbc-home-slide-copy p {font-size:13px}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #sbc-home-photo-slider .sbc-home-slide {transition:none;transform:none}
+    }
+
 </style>
 
 <style id="sbc-storefrontkit-theme">
@@ -1660,6 +1764,25 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     <a href="/?lang=si" data-lang-link="si">සිංහල</a>
   </nav>
 </header>
+
+<section id="sbc-home-photo-slider" aria-label="Sithu Baby Corner nursery photo slideshow">
+  <div class="sbc-home-slide is-active" style="background-image:url('./images/december-slider-web-01.webp')" role="img" aria-label="Baby nursery with cot and soft furnishings"></div>
+  <div class="sbc-home-slide" style="background-image:url('./images/december-slider-web-02.webp')" role="img" aria-label="Soft pink baby changing mat"></div>
+  <div class="sbc-home-slide" style="background-image:url('./images/december-slider-web-03.webp')" role="img" aria-label="White baby cot bedding"></div>
+  <div class="sbc-home-slide" style="background-image:url('./images/december-slider-web-04.webp')" role="img" aria-label="Calm nursery with cot and nursing chair"></div>
+  <div class="sbc-home-slide-copy">
+    <span class="sbc-home-slide-kicker">A little world of wonder</span>
+    <h2>Comfort for their little beginnings</h2>
+    <p>Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.</p>
+  </div>
+  <div class="sbc-home-slide-dots" aria-label="Choose slideshow image">
+    <button class="sbc-home-slide-dot is-active" type="button" aria-label="Show image 1" aria-current="true"></button>
+    <button class="sbc-home-slide-dot" type="button" aria-label="Show image 2"></button>
+    <button class="sbc-home-slide-dot" type="button" aria-label="Show image 3"></button>
+    <button class="sbc-home-slide-dot" type="button" aria-label="Show image 4"></button>
+  </div>
+</section>
+
 
 
 <section class="sbc-video-feature" aria-labelledby="sbcVideoTitle">
@@ -3261,5 +3384,36 @@ renderSelected();
   <span class="firefly" style="--start-x:72%;--start-y:15%;--move-x:32px;--move-y:-26px;--move-x2:-22.4px;--move-y2:15.6px;--move-x3:14.4px;--move-y3:-13px;--duration:25s;--twinkle:10.1s;--delay:-5.2s"></span>
   <span class="firefly" style="--start-x:96%;--start-y:88%;--move-x:-24px;--move-y:32px;--move-x2:16.799999999999997px;--move-y2:-19.2px;--move-x3:-10.8px;--move-y3:16px;--duration:13s;--twinkle:11.8s;--delay:-6.5s"></span>
 </div>
+
+<script>
+(function(){
+  const slider=document.getElementById('sbc-home-photo-slider');
+  if(!slider || slider.dataset.initialized==='true') return;
+  slider.dataset.initialized='true';
+  const slides=Array.from(slider.querySelectorAll('.sbc-home-slide'));
+  const dots=Array.from(slider.querySelectorAll('.sbc-home-slide-dot'));
+  if(slides.length<2) return;
+  let current=0;
+  let timer=null;
+  const show=(next)=>{
+    slides[current].classList.remove('is-active');
+    dots[current].classList.remove('is-active');
+    dots[current].removeAttribute('aria-current');
+    current=(next+slides.length)%slides.length;
+    slides[current].classList.add('is-active');
+    dots[current].classList.add('is-active');
+    dots[current].setAttribute('aria-current','true');
+  };
+  const start=()=>{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ stop(); timer=window.setInterval(()=>show(current+1),4500); } };
+  const stop=()=>{ if(timer){window.clearInterval(timer);timer=null;} };
+  dots.forEach((dot,index)=>dot.addEventListener('click',()=>{show(index);start();}));
+  slider.addEventListener('mouseenter',stop);
+  slider.addEventListener('mouseleave',start);
+  slider.addEventListener('focusin',stop);
+  slider.addEventListener('focusout',start);
+  start();
+})();
+</script>
+
 </body>
 </html>
