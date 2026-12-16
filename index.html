@@ -2488,10 +2488,9 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
     document.getElementById('productsPageNav').style.display = 'flex';
-    const productsPanel = document.getElementById("productsPanel");
-    productsPanel.classList.remove("sbc-catalog-enter");
-    void productsPanel.offsetWidth;
-    productsPanel.classList.add("sbc-catalog-enter");
+    document.getElementById("productsPanel").classList.remove("sbc-catalog-enter");
+    void document.getElementById("productsPanel").offsetWidth;
+    document.getElementById("productsPanel").classList.add("sbc-catalog-enter");
 
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
