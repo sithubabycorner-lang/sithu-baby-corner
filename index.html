@@ -2278,7 +2278,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     const key = 'PKG:' + code;
     selected[key] = (Number(selected[key]) || 0) + 1;
     renderSelected();
-    showMessage(pkg.name + ' added as a complete package. | සම්පූර්ණ පැකේජය එක් කරන ලදී.', false);
+    showMessage(getLocalizedCatalogName(pkg) + ' added as a complete package. | සම්පූර්ණ පැකේජය එක් කරන ලදී.', false);
   }
 
   async function loadCategories() {
@@ -2582,7 +2582,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     const categoryProducts = currentProductView === 'all'
       ? allProducts.slice()
       : allProducts.filter(p => String(p.category).trim().toUpperCase() === String(currentCategoryCode || '').trim().toUpperCase());
-    const visible = categoryProducts.filter(p => (p.code + ' ' + p.name + ' ' + p.category).toLowerCase().includes(search));
+    const visible = categoryProducts.filter(p => (p.code + ' ' + getLocalizedCatalogName(p) + ' ' + p.category).toLowerCase().includes(search));
     if (!visible.length) return;
     const allSelected = visible.every(product => Boolean(selected[product.code]));
     visible.forEach(product => {
@@ -2681,13 +2681,13 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
               const lineTotal = Number(pkg.price) * quantity;
               const packagePhotoUrl = pkg.image ? escapeHTML(normalizeImageUrl(pkg.image)) : '';
               const packagePhotoHTML = packagePhotoUrl
-                ? `<div class="sbc-image-flash-frame sbc-product-image-flash"><img class="selected-product-photo" src="${packagePhotoUrl}" alt="${escapeHTML(pkg.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🎁</div>'"></div>`
+                ? `<div class="sbc-image-flash-frame sbc-product-image-flash"><img class="selected-product-photo" src="${packagePhotoUrl}" alt="${escapeHTML(getLocalizedCatalogName(pkg))}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🎁</div>'"></div>`
                 : '<div class="sbc-image-flash-frame sbc-product-image-flash"><div class="selected-product-photo-placeholder">🎁</div></div>';
               return `
                 <div class="selected-product-row selected-package-row">
                   ${packagePhotoHTML}
                   <div class="selected-product-info">
-                    <div class="selected-product-name">${escapeHTML(pkg.code)} | ${escapeHTML(pkg.name)} | Complete Package</div>
+                    <div class="selected-product-name">${escapeHTML(pkg.code)} | ${escapeHTML(getLocalizedCatalogName(pkg))} | Complete Package</div>
                     <div class="selected-product-unit-price">${money(pkg.price)} per package</div>
                   </div>
                   <div class="selected-product-actions">
@@ -2705,13 +2705,13 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
             if (!p) return '';
             const photoUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
             const photoHTML = `<div class="sbc-image-flash-frame sbc-product-image-flash">${photoUrl
-              ? `<img class="selected-product-photo" src="${photoUrl}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🧸</div>'">`
+              ? `<img class="selected-product-photo" src="${photoUrl}" alt="${escapeHTML(getLocalizedCatalogName(p))}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🧸</div>'">`
               : '<div class="selected-product-photo-placeholder">🧸</div>'}</div>`;
             return `
               <div class="selected-product-row">
                 ${photoHTML}
                 <div class="selected-product-info">
-                  <div class="selected-product-name">${escapeHTML(p.code)} | ${escapeHTML(p.name)}</div>
+                  <div class="selected-product-name">${escapeHTML(p.code)} | ${escapeHTML(getLocalizedCatalogName(p))}</div>
                   <div class="selected-product-unit-price">${money(p.price)} each</div>
                 </div>
                 <div class="selected-product-actions">
@@ -2864,11 +2864,11 @@ function placeOrder() {
     const orderLines = items.map(item => {
       if (item.type === 'package') {
         const pkg = allPackages.find(x => x.code === item.code);
-        return pkg ? pkg.name + ' (Complete Package) x ' + item.quantity + ' = ' +
+        return pkg ? getLocalizedCatalogName(pkg) + ' (Complete Package) x ' + item.quantity + ' = ' +
           money(Number(pkg.price) * item.quantity) : '';
       }
       const p = allProducts.find(x => x.code === item.code);
-      return p ? p.name + ' (' + p.code + ') x ' + item.quantity + ' = ' +
+      return p ? getLocalizedCatalogName(p) + ' (' + p.code + ') x ' + item.quantity + ' = ' +
         money(p.price * item.quantity) : '';
     }).filter(Boolean);
 
