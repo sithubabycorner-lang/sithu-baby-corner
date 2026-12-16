@@ -1183,7 +1183,11 @@
     .category-card:active .category-cover-frame::after,
     .individual-product-row:hover .sbc-product-image-flash::after,
     .individual-product-row:focus-within .sbc-product-image-flash::after,
-    .individual-product-row:active .sbc-product-image-flash::after {
+    .individual-product-row:active .sbc-product-image-flash::after,
+    .package-included-row:hover .sbc-product-image-flash::after,
+    .package-included-row:focus-within .sbc-product-image-flash::after,
+    .selected-product-row:hover .sbc-product-image-flash::after,
+    .selected-product-row:focus-within .sbc-product-image-flash::after {
       animation: sbcCornerFlash 900ms ease-out both;
     }
     .package-cover-frame > img,
@@ -2103,9 +2107,9 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     const itemsHTML = (pkg.items || []).map(item => {
       const product = allProducts.find(p => String(p.code).trim() === String(item.code).trim());
       const imageUrl = product && product.image ? escapeHTML(normalizeImageUrl(product.image)) : '';
-      const imageHTML = imageUrl
+      const imageHTML = `<div class="sbc-image-flash-frame sbc-product-image-flash">${imageUrl
         ? `<img class="package-included-thumb" src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;package-included-thumb-placeholder&quot;>🧸</div>'">`
-        : '<div class="package-included-thumb-placeholder">🧸</div>';
+        : '<div class="package-included-thumb-placeholder">🧸</div>'}</div>`;
       const includedQty = Math.max(1, Number(item.quantity || 1));
       return `
         <div class="package-included-row">
@@ -2645,8 +2649,8 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
               const lineTotal = Number(pkg.price) * quantity;
               const packagePhotoUrl = pkg.image ? escapeHTML(normalizeImageUrl(pkg.image)) : '';
               const packagePhotoHTML = packagePhotoUrl
-                ? `<img class="selected-product-photo" src="${packagePhotoUrl}" alt="${escapeHTML(pkg.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🎁</div>'">`
-                : '<div class="selected-product-photo-placeholder">🎁</div>';
+                ? `<div class="sbc-image-flash-frame sbc-product-image-flash"><img class="selected-product-photo" src="${packagePhotoUrl}" alt="${escapeHTML(pkg.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🎁</div>'"></div>`
+                : '<div class="sbc-image-flash-frame sbc-product-image-flash"><div class="selected-product-photo-placeholder">🎁</div></div>';
               return `
                 <div class="selected-product-row selected-package-row">
                   ${packagePhotoHTML}
@@ -2668,9 +2672,9 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
             const p = allProducts.find(x => x.code === key);
             if (!p) return '';
             const photoUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
-            const photoHTML = photoUrl
+            const photoHTML = `<div class="sbc-image-flash-frame sbc-product-image-flash">${photoUrl
               ? `<img class="selected-product-photo" src="${photoUrl}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;selected-product-photo-placeholder&quot;>🧸</div>'">`
-              : '<div class="selected-product-photo-placeholder">🧸</div>';
+              : '<div class="selected-product-photo-placeholder">🧸</div>'}</div>`;
             return `
               <div class="selected-product-row">
                 ${photoHTML}
