@@ -1247,7 +1247,7 @@
     #sbc-home-photo-slider .sbc-home-slide-dot{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.65);box-shadow:0 1px 5px #777;cursor:pointer;transition:width .25s,background .25s}
     #sbc-home-photo-slider .sbc-home-slide-dot.is-active{width:25px;background:#fff}
     @media(max-width:600px){#sbc-home-photo-slider{height:clamp(270px,72vw,390px)}#sbc-home-photo-slider .sbc-home-slide-copy{left:16px;width:calc(100% - 32px);padding:17px;border-radius:17px}#sbc-home-photo-slider .sbc-home-slide-copy h2{font-size:clamp(25px,7vw,34px)}}
-    @media(prefers-reduced-motion:reduce){#sbc-home-photo-slider .sbc-home-slide{transition:none;transform:none}}
+    /* Keep the same fade and slow zoom as the standalone preview on all devices. */
 
 </style>
 
@@ -3299,53 +3299,36 @@ renderSelected();
 
 <script>
 (function(){
-  function initSbcHomePhotoSlider(){
-    const slider=document.getElementById('sbc-home-photo-slider');
-    if(!slider || slider.dataset.initialized==='true') return;
-    const slides=Array.from(slider.querySelectorAll('.sbc-home-slide'));
-    const dots=Array.from(slider.querySelectorAll('.sbc-home-slide-dot'));
-    if(slides.length<2 || dots.length!==slides.length) return;
-    slider.dataset.initialized='true';
-    let current=Math.max(0,slides.findIndex(slide=>slide.classList.contains('is-active')));
-    let timer=null,touchStartX=0,touchStartY=0;
-    function show(requested){
-      const target=(requested+slides.length)%slides.length;
-      if(target===current)return;
-      slides[current].classList.remove('is-active');
-      dots[current].classList.remove('is-active');
-      dots[current].removeAttribute('aria-current');
-      current=target;
-      slides[current].classList.remove('is-active');
-      void slides[current].offsetWidth;
-      slides[current].classList.add('is-active');
-      dots[current].classList.add('is-active');
-      dots[current].setAttribute('aria-current','true');
-    }
-    function restart(){
-      if(timer)window.clearInterval(timer);
-      timer=window.setInterval(()=>show(current+1),4500);
-    }
-    function advance(){show(current+1);restart();}
-    slides.forEach(slide=>slide.addEventListener('click',advance));
-    dots.forEach((dot,index)=>dot.addEventListener('click',event=>{
-      event.stopPropagation();
-      show(index);
-      restart();
-    }));
-    slider.addEventListener('touchstart',event=>{
-      if(event.touches.length===1){touchStartX=event.touches[0].clientX;touchStartY=event.touches[0].clientY;}
-    },{passive:true});
-    slider.addEventListener('touchend',event=>{
-      if(!touchStartX)return;
-      const dx=event.changedTouches[0].clientX-touchStartX;
-      const dy=event.changedTouches[0].clientY-touchStartY;
-      touchStartX=0;touchStartY=0;
-      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){show(current+(dx<0?1:-1));restart();}
-    },{passive:true});
-    restart();
+  const slider=document.getElementById('sbc-home-photo-slider');
+  if(!slider)return;
+  const slides=[...slider.querySelectorAll('.sbc-home-slide')];
+  const dots=[...slider.querySelectorAll('.sbc-home-slide-dot')];
+  if(slides.length!==4||dots.length!==4)return;
+  let current=0,timer=null;
+  function show(n){
+    slides[current].classList.remove('is-active');
+    dots[current].classList.remove('is-active');
+    dots[current].removeAttribute('aria-current');
+    current=(n+slides.length)%slides.length;
+    slides[current].classList.add('is-active');
+    dots[current].classList.add('is-active');
+    dots[current].setAttribute('aria-current','true');
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSbcHomePhotoSlider,{once:true});
-  else initSbcHomePhotoSlider();
+  function restart(){
+    window.clearInterval(timer);
+    timer=window.setInterval(()=>show(current+1),4500);
+  }
+  slider.addEventListener('click',event=>{
+    if(event.target.closest('.sbc-home-slide-dot'))return;
+    show(current+1);
+    restart();
+  });
+  dots.forEach((dot,n)=>dot.addEventListener('click',event=>{
+    event.stopPropagation();
+    show(n);
+    restart();
+  }));
+  restart();
 })();
 </script>
 
