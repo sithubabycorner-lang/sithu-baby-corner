@@ -2114,25 +2114,16 @@ button,.btn,input,textarea,select {
   #categories .category-name-si {font-size:13px!important}
 }
 </style>
-</style>
 
 
 <style id="sbc-final-two-heading-font-override">
-/* Adjust only Choose a Category to match the approved submenu font.
-   Keep Special Baby Packages' current appearance unchanged. */
-#categoriesPanel .section-heading h2 {
-  /* Use the exact typography settings of Special Baby Packages. */
-  display:flex!important;
-  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",Arial,sans-serif!important;
-  font-weight:700!important;
-  font-style:normal!important;
-  letter-spacing:-.015em!important;
-  line-height:1.3!important;
-  font-size:clamp(24px,2.7vw,33px)!important;
-}
-/* Preserve the currently approved Special Baby Packages heading styling. */
+/* Both headings share one exact typography rule so they cannot drift apart.
+   Catalogue records from Apps Script do not control either heading. */
+#categoriesPanel .section-heading h2,
 #packagesPanel h2.sbc-special-packages-title {
   display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
   font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",Arial,sans-serif!important;
   font-weight:700!important;
   font-style:normal!important;
@@ -2141,9 +2132,7 @@ button,.btn,input,textarea,select {
   font-size:clamp(24px,2.7vw,33px)!important;
 }
 @media(max-width:600px) {
-  #categoriesPanel .section-heading h2 {
-    font-size:clamp(21px,5.5vw,27px)!important;
-  }
+  #categoriesPanel .section-heading h2,
   #packagesPanel h2.sbc-special-packages-title {
     font-size:clamp(21px,5.5vw,27px)!important;
   }
