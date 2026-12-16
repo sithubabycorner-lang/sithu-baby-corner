@@ -2032,7 +2032,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     const container = document.getElementById('packages');
     container.innerHTML = allPackages.map(pkg => {
       const code = escapeHTML(pkg.code);
-      const name = escapeHTML(pkg.name);
+      const name = escapeHTML(getLocalizedCatalogName(pkg));
       const image = pkg.image ? escapeHTML(normalizeImageUrl(pkg.image)) : '';
       const imageHTML = image
         ? `<img class="package-square-image" src="${image}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;package-square-placeholder&quot;>🎁🧸</div>'">`
@@ -2108,7 +2108,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'none';
 
-    document.getElementById('packageDetailTitle').textContent = pkg.name + ' | Package Details';
+    document.getElementById('packageDetailTitle').textContent = getLocalizedCatalogName(pkg) + (document.body.dataset.sbcLanguage === 'si' ? ' | පැකේජ විස්තර' : ' | Package Details');
     document.getElementById('packageDetailSubtitle').textContent =
       'Choose the complete discounted package or buy selected items individually. | වට්ටම් සහිත සම්පූර්ණ පැකේජය හෝ තනි භාණ්ඩ තෝරන්න.';
 
@@ -2117,7 +2117,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     document.getElementById('packageOffer').innerHTML = `
       <div class="package-offer">
         <div>
-          <div class="package-title">${escapeHTML(pkg.name)} | Complete Package</div>
+          <div class="package-title">${escapeHTML(getLocalizedCatalogName(pkg))} | Complete Package</div>
           <div class="package-offer-price">${hasPackagePrice ? money(pkg.price) : 'Package price not set | පැකේජ මිල ඇතුළත් කර නැත'}</div>
           <div class="package-offer-note">${hasPackagePrice
             ? (savings > 0 ? 'You save | ඔබ ඉතිරි කරන්නේ: ' + money(savings) : 'Special package price | විශේෂ පැකේජ මිල')
@@ -2174,7 +2174,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     document.getElementById('packageItemPanel').style.display = 'block';
     document.getElementById('packageItemsBackground').classList.add('sbc-package-photo-frozen');
     document.getElementById('packageItemTitle').textContent = 'Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න';
-    document.getElementById('packageItemSubtitle').textContent = pkg.name + ' — Select items, prices and quantities. | භාණ්ඩ, මිල සහ ප්‍රමාණ තෝරන්න.';
+    document.getElementById('packageItemSubtitle').textContent = getLocalizedCatalogName(pkg) + ' — Select items, prices and quantities. | භාණ්ඩ, මිල සහ ප්‍රමාණ තෝරන්න.';
 
     const html = (pkg.items || []).map(item => {
       const checked = Object.prototype.hasOwnProperty.call(selected, item.code);
@@ -2290,6 +2290,13 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
       document.getElementById('categoryStatus').textContent =
         'Unable to load categories: ' + (error.message || error);
     }
+  }
+
+  function getLocalizedCatalogName(item) {
+    if (!item) return '';
+    const isSinhala = document.body.dataset.sbcLanguage === 'si';
+    if (isSinhala) return String(item.nameSinhala || item.nameSi || item.sinhalaName || item.name || '').trim();
+    return String(item.nameEnglish || item.name || item.nameSinhala || '').trim();
   }
 
   function getCategoryDisplayName(category) {
@@ -2483,7 +2490,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
         );
 
     const filtered = categoryProducts.filter(p =>
-      (p.code + ' ' + p.name + ' ' + p.category)
+      (p.code + ' ' + getLocalizedCatalogName(p) + ' ' + p.category)
         .toLowerCase().includes(search)
     );
 
@@ -2502,7 +2509,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 
     const html = filtered.map(p => {
       const code = escapeHTML(p.code);
-      const name = escapeHTML(p.name);
+      const name = escapeHTML(getLocalizedCatalogName(p));
       const imageUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
       const checked = Object.prototype.hasOwnProperty.call(selected, p.code);
       const qty = checked ? Math.max(1, Number(selected[p.code]) || 1) : 1;
@@ -3031,7 +3038,34 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     if(current)link.setAttribute('aria-current','page');
   });
   const dictionary={
-    
+    'Home':'මුල් පිටුව',
+    'A LITTLE WORLD OF WONDER':'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',
+    'Comfort for their little beginnings':'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',
+    'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.':'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.',
+    'Choose slideshow image':'ස්ලයිඩ් රූපය තෝරන්න',
+    'Show image 1':'පළමු රූපය පෙන්වන්න',
+    'Show image 2':'දෙවන රූපය පෙන්වන්න',
+    'Show image 3':'තුන්වන රූපය පෙන්වන්න',
+    'Show image 4':'සිව්වන රූපය පෙන්වන්න',
+    'Select Quantity':'ප්‍රමාණය තෝරන්න',
+    'Select Quantity |':'ප්‍රමාණය තෝරන්න |',
+    'View Details':'විස්තර බලන්න',
+    'Add to Cart':'කරත්තයට එක් කරන්න',
+    'Added to Cart ✓':'කරත්තයට එක් කරන ලදී ✓',
+    'Decrease quantity':'ප්‍රමාණය අඩු කරන්න',
+    'Increase quantity':'ප්‍රමාණය වැඩි කරන්න',
+    'Complete Package':'සම්පූර්ණ පැකේජය',
+    'Price not set':'මිල ඇතුළත් කර නැත',
+    'Loading packages...':'පැකේජ පූරණය වෙමින් පවතී...',
+    'Loading categories...':'කාණ්ඩ පූරණය වෙමින් පවතී...',
+    'Search product name or code...':'භාණ්ඩයේ නම හෝ කේතය සොයන්න...',
+    'Your Cart':'ඔබගේ කරත්තය',
+    'Select':'තෝරන්න',
+    'Continue':'ඉදිරියට යන්න',
+    'Cancel':'අවලංගු කරන්න',
+    'Close':'වසන්න',
+    'WhatsApp Support':'WhatsApp සහාය',
+
     'Welcome to our Online Product Catalogue':'අපගේ අන්තර්ජාල නිෂ්පාදන නාමාවලියට සාදරයෙන් පිළිගනිමු',
     'Tiny Wonders, A World of Childhood':'පුංචි ආශ්චර්යයන් පිරුණු ළමා ලෝකයක්',
     'WhatsApp Support':'WhatsApp සහාය',
@@ -3153,9 +3187,12 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
   }
   translatePage();
   const observer=new MutationObserver(records=>{
-    records.forEach(record=>record.addedNodes.forEach(node=>translateNode(node)));
+    records.forEach(record=>{
+      if(record.type==='characterData') translateNode(record.target);
+      else record.addedNodes.forEach(node=>translateNode(node));
+    });
   });
-  observer.observe(document.body,{childList:true,subtree:true});
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
   document.addEventListener('DOMContentLoaded',translatePage);
   window.addEventListener('pageshow',translatePage);
 })();
