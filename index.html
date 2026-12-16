@@ -1467,10 +1467,9 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
 @media(max-width:650px){.sbc-product-detail-page{grid-template-columns:1fr;gap:8px;padding:16px;max-height:calc(100vh - 20px)}.sbc-product-detail-image,.sbc-product-detail-placeholder{max-height:36vh}.sbc-product-detail-info{padding:8px 4px}.sbc-product-detail-title{font-size:23px}.sbc-product-actions button{flex:1}}
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style id="sbc-storefrontkit-refresh">
 /* SBC refreshed StorefrontKit theme — static design; no Links-sheet theme settings. */
 :root{--sk-ink:#29495c;--sk-muted:#71818d;--sk-pink:#df8ca8;--sk-pink-dark:#bd6686;--sk-line:#eee3e9;--sk-shadow:0 14px 38px rgba(41,73,92,.09);--sk-canvas:linear-gradient(135deg,#fff9f7 0%,#f7f1f7 48%,#e5f4fa 100%)}
@@ -1860,6 +1859,74 @@ button, .btn, .select-btn, .main-btn { font-weight: 700 !important; }
   .sk-store-links a,.sk-store-links a::after{transition:none!important}
 }
 </style>
+
+<style id="sbc-complete-typography-consistency">
+/* One consistent type system across all customer-facing storefront content. */
+html,body,body *:not(svg):not(path):not(.fa):not([class*="icon"]) {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",Arial,sans-serif!important;
+  font-synthesis: none;
+}
+body { font-size:16px; line-height:1.6; }
+h1,h2,h3,h4,h5,h6,
+.sbc-brand-title,.sbc-special-packages-title,
+.section-heading h2,.panel h2,
+#packageDetailPanel h3,#packageItemPanel h3,
+.sbc-video-copy h2 {
+  font-family:"Playfair Display","Noto Serif Sinhala",Georgia,serif!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+}
+.sk-store-brand,.sk-store-links a,.sk-language-link,.sk-cart-link {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-weight:700!important;
+}
+/* Catalogue cards: consistent title, description, price and action typography. */
+.category-name-en,.package-title,.product-name,
+.individual-product-name,.package-included-name,
+.selected-product-name,.package-item-detail-card h4 {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:clamp(14px,1.12vw,16px)!important;
+  font-weight:700!important;
+  line-height:1.45!important;
+  letter-spacing:-.01em!important;
+  color:#29495c!important;
+}
+.package-title { font-size:clamp(15px,1.25vw,17px)!important; }
+.category-name-si,.package-description,.package-item-choice,
+.package-offer-note,.selected-product-unit-price,
+.package-included-code,.sbc-product-detail-description {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:14px!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+}
+.package-price,.price,.individual-product-price,
+.sbc-product-detail-price {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+}
+.package-primary,.select-btn,.main-btn,
+.sbc-product-add-btn,.sbc-product-detail-add,
+button,.btn,input,textarea,select {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+}
+.package-primary,.select-btn,.main-btn,
+.sbc-product-add-btn,.sbc-product-detail-add {
+  font-weight:700!important;
+}
+#cartPanel,#customerPanel,#orderConfirmation,
+#cartPanel * ,#customerPanel * ,#orderConfirmation * {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+}
+@media(max-width:600px) {
+  body {font-size:15px}
+  .package-title,.category-name-en {font-size:14px!important}
+  .package-description,.category-name-si,.package-item-choice {font-size:12.5px!important}
+  .package-price,.price {font-size:15px!important}
+}
+</style>
+
 </head>
 
 <body data-sbc-page="home">
