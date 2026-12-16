@@ -3,6 +3,9 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Noto+Serif+Sinhala:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* Elegant boutique typography for the Special Baby Packages heading. */
@@ -2111,6 +2114,29 @@ button,.btn,input,textarea,select {
   #categories .category-name-si {font-size:13px!important}
 }
 </style>
+</style>
+
+
+<style id="sbc-final-two-heading-font-override">
+/* Apply a clearly different premium boutique display font to only these two headings. */
+body #categoriesPanel .section-heading h2,
+body .panel h2.sbc-special-packages-title {
+  font-family:"Cormorant Garamond","Noto Serif Sinhala",Georgia,serif!important;
+  font-weight:800!important;
+  font-style:normal!important;
+  letter-spacing:-.025em!important;
+  line-height:1.18!important;
+}
+body #categoriesPanel .section-heading h2 {
+  font-size:clamp(28px,3.3vw,39px)!important;
+}
+body .panel h2.sbc-special-packages-title {
+  font-size:clamp(29px,3.5vw,40px)!important;
+}
+@media(max-width:600px) {
+  body #categoriesPanel .section-heading h2 {font-size:clamp(24px,6.2vw,30px)!important}
+  body .panel h2.sbc-special-packages-title {font-size:clamp(25px,6.5vw,32px)!important}
+}
 </style>
 
 </head>
