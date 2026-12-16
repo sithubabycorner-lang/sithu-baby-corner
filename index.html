@@ -1234,6 +1234,22 @@
     }
 
 
+    /* Stable slider track with explicit navigation and swipe support. */
+    .packages-grid.sbc-has-carousel,.categories.sbc-has-carousel,.individual-product-list.sbc-has-carousel{display:block!important;grid-template-columns:none!important}
+    .sbc-carousel-viewport{width:100%;overflow:hidden;position:relative;touch-action:pan-y;isolation:isolate}
+    .sbc-carousel-track{display:flex;width:100%;transition:transform .62s cubic-bezier(.22,.61,.36,1);will-change:transform}
+    .sbc-carousel-slide{flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box;display:flex;align-items:stretch;justify-content:center;padding:12px}
+    .sbc-carousel-slide>.package-card,.sbc-carousel-slide>.category-card{width:min(100%,430px)!important;max-width:430px;margin:0 auto}
+    .sbc-carousel-slide>.individual-product-row{width:min(100%,920px);max-width:920px;margin:0 auto}
+    .sbc-carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 4px}
+    .sbc-carousel-arrow{width:36px;height:36px;border:1px solid rgba(41,73,92,.22);border-radius:50%;background:#fff;color:#29495c;font-size:20px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(41,73,92,.08);transition:transform .2s ease,background .2s ease}
+    .sbc-carousel-arrow:hover{transform:scale(1.08);background:#fcecf1}
+    .sbc-carousel-dots{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+    .sbc-carousel-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#d8cbd0;cursor:pointer;transition:width .28s ease,background .28s ease,transform .28s ease}
+    .sbc-carousel-dot[aria-current=true]{width:24px;background:#29495c}
+    .sbc-carousel-arrow:focus-visible,.sbc-carousel-dot:focus-visible{outline:3px solid #e6a9bd;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){.sbc-carousel-track,.sbc-carousel-arrow,.sbc-carousel-dot{transition:none!important}}
+
     /* Home photo slideshow — matches sbc-home-photo-slider-preview.html */
     #sbc-home-photo-slider{position:relative;height:clamp(330px,48vw,560px);overflow:hidden;background:#eee;isolation:isolate;cursor:pointer}
     #sbc-home-photo-slider .sbc-home-slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transform:scale(1.025);transition:opacity 1.1s ease,transform 6s ease;will-change:opacity,transform;cursor:pointer}
@@ -2028,6 +2044,34 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     }
   }
 
+  function mountSbcCarousel(container, itemSelector, kind, stateElement) {
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll(itemSelector));
+    const state = stateElement || container;
+    container.classList.remove('sbc-has-carousel');
+    if (items.length < 2) return;
+    const viewport = document.createElement('div'); viewport.className = 'sbc-carousel-viewport';
+    viewport.setAttribute('aria-label', kind + ' carousel');
+    const track = document.createElement('div'); track.className = 'sbc-carousel-track';
+    const dots = document.createElement('div'); dots.className = 'sbc-carousel-dots';
+    dots.setAttribute('aria-label', 'Choose ' + kind);
+    const controls = document.createElement('div'); controls.className = 'sbc-carousel-controls';
+    const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'sbc-carousel-arrow';
+    previous.setAttribute('aria-label', 'Previous ' + kind); previous.textContent = '‹';
+    const next = document.createElement('button'); next.type = 'button'; next.className = 'sbc-carousel-arrow';
+    next.setAttribute('aria-label', 'Next ' + kind); next.textContent = '›';
+    items.forEach((item, n) => { const slide = document.createElement('div'); slide.className = 'sbc-carousel-slide'; slide.setAttribute('role', 'group'); slide.setAttribute('aria-label', (n + 1) + ' of ' + items.length); slide.appendChild(item); track.appendChild(slide); });
+    viewport.appendChild(track);
+    let active = Math.max(0, Math.min(items.length - 1, Number(state.dataset.sbcSlideIndex) || 0));
+    const dotButtons = items.map((item, n) => { const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'sbc-carousel-dot'; dot.setAttribute('aria-label', 'Show ' + kind + ' ' + (n + 1)); dot.addEventListener('click', () => show(n)); dots.appendChild(dot); return dot; });
+    function show(n) { active = Math.max(0, Math.min(items.length - 1, n)); state.dataset.sbcSlideIndex = String(active); track.style.transform = 'translate3d(-' + (active * 100) + '%,0,0)'; dotButtons.forEach((dot, k) => dot.setAttribute('aria-current', k === active ? 'true' : 'false')); previous.disabled = active === 0; next.disabled = active === items.length - 1; previous.style.opacity = previous.disabled ? '.45' : '1'; next.style.opacity = next.disabled ? '.45' : '1'; }
+    previous.addEventListener('click', () => show(active - 1)); next.addEventListener('click', () => show(active + 1));
+    let startX = null;
+    viewport.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button === 0) startX = e.clientX; });
+    viewport.addEventListener('pointerup', e => { if (startX === null) return; const dx = e.clientX - startX; startX = null; if (Math.abs(dx) > 45) show(active + (dx < 0 ? 1 : -1)); });
+    viewport.addEventListener('pointercancel', () => { startX = null; });
+    controls.append(previous, dots, next); container.replaceChildren(viewport, controls); container.classList.add('sbc-has-carousel'); show(active);
+  }
   function renderPackages() {
     const container = document.getElementById('packages');
     container.innerHTML = allPackages.map(pkg => {
@@ -2055,6 +2099,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
         </button>
       `;
     }).join('');
+    mountSbcCarousel(container, '.package-card', 'packages');
   }
 
 
@@ -2337,6 +2382,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
         </button>
       `;
     }).join('');
+    mountSbcCarousel(container, '.category-card', 'categories');
   }
 
   function moveCheckoutToProducts() {
@@ -2550,6 +2596,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     }).join('');
 
     container.innerHTML = `<div class="individual-product-list">${html || '<p>No products available.</p>'}</div>`;
+    mountSbcCarousel(container.firstElementChild, '.individual-product-row', 'products', container);
     updateProductsBulkButton(filtered);
   }
 
