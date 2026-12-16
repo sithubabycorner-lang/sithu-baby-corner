@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8fb"><title>My Cart · Sithu Baby Corner</title>
+<style>
+:root{--ink:#29495c;--muted:#71808b;--pink:#d987a6;--line:#eee3e9;--shadow:0 16px 44px rgba(48,65,78,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fb,#f5fbfd 58%,#fff);font-family:Inter,Arial,sans-serif;color:var(--ink);min-height:100vh}a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:13px max(18px,calc((100vw - 1180px)/2));gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.mark{width:42px;height:42px;border-radius:14px;background:#fff0f5;display:grid;place-items:center;font-size:24px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+.pill{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 15px;font-weight:700;font-size:13px}.pill.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.wrap{width:min(1040px,calc(100% - 32px));margin:30px auto 60px}.heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}.heading h1{font-size:clamp(28px,4vw,38px);margin:0}.heading p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.items,.summary{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.line{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #f2edf0}.line:last-child{border:0}.thumb{width:78px;height:78px;object-fit:contain;border-radius:14px;background:#f8f5f7;padding:5px}.placeholder{width:78px;height:78px;border-radius:14px;background:#f8f5f7;display:grid;place-items:center;font-size:30px}.name{font-weight:800;line-height:1.35}.code{font-size:11px;color:var(--muted);margin-top:4px}.unit{font-size:13px;color:#b65f82;font-weight:800;margin-top:7px}.controls{display:flex;align-items:center;gap:7px;margin-top:9px}.controls button{width:28px;height:28px;border:1px solid var(--line);background:white;border-radius:50%;cursor:pointer}.controls span{font-weight:800;min-width:20px;text-align:center}.remove{border:0;background:none;color:#b45d70;font-size:12px;cursor:pointer;margin-left:6px}.line-total{font-weight:900;white-space:nowrap}.summary h2{margin:0 0 16px;font-size:18px}.sumrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;color:#60727e;font-size:14px}.sumrow.total{border-top:1px solid var(--line);margin-top:7px;padding-top:16px;color:var(--ink);font-size:17px;font-weight:900}.checkout{display:block;text-align:center;padding:15px;border-radius:999px;background:var(--ink);color:white;font-weight:900;margin-top:16px}.continue{display:block;text-align:center;padding:12px;color:#617684;font-size:13px}.empty{text-align:center;padding:45px 18px}.empty .emoji{font-size:56px}.empty h2{margin:12px 0 7px}.empty p{color:var(--muted);line-height:1.6}.empty a{display:inline-block;margin-top:12px;background:var(--ink);color:white;padding:13px 20px;border-radius:999px;font-weight:800}
+@media(max-width:760px){.top{padding:10px 14px}.brand{font-size:12px}.brand small{font-size:9px}.mark{width:36px;height:36px}.pill{padding:9px 11px;font-size:11px}.wrap{margin:20px auto 40px}.layout{grid-template-columns:1fr}.items,.summary{padding:14px;border-radius:18px}.line{grid-template-columns:62px minmax(0,1fr);gap:10px}.thumb,.placeholder{width:62px;height:62px}.line-total{grid-column:2;justify-self:end;margin-top:-5px}.heading{align-items:flex-start;flex-direction:column}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="sbc-shared-storefrontkit-theme">
+/* SBC StorefrontKit page theme */
+/* Keep cart navigation compact; do not inherit the homepage hero header sizing. */
+header.top{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;min-height:68px!important;height:auto!important;aspect-ratio:auto!important;padding:12px clamp(14px,4vw,40px)!important;gap:14px!important;flex-wrap:nowrap!important}
+header.top .brand{flex:0 0 auto!important}
+header.top>div{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 1 auto!important}
+@media(max-width:600px){header.top{min-height:0!important;flex-wrap:wrap!important;padding:10px 13px!important}header.top>div{width:100%!important;justify-content:space-between!important;flex-wrap:wrap!important}}
+
+:root{--sk-ink:#29495c;--sk-muted:#71818d;--sk-pink:#df8ca8;--sk-line:#eee3e9;--sk-shadow:0 14px 38px rgba(41,73,92,.09)}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",Arial,sans-serif!important;background:linear-gradient(135deg,#fff9f7 0%,#f7f1f7 48%,#e5f4fa 100%)!important;color:var(--sk-ink)!important;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--sk-line)!important;box-shadow:0 6px 24px rgba(41,73,92,.07)!important;backdrop-filter:blur(16px);padding:13px clamp(14px,4vw,40px)!important}
+.brand{font-family:"DM Sans",Arial,sans-serif!important;color:var(--sk-ink)!important;font-weight:900!important;letter-spacing:.5px}
+.brand small{color:#84929b!important;font-weight:500!important}
+.mark{background:linear-gradient(135deg,#fde5ed,#e2f4fb)!important;border-radius:14px!important}
+.pill{font-family:inherit!important;border:1px solid var(--sk-line)!important;border-radius:999px!important;color:var(--sk-ink)!important;background:#fff!important;font-weight:800!important}
+.pill.primary{background:var(--sk-ink)!important;border-color:var(--sk-ink)!important;color:#fff!important}
+.pill:hover,.pill.primary:hover{background:var(--sk-pink)!important;border-color:var(--sk-pink)!important;color:#fff!important}
+.wrap{max-width:1160px!important;margin:36px auto 64px!important;padding:0 18px!important}
+.heading h1{font-family:"DM Sans",Arial,sans-serif!important;font-weight:900!important;letter-spacing:-1px!important;color:var(--sk-ink)!important}
+.heading p{color:var(--sk-muted)!important;line-height:1.7}
+.card,.items,.summary,.empty,.error{background:rgba(255,255,255,.96)!important;border:1px solid var(--sk-line)!important;border-radius:24px!important;box-shadow:var(--sk-shadow)!important}
+.card h2,.summary h2{font-family:"DM Sans",Arial,sans-serif!important;color:var(--sk-ink)!important;font-weight:850!important}
+.primary-btn,.checkout,.add{font-family:inherit!important;background:var(--sk-ink)!important;border-radius:999px!important;font-weight:850!important;box-shadow:0 7px 18px rgba(41,73,92,.12);transition:background .2s,transform .2s}
+.primary-btn:hover,.checkout:hover,.add:hover{background:var(--sk-pink)!important;transform:translateY(-1px)}
+.secondary-btn{color:#687d89!important}
+.thumb,.placeholder,.photo{background:linear-gradient(145deg,#fff5f8,#f0f9fc)!important;border-radius:15px!important}
+.name{font-family:inherit!important;color:var(--sk-ink)!important;font-weight:800!important}
+.price,.line-total{color:#bd6686!important;font-weight:850!important}
+.total{background:linear-gradient(120deg,#fceaf0,#eaf6fb)!important;border:0!important;border-radius:17px!important}
+.note{background:#f6f9fb!important;border:1px solid #edf1f3!important;border-radius:14px!important;color:#71818d!important}
+input,textarea,select{font-family:inherit!important;border:1px solid var(--sk-line)!important;border-radius:13px!important}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.2)!important;border-color:var(--sk-pink)!important}
+@media(max-width:760px){.top{padding:10px 13px!important}.wrap{margin:22px auto 42px!important;padding:0 11px!important}.card,.items,.summary,.empty,.error{border-radius:19px!important}.heading h1{font-size:clamp(25px,7vw,34px)!important}}
+</style>
+  <link rel="stylesheet" href="/css/famms-sbc.css?v=4">
+
+<style id="sbc-unified-header">
+.sk-announcement{background:#29495c;color:#fff;text-align:center;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.35px}
+.sk-store-nav{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;padding:10px clamp(14px,4vw,54px);background:rgba(255,255,255,.96);border-bottom:1px solid #eee5e9;box-shadow:0 5px 22px rgba(39,61,78,.06);backdrop-filter:blur(14px)}
+.sk-store-brand{display:flex;align-items:center;gap:10px;color:#29495c;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.7px;white-space:nowrap}
+.sk-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fde5ed,#e2f4fb);font-size:25px}
+.sk-store-brand small{display:block;margin-top:3px;color:#9a7186;font-size:10px;font-weight:700;letter-spacing:.2px}
+.sk-store-links,.sk-store-actions{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px)}
+.sk-store-links a{color:#526675;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.sk-store-links a:hover{color:#29495c}
+.sk-language-link,.sk-cart-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #e8dfe5;border-radius:999px;text-decoration:none;color:#38586b;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.sk-cart-link{background:#df8ca8;color:#fff;border-color:#df8ca8;padding-inline:16px}
+.sk-cart-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:999px;background:#fff;color:#29495c;font-size:10px}
+@media(max-width:760px){.sk-store-nav{min-height:64px;gap:8px;padding:8px 12px;flex-wrap:wrap}.sk-store-brand{font-size:11px;gap:7px}.sk-brand-mark{width:34px;height:34px;font-size:20px;border-radius:11px}.sk-store-brand small{font-size:9px}.sk-store-links{order:3;width:100%;justify-content:center;padding:4px 0 2px;border-top:1px solid #f2e9ed;gap:14px}.sk-store-links a{font-size:11px}.sk-store-actions{margin-left:auto;gap:5px}.sk-language-link,.sk-cart-link{min-height:32px;padding:6px 9px;font-size:11px}}
+@media(max-width:420px){.sk-store-brand{font-size:10px}.sk-store-brand small{font-size:8px}.sk-store-links{gap:9px}.sk-store-links a{font-size:10px}}
+</style>
+
+
+</head>
+<body>
+
+<div class="sk-announcement">Welcome to Sithu Baby Corner · Baby &amp; Mother Care</div>
+<nav class="sk-store-nav" aria-label="Main navigation">
+ <a class="sk-store-brand" id="homeLink" href="/"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
+ <div class="sk-store-links">
+  <a href="/">Home</a><a href="/#categoriesPanel">Categories</a><a href="/#packagesPanel">Baby Packages</a><a href="/#productsPanel">Products</a>
+ </div>
+ <div class="sk-store-actions">
+  <a class="sk-language-link" id="langEn" href="#">EN</a><a class="sk-language-link" id="langSi" href="#">සිං</a>
+  <a class="sk-cart-link" href="/cart.html">🛒 <span>My Cart</span></a><a class="sk-language-link" id="continueTop" href="/">Continue Shopping</a>
+ </div>
+</nav>
+<main class="wrap">
+ <div class="heading"><div><h1 id="title">Your Shopping Cart</h1><p id="subtitle">Review your selected products before checkout.</p></div><span id="itemCount"></span></div>
+ <div id="empty" class="items empty" hidden><div class="emoji">🛒</div><h2 id="emptyTitle">Your cart is empty</h2><p id="emptyText">Explore our baby essentials and add something lovely.</p><a id="shopLink" href="/">Explore Products</a></div>
+ <div id="layout" class="layout" hidden>
+  <section class="items"><div id="cartLines"></div></section>
+  <aside class="summary"><h2 id="summaryTitle">Order Summary</h2><div class="sumrow"><span id="subtotalLabel">Subtotal</span><strong id="subtotal">Rs. 0.00</strong></div><div class="sumrow"><span id="deliveryLabel">Delivery</span><span id="deliveryValue">Confirmed at checkout</span></div><div class="sumrow total"><span id="totalLabel">Estimated Total</span><strong id="total">Rs. 0.00</strong></div><a class="checkout" id="checkout" href="/">Proceed to Checkout</a><a class="continue" id="continue" href="/">Continue Shopping</a></aside>
+ </div>
+</main>
+<script src="/storefront-cart.js"></script>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search),lang=params.get('lang')==='si'?'si':'en';
+ document.documentElement.lang=lang;
+ const t=(en,si)=>lang==='si'?si:en, home='/?lang='+lang;
+ ['homeLink','continueTop','shopLink','continue'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=home;});
+ document.getElementById('langEn').href='/cart.html?lang=en';
+ document.getElementById('langSi').href='/cart.html?lang=si';
+ document.getElementById('checkout').href='/checkout.html?lang='+lang;
+ const labels={title:['Your Shopping Cart','ඔබගේ සාප්පු කරත්තය'],subtitle:['Review your selected products before checkout.','ගෙවීමට පෙර ඔබ තෝරාගත් භාණ්ඩ පරීක්ෂා කරන්න.'],emptyTitle:['Your cart is empty','ඔබගේ කරත්තය හිස්ය'],emptyText:['Explore our baby essentials and add something lovely.','අපගේ ළදරු භාණ්ඩ අතරින් ඔබට අවශ්‍ය දේ තෝරන්න.'],shop:['Explore Products','භාණ්ඩ බලන්න'],summary:['Order Summary','ඇණවුම් සාරාංශය'],subtotal:['Subtotal','උප එකතුව'],delivery:['Delivery','බෙදාහැරීම'],deliveryValue:['Confirmed at checkout','ගෙවීමේදී තහවුරු කරනු ලැබේ'],total:['Estimated Total','ඇස්තමේන්තුගත මුළු මුදල'],checkout:['Review Order','ඇණවුම පරීක්ෂා කරන්න'],continue:['Continue Shopping','තවදුරටත් තෝරන්න']};
+ document.getElementById('title').textContent=t(...labels.title);document.getElementById('subtitle').textContent=t(...labels.subtitle);document.getElementById('emptyTitle').textContent=t(...labels.emptyTitle);document.getElementById('emptyText').textContent=t(...labels.emptyText);document.getElementById('shopLink').textContent=t(...labels.shop);document.getElementById('summaryTitle').textContent=t(...labels.summary);document.getElementById('subtotalLabel').textContent=t(...labels.subtotal);document.getElementById('deliveryLabel').textContent=t(...labels.delivery);document.getElementById('deliveryValue').textContent=t(...labels.deliveryValue);document.getElementById('totalLabel').textContent=t(...labels.total);document.getElementById('checkout').textContent=t(...labels.checkout);document.getElementById('continue').textContent=t(...labels.continue);document.getElementById('continueTop').textContent=t('Continue Shopping','තවදුරටත් තෝරන්න');
+ const money=v=>'Rs. '+Number(v||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function imageUrl(value){const raw=String(value||'').trim();try{const u=new URL(raw);if(u.hostname==='drive.google.com'||u.hostname==='www.drive.google.com'){const m=u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);const id=(m&&m[1])||u.searchParams.get('id');if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1000';}}catch(_){}return raw;}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let products=[],packages=[];
+ async function load(){
+  try{
+   const [pr,pa]=await Promise.all([fetch('/api/products',{cache:'no-store'}).then(r=>r.json()),fetch('/api/packages',{cache:'no-store'}).then(r=>r.json())]);
+   if(!pr.success||!pa.success)throw new Error(pr.error||pa.error||'Unable to load cart items.');
+   products=Array.isArray(pr.data)?pr.data:[];packages=Array.isArray(pa.data)?pa.data:[];
+   render();
+  }catch(e){document.getElementById('empty').hidden=false;document.getElementById('emptyText').textContent=e.message||String(e);}
+ }
+ function render(){
+  const cart=window.SBCStorefrontCart.read(),entries=Object.entries(cart).filter(([key])=>key.startsWith('PKG:')?packages.some(x=>String(x.code)===key.slice(4)):products.some(x=>String(x.code)===key));
+  if(entries.length!==Object.keys(cart).length){const clean={};entries.forEach(([k,v])=>clean[k]=v);window.SBCStorefrontCart.save(clean);}
+  document.getElementById('itemCount').textContent=t(entries.length+' item types',entries.length+' වර්ග');
+  document.getElementById('empty').hidden=entries.length>0;document.getElementById('layout').hidden=!entries.length;
+  if(!entries.length)return;
+  let total=0;
+  document.getElementById('cartLines').innerHTML=entries.map(([key,qty])=>{
+   const isPackage=key.startsWith('PKG:'),item=isPackage?packages.find(x=>String(x.code)===key.slice(4)):products.find(x=>String(x.code)===key);
+   const name=item.name||item.code,price=Number(item.price)||0,line=price*qty;total+=line;
+   const img=item.image?'<img class="thumb" src="'+esc(imageUrl(item.image))+'" alt="'+esc(name)+'">':'<div class="placeholder">'+(isPackage?'🎁':'🧸')+'</div>';
+   return '<article class="line">'+img+'<div><div class="name">'+esc(name)+'</div><div class="code">'+esc(item.code||key)+(isPackage?' · '+t('Package','පැකේජය'):'')+'</div><div class="unit">'+money(price)+' '+t('each','එකක්')+'</div><div class="controls"><button type="button" data-dec="'+esc(key)+'" aria-label="Decrease">−</button><span>'+qty+'</span><button type="button" data-inc="'+esc(key)+'" aria-label="Increase">＋</button><button type="button" class="remove" data-remove="'+esc(key)+'">'+t('Remove','ඉවත් කරන්න')+'</button></div></div><div class="line-total">'+money(line)+'</div></article>';
+  }).join('');
+  document.querySelectorAll('#cartLines img').forEach(img=>img.addEventListener('error',()=>{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='🧸';img.replaceWith(placeholder);},{once:true}));
+  document.getElementById('subtotal').textContent=money(total);document.getElementById('total').textContent=money(total);
+ }
+ document.getElementById('cartLines').addEventListener('click',e=>{
+  const dec=e.target.closest('[data-dec]'),inc=e.target.closest('[data-inc]'),remove=e.target.closest('[data-remove]');
+  if(dec){const c=window.SBCStorefrontCart.read(),k=dec.dataset.dec;c[k]=Math.max(1,(Number(c[k])||1)-1);window.SBCStorefrontCart.save(c);render();}
+  if(inc){const c=window.SBCStorefrontCart.read(),k=inc.dataset.inc;c[k]=Math.min(1000,(Number(c[k])||1)+1);window.SBCStorefrontCart.save(c);render();}
+  if(remove){window.SBCStorefrontCart.remove(remove.dataset.remove);render();}
+ });
+ load();
+})();
+</script>
+
+<div class="sbc-shooting-stars" aria-hidden="true">
+  <span class="sbc-shooting-star" style="--star-top:8%;--star-left:-18%;--star-delay:0s"></span>
+  <span class="sbc-shooting-star" style="--star-top:17%;--star-left:-12%;--star-delay:-1.73s"></span>
+  <span class="sbc-shooting-star" style="--star-top:26%;--star-left:-25%;--star-delay:-3.46s"></span>
+  <span class="sbc-shooting-star" style="--star-top:35%;--star-left:-8%;--star-delay:-5.19s"></span>
+  <span class="sbc-shooting-star" style="--star-top:44%;--star-left:-20%;--star-delay:-6.92s"></span>
+  <span class="sbc-shooting-star" style="--star-top:53%;--star-left:-14%;--star-delay:-8.65s"></span>
+  <span class="sbc-shooting-star" style="--star-top:62%;--star-left:-28%;--star-delay:-10.38s"></span>
+  <span class="sbc-shooting-star" style="--star-top:71%;--star-left:-10%;--star-delay:-12.11s"></span>
+  <span class="sbc-shooting-star" style="--star-top:80%;--star-left:-22%;--star-delay:-13.84s"></span>
+  <span class="sbc-shooting-star" style="--star-top:89%;--star-left:-16%;--star-delay:-15.57s"></span>
+  <span class="sbc-shooting-star" style="--star-top:13%;--star-left:8%;--star-delay:-17.3s"></span>
+  <span class="sbc-shooting-star" style="--star-top:31%;--star-left:18%;--star-delay:-19.03s"></span>
+  <span class="sbc-shooting-star" style="--star-top:49%;--star-left:28%;--star-delay:-20.76s"></span>
+  <span class="sbc-shooting-star" style="--star-top:67%;--star-left:38%;--star-delay:-22.49s"></span>
+  <span class="sbc-shooting-star" style="--star-top:85%;--star-left:48%;--star-delay:-24.22s"></span>
+  <span class="sbc-shooting-star" style="--star-top:5%;--star-left:58%;--star-delay:-25.95s"></span>
+  <span class="sbc-shooting-star" style="--star-top:23%;--star-left:68%;--star-delay:-27.68s"></span>
+  <span class="sbc-shooting-star" style="--star-top:41%;--star-left:78%;--star-delay:-0.41s"></span>
+  <span class="sbc-shooting-star" style="--star-top:59%;--star-left:88%;--star-delay:-2.14s"></span>
+  <span class="sbc-shooting-star" style="--star-top:77%;--star-left:98%;--star-delay:-3.87s"></span>
+</div>
+
+<div class="sbc-fireflies" aria-hidden="true">
+  <span class="firefly" style="--start-x:7%;--start-y:18%;--move-x:-32px;--move-y:26px;--move-x2:22.4px;--move-y2:-15.6px;--move-x3:-14.4px;--move-y3:13px;--duration:13s;--twinkle:5s;--delay:0s"></span>
+  <span class="firefly" style="--start-x:18%;--start-y:63%;--move-x:24px;--move-y:-30px;--move-x2:-16.799999999999997px;--move-y2:18px;--move-x3:10.8px;--move-y3:-15px;--duration:15s;--twinkle:6.7s;--delay:-1.3s"></span>
+  <span class="firefly" style="--start-x:29%;--start-y:34%;--move-x:18px;--move-y:22px;--move-x2:-12.6px;--move-y2:-13.2px;--move-x3:8.1px;--move-y3:11px;--duration:17s;--twinkle:8.4s;--delay:-2.6s"></span>
+  <span class="firefly" style="--start-x:42%;--start-y:82%;--move-x:-26px;--move-y:34px;--move-x2:18.2px;--move-y2:-20.4px;--move-x3:-11.700000000000001px;--move-y3:17px;--duration:19s;--twinkle:10.1s;--delay:-3.9000000000000004s"></span>
+  <span class="firefly" style="--start-x:54%;--start-y:12%;--move-x:35px;--move-y:-18px;--move-x2:-24.5px;--move-y2:10.799999999999999px;--move-x3:15.75px;--move-y3:-9px;--duration:21s;--twinkle:11.8s;--delay:-5.2s"></span>
+  <span class="firefly" style="--start-x:66%;--start-y:49%;--move-x:-20px;--move-y:28px;--move-x2:14px;--move-y2:-16.8px;--move-x3:-9px;--move-y3:14px;--duration:23s;--twinkle:5s;--delay:-6.5s"></span>
+  <span class="firefly" style="--start-x:78%;--start-y:76%;--move-x:28px;--move-y:-24px;--move-x2:-19.599999999999998px;--move-y2:14.399999999999999px;--move-x3:12.6px;--move-y3:-12px;--duration:25s;--twinkle:6.7s;--delay:-7.800000000000001s"></span>
+  <span class="firefly" style="--start-x:91%;--start-y:27%;--move-x:-34px;--move-y:16px;--move-x2:23.799999999999997px;--move-y2:-9.6px;--move-x3:-15.3px;--move-y3:8px;--duration:13s;--twinkle:8.4s;--delay:-9.1s"></span>
+  <span class="firefly" style="--start-x:13%;--start-y:91%;--move-x:22px;--move-y:-28px;--move-x2:-15.399999999999999px;--move-y2:16.8px;--move-x3:9.9px;--move-y3:-14px;--duration:15s;--twinkle:10.1s;--delay:-10.4s"></span>
+  <span class="firefly" style="--start-x:36%;--start-y:7%;--move-x:30px;--move-y:22px;--move-x2:-21px;--move-y2:-13.2px;--move-x3:13.5px;--move-y3:11px;--duration:17s;--twinkle:11.8s;--delay:0s"></span>
+  <span class="firefly" style="--start-x:59%;--start-y:58%;--move-x:-28px;--move-y:30px;--move-x2:19.599999999999998px;--move-y2:-18px;--move-x3:-12.6px;--move-y3:15px;--duration:19s;--twinkle:5s;--delay:-1.3s"></span>
+  <span class="firefly" style="--start-x:83%;--start-y:39%;--move-x:16px;--move-y:-20px;--move-x2:-11.2px;--move-y2:12px;--move-x3:7.2px;--move-y3:-10px;--duration:21s;--twinkle:6.7s;--delay:-2.6s"></span>
+  <span class="firefly" style="--start-x:24%;--start-y:71%;--move-x:-18px;--move-y:18px;--move-x2:12.6px;--move-y2:-10.799999999999999px;--move-x3:-8.1px;--move-y3:9px;--duration:23s;--twinkle:8.4s;--delay:-3.9000000000000004s"></span>
+  <span class="firefly" style="--start-x:72%;--start-y:15%;--move-x:32px;--move-y:-26px;--move-x2:-22.4px;--move-y2:15.6px;--move-x3:14.4px;--move-y3:-13px;--duration:25s;--twinkle:10.1s;--delay:-5.2s"></span>
+  <span class="firefly" style="--start-x:96%;--start-y:88%;--move-x:-24px;--move-y:32px;--move-x2:16.799999999999997px;--move-y2:-19.2px;--move-x3:-10.8px;--move-y3:16px;--duration:13s;--twinkle:11.8s;--delay:-6.5s"></span>
+</div>
+</body></html>
