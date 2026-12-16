@@ -1665,17 +1665,10 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 })();
 </script>
 
-<header class="sbc-hero">
-  <div id="sbcTopBanner" aria-hidden="true"><img src="/images/sbc-baby-banner.svg" alt=""></div>
-  <div class="logo" aria-label="Sithu Baby Corner teddy bear mark">🧸💙</div>
-  <h1 class="sbc-brand-title">Sithu Baby Corner</h1>
-  <p class="sbc-welcome-line">Welcome to our Online Product Catalogue</p>
-  <p class="sbc-tagline-line">Tiny Wonders, A World of Childhood</p>
-  <nav class="sbc-language-switch" aria-label="Choose website language">
+<div class="sbc-language-switch" aria-label="Choose website language">
     <a href="/?lang=en" data-lang-link="en">English</a>
     <a href="/?lang=si" data-lang-link="si">සිංහල</a>
-  </nav>
-</header>
+  </div>
 
 <section id="sbc-home-photo-slider" aria-label="Sithu Baby Corner nursery photo slideshow">
   <div class="sbc-home-slide is-active" style="background-image:url('https://drive.google.com/thumbnail?id=1YabUiH4IincGsEYtkIS6nMvdLT0HJpYc&sz=w1600')" role="img" aria-label="Baby nursery with cot and soft furnishings"></div>
@@ -3298,36 +3291,51 @@ renderSelected();
 </div>
 
 <script>
-(function(){
-  const slider=document.getElementById('sbc-home-photo-slider');
-  if(!slider)return;
-  const slides=[...slider.querySelectorAll('.sbc-home-slide')];
-  const dots=[...slider.querySelectorAll('.sbc-home-slide-dot')];
-  if(slides.length!==4||dots.length!==4)return;
-  let current=0,timer=null;
-  function show(n){
+(function () {
+  const slider = document.getElementById('sbc-home-photo-slider');
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('.sbc-home-slide'));
+  const dots = Array.from(slider.querySelectorAll('.sbc-home-slide-dot'));
+  if (!slides.length || slides.length !== dots.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  function show(nextIndex) {
     slides[current].classList.remove('is-active');
     dots[current].classList.remove('is-active');
     dots[current].removeAttribute('aria-current');
-    current=(n+slides.length)%slides.length;
+
+    current = (nextIndex + slides.length) % slides.length;
+
     slides[current].classList.add('is-active');
     dots[current].classList.add('is-active');
-    dots[current].setAttribute('aria-current','true');
+    dots[current].setAttribute('aria-current', 'true');
   }
-  function restart(){
+
+  function restart() {
     window.clearInterval(timer);
-    timer=window.setInterval(()=>show(current+1),4500);
+    timer = window.setInterval(function () {
+      show(current + 1);
+    }, 4500);
   }
-  slider.addEventListener('click',event=>{
-    if(event.target.closest('.sbc-home-slide-dot'))return;
-    show(current+1);
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      show(index);
+      restart();
+    });
+  });
+
+  slider.addEventListener('click', function (event) {
+    if (event.target.closest('.sbc-home-slide-dot')) return;
+    show(current + 1);
     restart();
   });
-  dots.forEach((dot,n)=>dot.addEventListener('click',event=>{
-    event.stopPropagation();
-    show(n);
-    restart();
-  }));
+
   restart();
 })();
 </script>
