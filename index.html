@@ -1151,6 +1151,74 @@
 .sk-store-links a:focus-visible .sbc-wave-letter{animation-duration:1.1s}
 @media(prefers-reduced-motion:reduce){.sk-store-links a .sbc-wave-letter{animation:none!important;transform:none!important}}
 
+
+    /* Automatic pearl-light sweep across catalogue photos.
+       Kept on the image area only; existing card layout and zoom remain unchanged. */
+    .package-cover-frame::after,
+    .category-cover-frame::after,
+    .sbc-product-image-flash::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: -65%;
+      left: -95%;
+      width: 42%;
+      height: 230%;
+      pointer-events: none;
+      transform: rotate(27deg);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,.08) 28%,
+        rgba(255,255,255,.62) 50%,
+        rgba(255,255,255,.12) 72%,
+        transparent 100%
+      );
+      animation: sbcImageLightSweep 5.8s ease-in-out infinite;
+    }
+    .package-cover-frame > img,
+    .category-cover-frame > img {
+      position: relative;
+      z-index: 0;
+    }
+    .package-cover-frame .category-code-badge,
+    .category-cover-frame .category-code-badge {
+      z-index: 2;
+    }
+    .sbc-product-image-flash {
+      position: relative;
+      display: block;
+      width: 88px;
+      height: 88px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--product-photo-bg, #f1f8ff);
+    }
+    .sbc-product-image-flash .individual-product-thumb,
+    .sbc-product-image-flash .individual-product-thumb-placeholder {
+      display: flex;
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    @keyframes sbcImageLightSweep {
+      0%, 58% { left: -95%; opacity: 0; }
+      62% { opacity: .95; }
+      82% { left: 155%; opacity: .75; }
+      83%, 100% { left: 155%; opacity: 0; }
+    }
+    @media (max-width: 520px) {
+      .sbc-product-image-flash { width: 76px; height: 76px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .package-cover-frame::after,
+      .category-cover-frame::after,
+      .sbc-product-image-flash::after { animation: none; display: none; }
+    }
+
 </style>
 
 <style id="sbc-storefrontkit-theme">
@@ -2399,9 +2467,9 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
       const imageUrl = p.image ? escapeHTML(normalizeImageUrl(p.image)) : '';
       const checked = Object.prototype.hasOwnProperty.call(selected, p.code);
       const qty = checked ? Math.max(1, Number(selected[p.code]) || 1) : 1;
-      const imageHTML = imageUrl
+      const imageHTML = `<div class="sbc-image-flash-frame sbc-product-image-flash">${imageUrl
         ? `<img class="individual-product-thumb" src="${imageUrl}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
-        : '<div class="individual-product-thumb-placeholder">🧸</div>';
+        : '<div class="individual-product-thumb-placeholder">🧸</div>'}</div>`;
 
       return `
         <div class="individual-product-row">
