@@ -1953,6 +1953,96 @@ button,.btn,input,textarea,select {
 }
 </style>
 
+
+<style id="sbc-appscript-catalogue-web-skin">
+/* Web-only presentation for catalogue records supplied by the Apps Script API.
+   Data, field names, API requests and Apps Script code remain untouched. */
+#categories .category-card {
+  display:flex!important;
+  flex-direction:column!important;
+  padding:0!important;
+  min-height:0!important;
+  text-align:left!important;
+  color:#29495c!important;
+  background:#fff!important;
+  border:1px solid #eee3e9!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(41,73,92,.065)!important;
+}
+#categories .category-cover-frame {
+  position:relative!important;
+  width:100%!important;
+  overflow:hidden!important;
+  background:#f8f6f8!important;
+}
+#categories .category-square-image {
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  margin:0!important;
+  border-radius:0!important;
+}
+#categories .category-card-body {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  padding:14px 15px 16px!important;
+}
+#categories .category-name-en,
+#categories .category-name-si {
+  display:block!important;
+  margin:0!important;
+  min-height:2.8em!important;
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:clamp(14px,1.15vw,16px)!important;
+  font-weight:750!important;
+  line-height:1.45!important;
+  letter-spacing:-.01em!important;
+  color:#29495c!important;
+  text-align:left!important;
+}
+#categories .category-name-si {
+  font-weight:700!important;
+  letter-spacing:0!important;
+}
+#categories .category-view-button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  padding:8px 13px!important;
+  border-radius:999px!important;
+  background:#29495c!important;
+  color:#fff!important;
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+}
+#categories .category-code-badge {
+  position:absolute!important;
+  top:10px!important;
+  left:10px!important;
+  padding:5px 9px!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.92)!important;
+  color:#29495c!important;
+  font:700 11px "DM Sans",sans-serif!important;
+}
+#categories .category-card:hover .category-view-button {
+  background:#df8ca8!important;
+}
+@media(max-width:600px) {
+  #categories .category-card-body {padding:11px!important;gap:8px!important}
+  #categories .category-name-en,
+  #categories .category-name-si {font-size:13px!important;min-height:2.7em!important}
+  #categories .category-view-button {min-height:34px!important;font-size:11px!important}
+}
+</style>
+
 </head>
 
 <body data-sbc-page="home">
