@@ -1641,7 +1641,7 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     <a href="/" data-i18n="navHome">Home</a>
     <a href="#categoriesPanel" data-i18n="navCategories" onclick="event.preventDefault();showCategoriesMenu();">Categories</a>
     <a href="#packagesPanel" data-i18n="navPackages" onclick="event.preventDefault();showPackagesMenu();">Baby Packages</a>
-    <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();jumpToHomeAllProducts();">Products</a>
+    <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();openAllProducts();">Products</a>
   </div>
   <div class="sk-store-actions">
     <a class="sk-language-link" href="/?lang=en" data-lang-link="en" aria-label="Switch to English">EN</a>
@@ -2394,7 +2394,10 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
   }
 
   function openAllProducts() {
-
+    // Open Products as its own focused catalogue page, matching Categories and Baby Packages.
+    // The focused layout hides the home hero banner while keeping the top navigation visible.
+    document.body.classList.add("sbc-catalog-focus");
+    document.body.classList.remove("sbc-package-browse");
     currentCategoryCode = null;
     currentProductView = 'all';
     currentPackageCode = null;
