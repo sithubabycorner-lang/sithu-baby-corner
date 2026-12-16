@@ -3943,5 +3943,54 @@ dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
 let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
 </script>
 
+
+<style id="sbc-package-overflow-and-heading-alignment">
+/* Keep package detail content inside the viewport at every screen width. */
+#packageDetailPanel,
+#packageDetail,
+#packageDetailPanel .sbc-package-story,
+#packageDetailPanel .package-included-list {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#packageDetailPanel .sbc-package-story {
+  overflow:hidden!important;
+}
+#packageDetailPanel .sbc-package-story p {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  white-space:pre-line!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+#packageDetailPanel .sbc-package-story h3,
+#packageDetailPanel > h3 {
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* Match Choose a Category to the established Special Baby Packages serif style. */
+#categoriesPanel .section-heading h2 {
+  font-family:Georgia,"Palatino Linotype","Book Antiqua",serif!important;
+  font-weight:800!important;
+  font-style:normal!important;
+  letter-spacing:.01em!important;
+  line-height:1.2!important;
+  font-size:clamp(25px,3vw,36px)!important;
+  color:#173e50!important;
+  text-shadow:0 2px 0 #fff,0 5px 16px rgba(23,62,80,.10)!important;
+}
+@media(max-width:600px) {
+  #categoriesPanel .section-heading h2 {
+    font-size:clamp(22px,6vw,29px)!important;
+  }
+}
+</style>
+
 </body>
 </html>
