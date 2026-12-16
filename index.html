@@ -1243,15 +1243,14 @@
     .kicker{font-size:12px;letter-spacing:.6px;font-weight:700;color:#936b89}
     .copy h1{font:700 clamp(30px,4.2vw,48px)/1.08 Georgia,serif;margin:12px 0;color:#574653}
     .copy p{font-size:15px;line-height:1.6;margin:0;color:#6c626a}
-    /* One large hero text panel with a single entrance animation. */
+    /* Refined compact hero panel: the panel stays still while its copy enters from the left. */
     #sbc-home-photo-slider .copy{
-      width:min(620px,calc(100% - 44px));max-width:620px;
-      padding:clamp(24px,3.2vw,40px);
-      border:1px solid rgba(255,255,255,.92);border-radius:24px;
-      background:rgba(255,255,255,.86);
-      box-shadow:0 18px 48px rgba(70,50,65,.18)
+      width:min(520px,calc(100% - 44px));max-width:520px;
+      padding:clamp(22px,2.5vw,30px);
+      border:1px solid rgba(255,255,255,.94);border-radius:22px;
+      background:rgba(255,255,255,.90);backdrop-filter:blur(10px);
+      box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
-    /* Keep the panel fixed; animate only its text from the left inside edge. */
     #sbc-home-photo-slider .copy .kicker,
     #sbc-home-photo-slider .copy h1,
     #sbc-home-photo-slider .copy p{
@@ -1261,24 +1260,24 @@
     #sbc-home-photo-slider .copy h1{animation-delay:.22s}
     #sbc-home-photo-slider .copy p{animation-delay:.36s}
     @keyframes sbc-hero-text-from-left{
-      from{opacity:0;transform:translateX(-28px)}
+      from{opacity:0;transform:translateX(-24px)}
       to{opacity:1;transform:translateX(0)}
     }
     #sbc-home-photo-slider .copy .kicker{
-      display:block;font-size:clamp(13px,1.2vw,15px);letter-spacing:1.2px;
-      font-weight:700;color:#936b89;margin:0 0 14px
+      display:block;font-size:clamp(12px,1.05vw,14px);letter-spacing:1.35px;
+      font-weight:800;color:#936b89;margin:0 0 11px
     }
     #sbc-home-photo-slider .copy h1{
-      font:700 clamp(34px,5vw,58px)/1.08 Georgia,serif;
-      margin:0 0 16px;color:#574653
+      font:700 clamp(30px,4.1vw,48px)/1.1 Georgia,serif;
+      margin:0 0 12px;color:#574653
     }
     #sbc-home-photo-slider .copy p{
-      font-size:clamp(16px,1.6vw,19px);line-height:1.65;
+      font-size:clamp(14px,1.35vw,17px);line-height:1.6;
       margin:0;color:#6c626a
     }
     @media(max-width:600px){
-      #sbc-home-photo-slider .copy{width:calc(100% - 32px);padding:22px;border-radius:18px}
-      #sbc-home-photo-slider .copy h1{font-size:clamp(29px,8vw,39px)}
+      #sbc-home-photo-slider .copy{width:calc(100% - 32px);padding:20px;border-radius:18px}
+      #sbc-home-photo-slider .copy h1{font-size:clamp(27px,7vw,36px)}
     }
     @media(prefers-reduced-motion:reduce){
       #sbc-home-photo-slider .copy .kicker,
@@ -1672,6 +1671,32 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 <body data-sbc-page="home">
 
 <div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
+<style id="sbc-header-drop-animation">
+/* Bring every header control down smoothly from above the hero heading area. */
+.sk-store-brand,
+.sk-store-links a,
+.sk-store-actions > a{
+  opacity:0;
+  animation:sbc-header-drop-in .72s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.sk-store-brand{animation-delay:.04s}
+.sk-store-links a:nth-child(1){animation-delay:.12s}
+.sk-store-links a:nth-child(2){animation-delay:.19s}
+.sk-store-links a:nth-child(3){animation-delay:.26s}
+.sk-store-links a:nth-child(4){animation-delay:.33s}
+.sk-store-actions > a:nth-child(1){animation-delay:.40s}
+.sk-store-actions > a:nth-child(2){animation-delay:.47s}
+.sk-store-actions > a:nth-child(3){animation-delay:.54s}
+@keyframes sbc-header-drop-in{
+  from{opacity:0;transform:translateY(-26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sk-store-brand,.sk-store-links a,.sk-store-actions > a{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
+</style>
 <nav class="sk-store-nav" aria-label="Main navigation">
   <a class="sk-store-brand" href="/" aria-label="Sithu Baby Corner home"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
   <div class="sk-store-links">
