@@ -1671,6 +1671,54 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
 <body data-sbc-page="home">
 
 <div class="sk-announcement" data-i18n="storeAnnouncement">Welcome to Sithu Baby Corner · Baby & Mother Care</div>
+<style id="sbc-catalog-submenu-text-animation">
+/* Gentle text-first entrance whenever a catalogue submenu is opened. */
+.sbc-catalog-enter > h2,
+.sbc-catalog-enter > p,
+.sbc-catalog-enter .section-heading h2,
+.sbc-catalog-enter .section-heading p,
+.sbc-catalog-enter > .page-nav{
+  animation:sbc-submenu-heading-in .58s cubic-bezier(.2,.75,.25,1) both;
+}
+.sbc-catalog-enter > p,
+.sbc-catalog-enter .section-heading p{animation-delay:.10s}
+.sbc-catalog-enter .package-card,
+.sbc-catalog-enter .category-card,
+.sbc-catalog-enter .product{
+  animation:sbc-submenu-card-in .52s ease-out both;
+}
+.sbc-catalog-enter .package-card:nth-child(1),
+.sbc-catalog-enter .category-card:nth-child(1),
+.sbc-catalog-enter .product:nth-child(1){animation-delay:.08s}
+.sbc-catalog-enter .package-card:nth-child(2),
+.sbc-catalog-enter .category-card:nth-child(2),
+.sbc-catalog-enter .product:nth-child(2){animation-delay:.14s}
+.sbc-catalog-enter .package-card:nth-child(3),
+.sbc-catalog-enter .category-card:nth-child(3),
+.sbc-catalog-enter .product:nth-child(3){animation-delay:.20s}
+.sbc-catalog-enter .package-card:nth-child(4),
+.sbc-catalog-enter .category-card:nth-child(4),
+.sbc-catalog-enter .product:nth-child(4){animation-delay:.26s}
+.sbc-catalog-enter .package-card:nth-child(n+5),
+.sbc-catalog-enter .category-card:nth-child(n+5),
+.sbc-catalog-enter .product:nth-child(n+5){animation-delay:.30s}
+@keyframes sbc-submenu-heading-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes sbc-submenu-card-in{
+  from{opacity:0;filter:blur(2px)}
+  to{opacity:1;filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbc-catalog-enter > h2,.sbc-catalog-enter > p,
+  .sbc-catalog-enter .section-heading h2,.sbc-catalog-enter .section-heading p,
+  .sbc-catalog-enter > .page-nav,.sbc-catalog-enter .package-card,
+  .sbc-catalog-enter .category-card,.sbc-catalog-enter .product{
+    animation:none!important;opacity:1!important;filter:none!important;transform:none!important
+  }
+}
+</style>
 <style id="sbc-header-drop-animation">
 /* Bring every header control down smoothly from above the hero heading area. */
 .sk-store-brand,
@@ -2133,7 +2181,12 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
       if (el) el.style.display = id === targetId ? "block" : "none";
     });
     const target = document.getElementById(targetId);
-    if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+    if (target) {
+      target.classList.remove("sbc-catalog-enter");
+      void target.offsetWidth;
+      target.classList.add("sbc-catalog-enter");
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+    }
   }
   function showPackagesMenu() {
     currentPackageCode = null; currentCategoryCode = null;
@@ -2435,6 +2488,10 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
     document.getElementById('packageItemPanel').style.display = 'none';
     document.getElementById('productsPanel').style.display = 'block';
     document.getElementById('productsPageNav').style.display = 'flex';
+    const productsPanel = document.getElementById("productsPanel");
+    productsPanel.classList.remove("sbc-catalog-enter");
+    void productsPanel.offsetWidth;
+    productsPanel.classList.add("sbc-catalog-enter");
 
     moveCheckoutToProducts();
     document.getElementById('currentCategoryTitle').textContent =
