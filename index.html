@@ -3176,6 +3176,18 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
   }
   function translatePage(){
     translateNode(document.body);
+
+    /* Apply the hero slideshow copy explicitly so all three lines switch reliably with the selected language. */
+    const hero=document.querySelector('#sbc-home-photo-slider .copy');
+    if(hero){
+      const kicker=hero.querySelector('.kicker');
+      const heading=hero.querySelector('h1');
+      const description=hero.querySelector('p');
+      if(kicker)kicker.textContent=language==='si'?'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්':'A LITTLE WORLD OF WONDER';
+      if(heading)heading.textContent=language==='si'?'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව':'Comfort for their little beginnings';
+      if(description)description.textContent=language==='si'?'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.':'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.';
+    }
+
     if(language==='si'){
       document.querySelectorAll('.category-name-en').forEach(el=>el.style.display='none');
       document.querySelectorAll('.category-name-si').forEach(el=>el.style.display='block');
