@@ -1735,6 +1735,131 @@ button, .btn, .select-btn, .main-btn { font-weight: 700 !important; }
   .sk-store-brand { font-size: 13px !important; }
 }
 </style>
+<style id="sbc-storefront-text-nav-finish">
+/* Storefront Kit-style finish for catalogue box text and top navigation.
+   Styling only: existing structure, menu order, links and behaviour remain unchanged. */
+
+/* Clear, elegant hierarchy inside category, package and product boxes. */
+.category-name-en,
+.package-title,
+.product-name,
+.individual-product-name,
+.package-included-name,
+.selected-product-name {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.015em;
+  line-height:1.4!important;
+  color:#29495c;
+}
+.category-name-en,.package-title {
+  font-size:clamp(15px,1.25vw,18px)!important;
+}
+.product-name,.individual-product-name,.package-included-name,
+.selected-product-name {
+  font-size:15px!important;
+}
+.category-name-si,
+.package-description,
+.package-item-choice,
+.package-offer-note,
+.selected-product-unit-price {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:13.5px!important;
+  line-height:1.65!important;
+  color:#71818d;
+}
+.category-count,.package-item-included,.package-included-code {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:12px!important;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.package-price,.price,.individual-product-price {
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-weight:800!important;
+  letter-spacing:-.01em;
+}
+
+/* Boutique display font for the main headings inside panels and feature boxes. */
+.panel h2,.section-heading h2,
+#packageDetailPanel h3,.package-item-detail-card h3 {
+  font-family:"Playfair Display","Noto Serif Sinhala",Georgia,serif!important;
+  font-weight:700!important;
+  letter-spacing:-.02em;
+}
+
+/* More legible, balanced top menu without moving or reordering its items. */
+.sk-store-nav {
+  min-height:80px;
+  padding-top:11px;
+  padding-bottom:11px;
+}
+.sk-store-links {
+  gap:clamp(16px,2.1vw,29px)!important;
+}
+.sk-store-links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  padding:8px 3px!important;
+  color:#405969!important;
+  font-family:"DM Sans","Noto Serif Sinhala","Iskoola Pota",sans-serif!important;
+  font-size:clamp(14.5px,1.12vw,16px)!important;
+  font-weight:800!important;
+  letter-spacing:.015em!important;
+  line-height:1.3!important;
+  text-decoration:none;
+  transition:color .2s ease,transform .2s ease;
+}
+.sk-store-links a::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:2px;
+  height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#df8ca8,#a9d9e8);
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .24s ease;
+}
+.sk-store-links a:hover,
+.sk-store-links a:focus-visible {
+  color:#bd6686!important;
+  transform:translateY(-1px);
+}
+.sk-store-links a:hover::after,
+.sk-store-links a:focus-visible::after {
+  transform:scaleX(1);
+}
+.sk-store-actions .sk-language-link {
+  min-width:42px!important;
+  min-height:38px!important;
+  font-size:12px!important;
+  font-weight:800!important;
+}
+.sk-store-actions .sk-cart-link {
+  min-height:42px;
+  font-size:13.5px!important;
+  font-weight:800!important;
+  letter-spacing:.01em;
+}
+@media(max-width:600px) {
+  .sk-store-nav{min-height:0;padding:9px 12px}
+  .sk-store-links{gap:6px 13px!important}
+  .sk-store-links a{min-height:36px;font-size:13.5px!important;padding:6px 1px!important}
+  .category-name-en,.package-title{font-size:15px!important}
+  .product-name,.individual-product-name,.package-included-name,
+  .selected-product-name{font-size:13.5px!important}
+  .category-name-si,.package-description{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sk-store-links a,.sk-store-links a::after{transition:none!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
