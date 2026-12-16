@@ -2041,6 +2041,76 @@ button,.btn,input,textarea,select {
   #categories .category-name-si {font-size:13px!important;min-height:2.7em!important}
   #categories .category-view-button {min-height:34px!important;font-size:11px!important}
 }
+
+<style id="sbc-category-card-text-overflow-fix">
+/* Keep category type/code tags compact and prevent long category names
+   from stretching or overflowing individual cards. */
+#categories .category-card {
+  min-width:0!important;
+  width:100%!important;
+}
+#categories .category-cover-frame {
+  min-width:0!important;
+}
+#categories .category-code-badge {
+  position:absolute!important;
+  top:9px!important;
+  left:9px!important;
+  right:auto!important;
+  display:inline-block!important;
+  width:auto!important;
+  max-width:calc(100% - 18px)!important;
+  min-width:0!important;
+  padding:4px 8px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  border-radius:6px!important;
+  font-family:"DM Sans",Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:.04em!important;
+  box-shadow:0 2px 8px rgba(30,55,70,.12)!important;
+}
+#categories .category-card-body {
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#categories .category-name-en,
+#categories .category-name-si {
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  line-height:1.5!important;
+}
+#categories .category-view-button {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  text-align:center!important;
+}
+@media(max-width:600px) {
+  #categories .category-code-badge {
+    top:7px!important;
+    left:7px!important;
+    max-width:calc(100% - 14px)!important;
+    padding:3px 7px!important;
+    font-size:9px!important;
+  }
+  #categories .category-name-en,
+  #categories .category-name-si {font-size:13px!important}
+}
+</style>
 </style>
 
 </head>
