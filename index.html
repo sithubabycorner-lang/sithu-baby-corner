@@ -3441,8 +3441,8 @@ renderSelected();
     let current=0;
     let timer=null;
     const imageUrl=(slide)=>{
-      const match=(slide.getAttribute('style')||'').match(/url\\((['"]?)(.*?)\\1\\)/i);
-      return match?match[2]:'';
+      const match=(slide.getAttribute('style')||'').match(/url\(["']?(.*?)["']?\)/i);
+      return match?match[1]:'';
     };
     const updatePreview=()=>{
       const nextIndex=(current+1)%slides.length;
