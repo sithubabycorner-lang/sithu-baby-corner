@@ -1243,11 +1243,31 @@
     .kicker{font-size:12px;letter-spacing:.6px;font-weight:700;color:#936b89}
     .copy h1{font:700 clamp(30px,4.2vw,48px)/1.08 Georgia,serif;margin:12px 0;color:#574653}
     .copy p{font-size:15px;line-height:1.6;margin:0;color:#6c626a}
-    /* Keep the slideshow kicker, heading and description in one consistent font family. */
+    /* Each hero line has its own soft text box and split left/right entrance. */
     #sbc-home-photo-slider .copy,
-    #sbc-home-photo-slider .copy .kicker,
-    #sbc-home-photo-slider .copy h1,
-    #sbc-home-photo-slider .copy p{font-family:Georgia,"Times New Roman",serif}
+    #sbc-home-photo-slider .copy .hero-text-box{font-family:Georgia,"Times New Roman",serif}
+    #sbc-home-photo-slider .hero-text-box{
+      display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.22em;
+      width:fit-content;max-width:100%;box-sizing:border-box;
+      padding:9px 13px;margin:0 0 10px;
+      border:1px solid rgba(255,255,255,.92);border-radius:12px;
+      background:rgba(255,255,255,.78);box-shadow:0 5px 18px rgba(70,50,65,.08);
+      overflow:hidden;line-height:1.35
+    }
+    #sbc-home-photo-slider .hero-text-box .text-part{
+      display:inline-block;position:relative;transform:translateX(0);
+      animation-duration:1.15s;animation-timing-function:ease-out;animation-fill-mode:both
+    }
+    #sbc-home-photo-slider .hero-text-box .text-part.left{animation-name:sbc-hero-slide-left}
+    #sbc-home-photo-slider .hero-text-box .text-part.right{animation-name:sbc-hero-slide-right}
+    @keyframes sbc-hero-slide-left{from{opacity:0;transform:translateX(-115%)}to{opacity:1;transform:translateX(0)}}
+    @keyframes sbc-hero-slide-right{from{opacity:0;transform:translateX(115%)}to{opacity:1;transform:translateX(0)}}
+    #sbc-home-photo-slider .copy .kicker{font-size:12px;letter-spacing:.6px;font-weight:700;color:#936b89}
+    #sbc-home-photo-slider .copy h1{font:700 clamp(30px,4.2vw,48px)/1.08 Georgia,serif;margin:0;color:#574653}
+    #sbc-home-photo-slider .copy p{font-size:15px;line-height:1.6;margin:0;color:#6c626a}
+    #sbc-home-photo-slider .hero-title-box{margin-bottom:10px}
+    #sbc-home-photo-slider .hero-description-box{font-size:15px}
+    @media(prefers-reduced-motion:reduce){#sbc-home-photo-slider .hero-text-box .text-part{animation:none;opacity:1;transform:none}}
     .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
     .dot{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.65);box-shadow:0 1px 5px #777;cursor:pointer}
     .dot.active{width:25px;background:#fff}
@@ -1679,7 +1699,11 @@ body.sbc-catalog-focus #packageItemPanel{scroll-margin-top:18px;max-width:1240px
   <div class="slide" style="background-image:url('https://drive.google.com/thumbnail?id=1l-9evUaVTeGNjEr21_SJoV8CWHXVL7l5&sz=w1600')"></div>
   <div class="slide" style="background-image:url('https://drive.google.com/thumbnail?id=1zra1W-uTh-r_5XmLFuCEUjIbDbnKBHDN&sz=w1600')"></div>
   <div class="shade"></div>
-  <div class="copy"><div class="kicker">A LITTLE WORLD OF WONDER</div><h1>Comfort for their little beginnings</h1><p>Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.</p></div>
+  <div class="copy">
+    <div class="hero-text-box kicker" data-hero-copy="kicker"><span class="text-part left">A LITTLE</span><span class="text-part right">WORLD OF WONDER</span></div>
+    <h1 class="hero-text-box hero-title-box" data-hero-copy="heading"><span class="text-part left">Comfort for their</span><span class="text-part right">little beginnings</span></h1>
+    <p class="hero-text-box hero-description-box" data-hero-copy="description"><span class="text-part left">Discover soft nursery essentials, beautiful</span><span class="text-part right">baby bedding and thoughtful little comforts.</span></p>
+  </div>
   <div class="dots">
     <button class="dot active" type="button" aria-label="Show image 1"></button>
     <button class="dot" type="button" aria-label="Show image 2"></button>
@@ -3188,12 +3212,23 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     /* Apply the hero slideshow copy explicitly so all three lines switch reliably with the selected language. */
     const hero=document.querySelector('#sbc-home-photo-slider .copy');
     if(hero){
-      const kicker=hero.querySelector('.kicker');
-      const heading=hero.querySelector('h1');
-      const description=hero.querySelector('p');
-      if(kicker)kicker.textContent=language==='si'?'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්':'A LITTLE WORLD OF WONDER';
-      if(heading)heading.textContent=language==='si'?'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව':'Comfort for their little beginnings';
-      if(description)description.textContent=language==='si'?'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.':'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.';
+      const setSplitText=(element,value)=>{
+        if(!element)return;
+        const words=String(value).trim().split(/\\s+/);
+        const midpoint=Math.ceil(words.length/2);
+        const left=words.slice(0,midpoint).join(' ');
+        const right=words.slice(midpoint).join(' ');
+        element.replaceChildren();
+        const first=document.createElement('span');
+        first.className='text-part left';first.textContent=left;element.appendChild(first);
+        if(right){
+          const second=document.createElement('span');
+          second.className='text-part right';second.textContent=right;element.appendChild(second);
+        }
+      };
+      setSplitText(hero.querySelector('[data-hero-copy="kicker"]'),language==='si'?'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්':'A LITTLE WORLD OF WONDER');
+      setSplitText(hero.querySelector('[data-hero-copy="heading"]'),language==='si'?'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව':'Comfort for their little beginnings');
+      setSplitText(hero.querySelector('[data-hero-copy="description"]'),language==='si'?'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.':'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.');
     }
 
     if(language==='si'){
