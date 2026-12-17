@@ -4168,6 +4168,37 @@ header.sbc-hero h1.sbc-brand-title{
   .sk-store-links a .sbc-wave-letter{animation:none!important;opacity:1!important;transform:none!important}
 }
 
+/* Main menu stays completely still until the visitor interacts with it. */
+.sk-store-links a{
+  animation:none!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.sk-store-links a .sbc-wave-letter{
+  animation:none!important;
+  opacity:1!important;
+  transform:none!important;
+}
+/* Run the two coordinated effects only while the menu is actively touched. */
+.sk-store-links a:active{
+  animation:sbcNavTouchPulse .48s ease-out both!important;
+}
+.sk-store-links a:active .sbc-wave-letter{
+  animation:sbcNavLetterBounce .48s ease both!important;
+  animation-delay:calc(var(--sbc-wave-index)*.035s)!important;
+}
+/* Desktop hover effects are limited to devices that actually support hover. */
+@media(hover:hover) and (pointer:fine){
+  .sk-store-links a:hover .sbc-wave-letter{
+    animation:sbcNavLetterBounce .48s ease both!important;
+    animation-delay:calc(var(--sbc-wave-index)*.035s)!important;
+  }
+  .sk-store-links a:hover{
+    animation:sbcNavTouchPulse .48s ease-out both!important;
+  }
+}
+
+
 .sk-store-actions a{transition:transform .22s ease,box-shadow .22s ease!important}
 .sk-store-actions a:hover{transform:translateY(-2px)!important;box-shadow:0 5px 14px rgba(33,67,83,.12)!important}
 button,.btn,.main-btn,.package-primary,.sbc-product-add-btn{
