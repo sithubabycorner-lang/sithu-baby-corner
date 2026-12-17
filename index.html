@@ -7929,6 +7929,8 @@ let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1
 
 <style id="sbc-package-overflow-and-heading-alignment">
 /* Package layout: keep all detail content inside its container. */
+/* Layout sizing only. Do not force panel display here:
+   navigation JavaScript controls which catalogue panel is visible. */
 #packageItemsBackground,
 #packageItemsBackground > .panel,
 #packageItemsBackground > #packageDetailPanel,
@@ -7936,7 +7938,7 @@ let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1
 #packageDetailPanel #packageDetail,
 #packageDetailPanel .sbc-package-story,
 #packageDetailPanel .package-included-list {
-  display:block!important;width:100%!important;max-width:100%!important;
+  width:100%!important;max-width:100%!important;
   min-width:0!important;box-sizing:border-box!important;
 }
 #packageItemsBackground { overflow-x:clip!important; }
