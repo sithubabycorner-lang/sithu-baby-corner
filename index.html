@@ -4505,5 +4505,25 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
 })();
 </script>
 
+
+<style id="sbc-compact-announcement-bar">
+/* Narrow announcement strip to match the compact fixed navigation. */
+body:has(.sk-store-nav) .sk-announcement{
+  padding:5px 12px!important;
+  min-height:0!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+  letter-spacing:.06em!important;
+  font-weight:700!important;
+}
+@media(max-width:600px){
+  body:has(.sk-store-nav) .sk-announcement{
+    padding:4px 9px!important;
+    font-size:9px!important;
+    letter-spacing:.045em!important;
+  }
+}
+</style>
+
 </body>
 </html>
