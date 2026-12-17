@@ -7985,7 +7985,9 @@ html, body {
 }
 #packageDetailPanel .sbc-package-story {
   margin:22px 0 26px!important;padding:clamp(16px,3vw,30px)!important;
-  overflow:visible!important;
+  overflow:hidden!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
 }
 /* Package detail text wrapping: prevent overflow without breaking words unnecessarily. */
 #packageDetailPanel .sbc-package-story p {
