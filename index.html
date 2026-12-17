@@ -4179,7 +4179,8 @@ header.sbc-hero h1.sbc-brand-title{
   opacity:1!important;
   transform:none!important;
 }
-/* Match the Cart option's gentle lift-and-shadow interaction on every main menu link. */
+/* Match the Cart option's lift-and-shadow animation on every main menu link.
+   Keep the lettering still: only the button/link surface animates. */
 .sk-store-links a{
   transition:transform .22s ease,box-shadow .22s ease!important;
 }
@@ -4188,18 +4189,16 @@ header.sbc-hero h1.sbc-brand-title{
   box-shadow:0 5px 14px rgba(33,67,83,.12)!important;
 }
 .sk-store-links a:active .sbc-wave-letter{
-  animation:sbcNavLetterBounce .48s ease both!important;
-  animation-delay:calc(var(--sbc-wave-index)*.035s)!important;
+  animation:none!important;
 }
-/* Desktop hover uses the exact same lift and shadow as the Cart option. */
+/* Desktop hover uses the same lift and shadow as the Cart option. */
 @media(hover:hover) and (pointer:fine){
   .sk-store-links a:hover{
     transform:translateY(-2px)!important;
     box-shadow:0 5px 14px rgba(33,67,83,.12)!important;
   }
   .sk-store-links a:hover .sbc-wave-letter{
-    animation:sbcNavLetterBounce .48s ease both!important;
-    animation-delay:calc(var(--sbc-wave-index)*.035s)!important;
+    animation:none!important;
   }
 }
 
