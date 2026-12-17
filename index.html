@@ -164,6 +164,31 @@
 
     /* Included package products: same compact card style as the individual-item page,
        but read-only (no checkbox and no quantity editing). */
+    /* Package description section — shown above the included products. */
+    #packageDetailPanel .sbc-package-story {
+      width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+      margin:22px 0 26px; padding:clamp(16px,3vw,30px);
+      background:linear-gradient(135deg,#fbfaf5 0%,#eef5f2 100%);
+      border:1px solid #e0e8e2; border-left:5px solid #287c78; border-radius:5px;
+      box-shadow:0 10px 26px rgba(0,44,62,.065); overflow-wrap:anywhere;
+    }
+    #packageDetailPanel .sbc-package-story-kicker {
+      display:inline-block; color:#287c78; font:700 10px/1.4 Arial,sans-serif;
+      letter-spacing:.16em; text-transform:uppercase; margin-bottom:9px;
+    }
+    #packageDetailPanel .sbc-package-story h3 {
+      margin:0 0 10px; color:#173e50; font:700 clamp(23px,2.7vw,32px)/1.2 Georgia,serif;
+    }
+    #packageDetailPanel .sbc-package-story p {
+      width:100%; max-width:100%; min-width:0; margin:0; color:#536c70;
+      line-height:1.8; font-size:15px; white-space:pre-line; overflow-wrap:anywhere;
+    }
+    #packageDetailPanel .sbc-package-story-meta {
+      display:inline-block; margin-top:16px; padding:7px 12px; background:#fff;
+      border:1px solid #dce8e1; border-radius:3px; color:#287c78; font-size:12px; font-weight:700;
+    }
+    #packageDetailPanel #packageDetail > .package-included-list { margin-top:20px; }
+
     .package-included-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2399,7 +2424,17 @@ body[data-sbc-language="en"] .category-name-si{display:none!important}
         </div>`;
     }).join('');
 
+    const packageDescription = pkg.description || pkg.details || pkg.note || '';
+    const packageDescriptionText = packageDescription
+      ? escapeHTML(packageDescription)
+      : 'A thoughtfully selected collection of baby and mother essentials, brought together in one convenient package. Explore the included items below and choose the complete package or shop items individually. | ළදරුවන් සහ මව්වරුන් සඳහා තෝරාගත් අත්‍යවශ්‍ය භාණ්ඩ එකම පහසු පැකේජයකට එක් කර ඇත. ඇතුළත් භාණ්ඩ පහතින් බලන්න. සම්පූර්ණ පැකේජය හෝ තනි භාණ්ඩ තෝරා ගත හැකිය.';
     document.getElementById('packageDetail').innerHTML = `
+      <section class="sbc-package-story">
+        <span class="sbc-package-story-kicker">DISCOVER THE PACKAGE · පැකේජය ගැන</span>
+        <h3>About This Package | මෙම පැකේජය ගැන</h3>
+        <p>${packageDescriptionText}</p>
+        <div class="sbc-package-story-meta">${(pkg.items || []).length} included product types | භාණ්ඩ වර්ග ${(pkg.items || []).length}ක් ඇතුළත්</div>
+      </section>
       <div class="package-included-list">
         ${itemsHTML}
       </div>`;
