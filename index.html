@@ -3819,6 +3819,19 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
     Array.from(node.childNodes).forEach(translateNode);
   }
   function translatePage(){
+    /* Main navigation is split into animated letter spans before localization.
+       Translate complete labels here, before the page-wide text-node translator runs. */
+    const mainMenuLabels = {
+      navHome: { en: 'Home', si: 'මුල් පිටුව' },
+      navCategories: { en: 'Categories', si: 'කාණ්ඩ' },
+      navPackages: { en: 'Baby Packages', si: 'ළදරු පැකේජ' },
+      navProducts: { en: 'Products', si: 'භාණ්ඩ' }
+    };
+    document.querySelectorAll('.sk-store-links a[data-i18n]').forEach(link => {
+      const labels = mainMenuLabels[link.getAttribute('data-i18n')];
+      if (labels) link.textContent = labels[language];
+    });
+
     translateNode(document.body);
 
     /* Apply the hero slideshow copy explicitly so all three lines switch reliably with the selected language. */
