@@ -1,6 +1,6 @@
 /* Sithu Baby Corner — Famms-inspired storefront skin.
    Adapted from the supplied Famms HTML template; keeps SBC markup and commerce logic. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap');
 :root{--sbc-famms-ink:#002c3e;--sbc-famms-accent:#e58aa6;--sbc-famms-accent-dark:#c96e8c;--sbc-famms-soft:#fff3f6;--sbc-famms-blue:#eef8fc;--sbc-famms-line:#e8e9eb;--sbc-famms-shadow:0 12px 32px rgba(0,44,62,.09)}
 html{scroll-behavior:smooth}
 body{font-family:"DM Sans", "Noto Serif Sinhala", sans-serif!important;color:#243b48!important;background:#fff!important;overflow-x:hidden}
