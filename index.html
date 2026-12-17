@@ -7941,6 +7941,36 @@ let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1
   width:100%!important;max-width:100%!important;
   min-width:0!important;box-sizing:border-box!important;
 }
+/* Constrain the full parent chain to the viewport. This prevents the
+   package story and its paragraph from inheriting an oversized content width. */
+html, body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+.container,
+#packageItemsBackground,
+#packageDetailPanel,
+#packageDetailPanel #packageDetail,
+#packageDetailPanel .sbc-package-story {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#packageDetailPanel .sbc-package-story {
+  overflow: hidden !important;
+}
+#packageDetailPanel .sbc-package-story p {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+}
 #packageItemsBackground { overflow-x:clip!important; }
 #packageItemsBackground *,
 #packageItemsBackground *::before,
