@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Product Details · Sithu Baby Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/famms-sbc.css?v=4">
+<style>
+:root{--detail-ink:#002c3e;--detail-pink:#c96e8c;--detail-line:#e8e9eb;--detail-muted:#75838b;--detail-soft:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#263b45;font-family:Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.store-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(14px,5vw,72px);background:rgba(255,255,255,.97);border-bottom:1px solid var(--detail-line);box-shadow:0 3px 15px rgba(0,44,62,.05);backdrop-filter:blur(12px)}
+.store-top{width:100%;max-width:none;min-height:72px;flex-wrap:nowrap;box-sizing:border-box}
+/* Prevent the shared storefront hero-header rules from stretching this compact product navigation. */
+header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:auto!important;padding:12px clamp(14px,5vw,72px)!important;justify-content:space-between!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--detail-line)!important}
+.store-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);flex:1 1 auto}
+.store-links a{color:#526675;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.store-links a:hover{color:var(--detail-pink)}
+.brand{flex:0 0 auto;display:flex;align-items:center;gap:11px;color:var(--detail-ink);font-size:14px;font-weight:900;letter-spacing:.06em}
+.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#fff0f4;font-size:23px}
+.brand small{display:block;margin-top:3px;color:#87939a;font-size:9px;font-weight:600;letter-spacing:.12em}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.top-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--detail-line);background:#fff;color:var(--detail-ink);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.top-link.primary{background:var(--detail-pink);border-color:var(--detail-pink);color:#fff}
+.cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:5px;padding:0 4px;border-radius:999px;background:#fff;color:var(--detail-ink);font-size:10px}
+.page-wrap{width:min(1170px,calc(100% - 36px));margin:28px auto 70px}
+.breadcrumb{margin:0 0 22px;color:#87939a;font-size:11px;font-weight:600;letter-spacing:.04em}
+.breadcrumb a{color:var(--detail-ink)}
+.product-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);gap:clamp(28px,5vw,66px);align-items:start}
+.gallery{min-width:0}
+.gallery-main{position:relative;display:grid;place-items:center;min-height:440px;aspect-ratio:1/1;background:#f7f8f9;border:1px solid #eff0f1;overflow:hidden}
+.gallery-main img{display:block;width:100%;height:100%;max-height:620px;object-fit:contain;padding:28px}
+.gallery-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:360px;font-size:100px;background:linear-gradient(135deg,#fff4f7,#f1f8fb)}
+.gallery-thumbs{display:flex;gap:11px;flex-wrap:wrap;margin-top:13px}
+.gallery-thumb{width:78px;height:78px;padding:5px;border:1px solid var(--detail-line);background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.gallery-thumb img{width:100%;height:100%;object-fit:contain}
+.gallery-thumb.active,.gallery-thumb:hover{border:2px solid var(--detail-pink);box-shadow:0 3px 12px rgba(201,110,140,.12)}
+.product-info{padding:10px 0}
+.category-label{color:var(--detail-pink);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.product-name{margin:12px 0 10px;color:var(--detail-ink);font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,3.8vw,45px);font-weight:700;line-height:1.13}
+.product-code{color:var(--detail-muted);font-size:11px;letter-spacing:.05em}
+.product-price{margin:23px 0 17px;color:var(--detail-pink);font-size:29px;font-weight:900}
+.availability{display:flex;align-items:center;gap:9px;padding:13px 0;border-top:1px solid var(--detail-line);border-bottom:1px solid var(--detail-line);color:#62747d;font-size:12px;line-height:1.7}
+.availability-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#55a77c}
+.purchase-row{display:flex;align-items:center;gap:13px;margin-top:23px}
+.qty-label{font-size:11px;font-weight:800;color:var(--detail-ink);text-transform:uppercase;letter-spacing:.06em}
+.stepper{display:flex;align-items:center;height:44px;border:1px solid var(--detail-line)}
+.stepper button{width:40px;height:42px;border:0;background:#fff;color:var(--detail-ink);font-size:20px;cursor:pointer}
+.stepper input{width:48px;height:42px;border:0;text-align:center;font:700 14px Montserrat,Arial,sans-serif;color:var(--detail-ink);outline:none}
+.add-cart{width:100%;min-height:50px;margin-top:18px;border:0;background:var(--detail-pink);color:#fff;font:800 12px Montserrat,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.add-cart:hover{background:var(--detail-ink)}
+.message{min-height:20px;margin-top:10px;color:#27734f;font-size:12px}
+.detail-tabs{margin-top:54px;border-top:1px solid var(--detail-line)}
+.tab-buttons{display:flex;gap:28px;border-bottom:1px solid var(--detail-line)}
+.tab-button{position:relative;padding:18px 2px;border:0;background:transparent;color:#89949a;font:800 11px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.tab-button[aria-selected=true]{color:var(--detail-ink)}
+.tab-button[aria-selected=true]:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:var(--detail-pink);content:""}
+.tab-panel{padding:25px 2px 10px}
+.tab-panel h2{margin:0 0 13px;color:var(--detail-ink);font:700 25px 'Playfair Display',Georgia,serif}
+.description-text{color:#65757d;font-size:13px;line-height:1.9;white-space:pre-line}
+.description-empty{color:#8a969c;font-size:13px;line-height:1.8}
+.features-list{display:grid;gap:8px;margin:16px 0 0;padding-left:18px;color:#65757d;font-size:12px;line-height:1.7}
+.info-table{width:100%;border-collapse:collapse;font-size:12px}
+.info-table tr{border-bottom:1px solid #edf0f1}
+.info-table th,.info-table td{padding:13px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.info-table th{width:34%;color:var(--detail-ink);font-weight:800}
+.info-table td{color:#667780;overflow-wrap:anywhere}
+.loading-state,.error-state{padding:24px;border:1px solid var(--detail-line);color:#65757d;font-size:13px;line-height:1.7}
+.site-footer{padding:25px 15px;background:var(--detail-ink);color:#fff;text-align:center;font-size:11px;letter-spacing:.04em}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ header.store-top{padding-left:18px!important;padding-right:18px!important}
+ .store-links{gap:10px}
+ .store-links a{font-size:9px}
+ .top-actions{gap:6px}
+
+ .product-layout{grid-template-columns:1fr;gap:24px}
+ .gallery-main{min-height:0}
+ .gallery-main img{max-height:70vw;padding:18px}
+ .product-info{padding:0 2px}
+ .detail-tabs{margin-top:38px}
+}
+@media(max-width:560px){
+ header.store-top{flex-direction:column;align-items:stretch;width:100%;gap:10px}
+ .store-links{width:100%;justify-content:space-between;gap:5px;order:3}
+ .store-links a{font-size:9px;white-space:nowrap}
+ .brand{width:100%}
+ .top-actions{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .top-link{min-width:0;white-space:nowrap}
+
+ .store-top{flex-wrap:wrap;gap:8px;padding:9px 12px}
+ .brand{font-size:11px}.brand-mark{width:35px;height:35px;font-size:19px}
+ .brand small{font-size:8px}
+ .top-actions{gap:5px}
+ .top-link{min-height:32px;padding:6px 8px;font-size:9px}
+ .page-wrap{width:calc(100% - 24px);margin:18px auto 45px}
+ .breadcrumb{margin-bottom:14px}
+ .gallery-main{aspect-ratio:1/1}
+ .gallery-thumbs{gap:8px}
+ .gallery-thumb{width:64px;height:64px}
+ .product-name{font-size:30px}
+ .product-price{font-size:25px}
+ .tab-buttons{gap:18px}
+ .tab-button{font-size:9px}
+ .tab-panel{padding-top:20px}
+ .tab-panel h2{font-size:22px}
+ .info-table th,.info-table td{padding:10px 7px;font-size:11px}
+}
+
+/* Product-detail photo carousel only: isolated from all other storefront screens. */
+.gallery-main.sbc-photo-slider{
+ position:relative;display:grid;place-items:center;overflow:hidden;
+ min-height:440px;aspect-ratio:1/1;padding:0;
+ background:linear-gradient(145deg,#fbf8f9,#f1f6f8);
+ border:1px solid #edf0f1;border-radius:5px;
+}
+.gallery-main.sbc-photo-slider .gallery-slide-image{
+ display:block;width:100%;height:100%;max-height:620px;min-height:0;
+ padding:28px;object-fit:contain;transition:opacity .22s ease;
+}
+.gallery-main.sbc-photo-slider .gallery-slide-image.image-failed{display:none}
+.gallery-main.sbc-photo-slider .gallery-placeholder{position:absolute;inset:0;min-height:0}
+.gallery-main.sbc-photo-slider .gallery-arrow{
+ position:absolute;top:50%;z-index:2;display:grid;place-items:center;
+ width:42px;height:42px;padding:0;transform:translateY(-50%);
+ border:1px solid rgba(0,44,62,.08);border-radius:50%;
+ background:rgba(255,255,255,.9);color:#002c3e;
+ box-shadow:0 3px 14px rgba(0,44,62,.12);
+ font:400 30px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,opacity .2s;
+}
+.gallery-main.sbc-photo-slider .gallery-arrow:hover{background:#c96e8c;color:#fff}
+.gallery-main.sbc-photo-slider .gallery-prev{left:16px}
+.gallery-main.sbc-photo-slider .gallery-next{right:16px}
+.gallery-main.sbc-photo-slider .gallery-dots{
+ position:absolute;z-index:2;left:0;right:0;bottom:15px;
+ display:flex;justify-content:center;align-items:center;gap:9px;padding:8px 12px;
+}
+.gallery-main.sbc-photo-slider .gallery-dot{
+ width:9px;height:9px;padding:0;border:0;border-radius:99px;
+ background:#b9c1c5;cursor:pointer;transition:width .2s,background .2s;
+}
+.gallery-main.sbc-photo-slider .gallery-dot.active{width:23px;background:#c96e8c}
+.gallery-main.sbc-photo-slider .gallery-arrow:focus-visible,
+.gallery-main.sbc-photo-slider .gallery-dot:focus-visible{outline:3px solid #29495c;outline-offset:3px}
+@media(max-width:800px){
+ .gallery-main.sbc-photo-slider{min-height:0}
+ .gallery-main.sbc-photo-slider .gallery-slide-image{max-height:70vw;padding:18px}
+}
+@media(max-width:560px){
+ .gallery-main.sbc-photo-slider{aspect-ratio:1/1;border-radius:3px}
+ .gallery-main.sbc-photo-slider .gallery-slide-image{padding:16px}
+ .gallery-main.sbc-photo-slider .gallery-arrow{width:36px;height:36px;font-size:26px}
+ .gallery-main.sbc-photo-slider .gallery-prev{left:10px}
+ .gallery-main.sbc-photo-slider .gallery-next{right:10px}
+ .gallery-main.sbc-photo-slider .gallery-dots{bottom:9px;gap:7px}
+}
+
+</style>
+
+<style id="sbc-unified-header">
+.sk-announcement{background:#29495c;color:#fff;text-align:center;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.35px}
+.sk-store-nav{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;padding:10px clamp(14px,4vw,54px);background:rgba(255,255,255,.96);border-bottom:1px solid #eee5e9;box-shadow:0 5px 22px rgba(39,61,78,.06);backdrop-filter:blur(14px)}
+.sk-store-brand{display:flex;align-items:center;gap:10px;color:#29495c;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.7px;white-space:nowrap}
+.sk-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fde5ed,#e2f4fb);font-size:25px}
+.sk-store-brand small{display:block;margin-top:3px;color:#9a7186;font-size:10px;font-weight:700;letter-spacing:.2px}
+.sk-store-links,.sk-store-actions{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px)}
+.sk-store-links a{color:#526675;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.sk-store-links a:hover{color:#29495c}
+.sk-language-link,.sk-cart-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #e8dfe5;border-radius:999px;text-decoration:none;color:#38586b;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.sk-cart-link{background:#df8ca8;color:#fff;border-color:#df8ca8;padding-inline:16px}
+.sk-cart-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:999px;background:#fff;color:#29495c;font-size:10px}
+@media(max-width:760px){.sk-store-nav{min-height:64px;gap:8px;padding:8px 12px;flex-wrap:wrap}.sk-store-brand{font-size:11px;gap:7px}.sk-brand-mark{width:34px;height:34px;font-size:20px;border-radius:11px}.sk-store-brand small{font-size:9px}.sk-store-links{order:3;width:100%;justify-content:center;padding:4px 0 2px;border-top:1px solid #f2e9ed;gap:14px}.sk-store-links a{font-size:11px}.sk-store-actions{margin-left:auto;gap:5px}.sk-language-link,.sk-cart-link{min-height:32px;padding:6px 9px;font-size:11px}}
+@media(max-width:420px){.sk-store-brand{font-size:10px}.sk-store-brand small{font-size:8px}.sk-store-links{gap:9px}.sk-store-links a{font-size:10px}}
+</style>
+
+
+</head>
+<body>
+
+<div class="sk-announcement">Welcome to Sithu Baby Corner · Baby &amp; Mother Care</div>
+<nav class="sk-store-nav" aria-label="Main navigation">
+ <a class="sk-store-brand" id="homeLink" href="/"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
+ <div class="sk-store-links">
+  <a id="navHome" href="/">Home</a><a id="navCategories" href="/#categoriesPanel">Categories</a><a id="navPackages" href="/#packagesPanel">Baby Packages</a><a id="navProducts" href="/#productsPanel">Products</a>
+ </div>
+ <div class="sk-store-actions">
+  <a class="sk-language-link" id="langEn" href="#">EN</a><a class="sk-language-link" id="langSi" href="#">සිං</a>
+  <a class="sk-cart-link" id="cartLink" href="/cart.html">🛒 <span>My Cart</span> <span class="sk-cart-count" id="cartCount">0</span></a>
+ </div>
+</nav>
+<main class="page-wrap">
+ <p class="breadcrumb"><a id="crumbHome" href="/">Home</a> / <span id="crumbProduct">Product Details</span></p>
+ <div id="status" class="loading-state">Loading product details…</div>
+ <div id="productContent" hidden>
+  <section class="product-layout" aria-label="Product details">
+   <div class="gallery">
+    <div class="gallery-main sbc-photo-slider" id="photo" aria-label="Product photo preview">
+     <div class="gallery-placeholder">🧸</div>
+     <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+     <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+     <div class="gallery-dots" id="galleryDots" aria-label="Choose product photo"></div>
+    </div>
+   </div>
+   <div class="product-info">
+    <div class="category-label" id="category"></div>
+    <h1 class="product-name" id="name"></h1>
+    <div class="product-code" id="code"></div>
+    <div class="product-price" id="price"></div>
+    <div class="availability"><span class="availability-dot"></span><span id="availabilityText"></span></div>
+    <div class="purchase-row"><span class="qty-label" id="quantityLabel">Quantity</span><div class="stepper"><button type="button" id="minus" aria-label="Decrease quantity">−</button><input id="qty" type="number" min="1" max="1000" value="1" inputmode="numeric"><button type="button" id="plus" aria-label="Increase quantity">+</button></div></div>
+    <button class="add-cart" id="add"><span id="addLabel">Add to Cart</span></button>
+    <div class="message" id="message" aria-live="polite"></div>
+   </div>
+  </section>
+  <section class="detail-tabs" aria-label="More product information">
+   <div class="tab-buttons" role="tablist">
+    <button class="tab-button" id="descriptionTab" role="tab" aria-selected="true" aria-controls="descriptionPanel">Description</button>
+    <button class="tab-button" id="informationTab" role="tab" aria-selected="false" aria-controls="informationPanel">Additional Information</button>
+   </div>
+   <div class="tab-panel" id="descriptionPanel" role="tabpanel" aria-labelledby="descriptionTab">
+    <h2 id="descriptionHeading">Product Description</h2>
+    <div class="description-text" id="descriptionText"></div>
+    <ul class="features-list" id="featuresList" hidden></ul>
+   </div>
+   <div class="tab-panel" id="informationPanel" role="tabpanel" aria-labelledby="informationTab" hidden>
+    <h2 id="informationHeading">Product Information</h2>
+    <table class="info-table"><tbody id="informationRows"></tbody></table>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="site-footer">SITHU BABY CORNER · Tiny Wonders, A World of Childhood</footer>
+<script src="/storefront-cart.js"></script>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const lang=params.get('lang')==='si'?'si':'en';
+ const code=params.get('code')||'';
+ const t=(en,si)=>lang==='si'?si:en;
+ document.documentElement.lang=lang;
+ const home='/?lang='+lang+'&restoreView=1';
+ document.getElementById('navHome').href=home;
+ document.getElementById('navCategories').href=home+'#categoriesPanel';
+ document.getElementById('navPackages').href=home+'#packagesPanel';
+ document.getElementById('navProducts').href=home+'#productsPanel';
+ document.getElementById('navHome').textContent=t('Home','මුල් පිටුව');
+ document.getElementById('navCategories').textContent=t('Categories','කාණ්ඩ');
+ document.getElementById('navPackages').textContent=t('Baby Packages','ළදරු පැකේජ');
+ document.getElementById('navProducts').textContent=t('Products','නිෂ්පාදන');
+ ['homeLink','crumbHome'].forEach(id=>document.getElementById(id).href=home);
+ document.getElementById('cartLink').href='/cart.html?lang='+lang;
+ document.getElementById('langEn').href='/product.html?code='+encodeURIComponent(code)+'&lang=en';
+ document.getElementById('langSi').href='/product.html?code='+encodeURIComponent(code)+'&lang=si';
+ const money=v=>'Rs. '+Number(v||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const ignored=new Set(['image','images','imageurl','imageurls','gallery','additionalimages','photo','photos','code','name','price','category','description','longdescription','productdescription','details','features','status','active','createdat','updatedat','timestamp','id']);
+ let product=null, gallery=[];
+ function updateCount(){document.getElementById('cartCount').textContent=window.SBCStorefrontCart.count();}
+ function quantity(){const n=Number(document.getElementById('qty').value);return Math.max(1,Math.min(1000,Number.isInteger(n)?n:1));}
+ function imageUrl(value){
+  if(!value)return '';
+  let raw=String(value).trim();
+  try{
+   const u=new URL(raw,location.origin);
+   if(u.protocol!=='http:'&&u.protocol!=='https:')return '';
+   if(u.hostname==='drive.google.com'||u.hostname==='www.drive.google.com'){
+    const match=u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const id=(match&&match[1])||u.searchParams.get('id');
+    if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1200';
+   }
+   return u.href;
+  }catch(_){return '';}
+ }
+ function collectImages(p){
+  const values=[];
+  const add=v=>{if(Array.isArray(v))v.forEach(add);else if(typeof v==='string'&&v.trim())values.push(v.trim());else if(v&&typeof v==='object'){['url','src','image','imageUrl'].forEach(k=>{if(v[k])add(v[k]);});}};
+  ['image','image2','image3','image4','image5','image6','images','gallery','additionalImages','imageUrls','photos'].forEach(k=>add(p[k]));
+  const out=[],seen=new Set();
+  values.forEach(v=>{const url=imageUrl(v);if(url&&!seen.has(url)){seen.add(url);out.push(url);}});
+  return out;
+ }
+ let activePhoto=0;
+ function setMainImage(index){
+  const photo=document.getElementById('photo');
+  if(!gallery.length){photo.querySelectorAll('img').forEach(img=>img.remove());photo.querySelectorAll('.gallery-placeholder').forEach(el=>el.hidden=false);photo.querySelectorAll('.gallery-arrow,.gallery-dots').forEach(el=>el.hidden=true);return;}
+  activePhoto=(index+gallery.length)%gallery.length;
+  photo.querySelectorAll('.gallery-placeholder').forEach(el=>el.hidden=true);
+  let img=photo.querySelector('.gallery-slide-image');
+  if(!img){img=document.createElement('img');img.className='gallery-slide-image';img.alt=String(product.name||'Product');img.addEventListener('error',()=>{img.classList.add('image-failed');photo.querySelectorAll('.gallery-placeholder').forEach(el=>el.hidden=false);});img.addEventListener('load',()=>{img.classList.remove('image-failed');photo.querySelectorAll('.gallery-placeholder').forEach(el=>el.hidden=true);});photo.insertBefore(img,photo.querySelector('.gallery-arrow'));}
+  img.classList.remove('image-failed');img.src=gallery[activePhoto];img.alt=String(product.name||'Product')+' · '+(activePhoto+1);
+  photo.querySelectorAll('.gallery-dot').forEach((dot,i)=>{dot.classList.toggle('active',i===activePhoto);dot.setAttribute('aria-current',i===activePhoto?'true':'false');});
+  photo.querySelectorAll('.gallery-arrow').forEach(el=>el.hidden=gallery.length<2);
+  const dots=photo.querySelector('.gallery-dots');if(dots)dots.hidden=gallery.length<2;
+ }
+ function renderGallery(){
+  const photo=document.getElementById('photo'),dots=document.getElementById('galleryDots');
+  dots.replaceChildren();
+  gallery.forEach((url,index)=>{
+   const dot=document.createElement('button');dot.type='button';dot.className='gallery-dot';dot.setAttribute('aria-label',t('Show photo ','පින්තූරය පෙන්වන්න ')+(index+1));
+   dot.addEventListener('click',()=>setMainImage(index));dots.appendChild(dot);
+  });
+  document.getElementById('galleryPrev').onclick=()=>setMainImage(activePhoto-1);
+  document.getElementById('galleryNext').onclick=()=>setMainImage(activePhoto+1);
+  let touchStartX=0;
+  photo.ontouchstart=e=>{touchStartX=e.changedTouches[0].clientX;};
+  photo.ontouchend=e=>{const delta=e.changedTouches[0].clientX-touchStartX;if(Math.abs(delta)>45&&gallery.length>1)setMainImage(activePhoto+(delta<0?1:-1));};
+  setMainImage(0);
+ }
+ function textValue(value){
+  if(value===null||value===undefined)return '';
+  if(Array.isArray(value))return value.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).filter(Boolean).join('\n');
+  if(typeof value==='object')return Object.entries(value).map(([k,v])=>k+': '+String(v)).join('\n');
+  return String(value).trim();
+ }
+ function firstValue(obj,keys){for(const key of keys){const value=textValue(obj[key]);if(value)return value;}return '';}
+ function renderDescription(p){
+  const description=firstValue(p,['description','longDescription','productDescription','details','productDetails']);
+  const target=document.getElementById('descriptionText');
+  target.textContent=description||t('A detailed product description has not been added yet. Please contact us if you need more information about this item.','මෙම භාණ්ඩය සඳහා සවිස්තරාත්මක විස්තරයක් තවම ඇතුළත් කර නොමැත. වැඩි විස්තර සඳහා කරුණාකර අප හා සම්බන්ධ වන්න.');
+  const featureValue=p.features||p.highlights||p.benefits;
+  const features=Array.isArray(featureValue)?featureValue.map(textValue).filter(Boolean):[];
+  const list=document.getElementById('featuresList');list.replaceChildren();
+  features.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.appendChild(li);});
+  list.hidden=!features.length;
+ }
+ function labelFor(key){
+  return key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+ }
+ function renderInformation(p){
+  const rows=document.getElementById('informationRows');rows.replaceChildren();
+  const preferred=['brand','manufacturer','model','size','colour','color','material','age','ageRange','weight','dimensions','barcode','sku','unit','packSize','countryOfOrigin','warranty','careInstructions','ingredients','gender','availability','stock'];
+  const keys=Object.keys(p),ordered=[...preferred.filter(k=>keys.includes(k)),...keys.filter(k=>!preferred.includes(k))];
+  ordered.forEach(key=>{
+   if(ignored.has(key.toLowerCase())||/^(image|photo)\d+$/i.test(key))return;
+   const value=textValue(p[key]);
+   if(!value||typeof p[key]==='object'&& !Array.isArray(p[key]))return;
+   if(['features','highlights','benefits'].includes(key.toLowerCase()))return;
+   const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+   th.textContent=labelFor(key);td.textContent=value;tr.append(th,td);rows.appendChild(tr);
+  });
+  if(!rows.children.length){
+   const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=2;td.textContent=t('Additional product information has not been provided.','අමතර භාණ්ඩ තොරතුරු තවම ලබා දී නොමැත.');tr.appendChild(td);rows.appendChild(tr);
+  }
+ }
+ function selectTab(which){
+  const desc=which==='description';
+  document.getElementById('descriptionTab').setAttribute('aria-selected',String(desc));
+  document.getElementById('informationTab').setAttribute('aria-selected',String(!desc));
+  document.getElementById('descriptionPanel').hidden=!desc;
+  document.getElementById('informationPanel').hidden=desc;
+ }
+ document.getElementById('descriptionTab').addEventListener('click',()=>selectTab('description'));
+ document.getElementById('informationTab').addEventListener('click',()=>selectTab('information'));
+ async function start(){
+  updateCount();
+  if(!code){document.getElementById('status').textContent=t('Product code was not provided.','භාණ්ඩ කේතය ලබා දී නොමැත.');return;}
+  try{
+   // Load catalogue and category labels together; category lookup must not delay product details.
+   const [productsResponse,categoriesResponse]=await Promise.all([
+    fetch('/api/products',{cache:'no-store'}),
+    fetch('/api/categories',{cache:'no-store'}).catch(()=>null)
+   ]);
+   const result=await productsResponse.json();
+   if(!productsResponse.ok||!result||result.success!==true)throw new Error(result?.error||'Unable to load products.');
+   const products=Array.isArray(result.data)?result.data:[];
+   product=products.find(p=>String(p.code)===code);
+   if(!product)throw new Error(t('This product is unavailable.','මෙම භාණ්ඩය දැනට ලබා ගත නොහැක.'));
+   let cats=[];
+   if(categoriesResponse&&categoriesResponse.ok){
+    const catsResult=await categoriesResponse.json().catch(()=>null);
+    cats=catsResult&&catsResult.success&&Array.isArray(catsResult.data)?catsResult.data:[];
+   }
+   const cat=cats.find(c=>String(c.code)===String(product.category));
+   const name=String(product.name||product.code||'');
+   document.title=name+' · Sithu Baby Corner';
+   document.getElementById('crumbProduct').textContent=name;
+   document.getElementById('name').textContent=name;
+   document.getElementById('code').textContent=t('Product Code: ','භාණ්ඩ කේතය: ')+String(product.code||'');
+   document.getElementById('category').textContent=cat?(lang==='si'?(cat.nameSinhala||cat.nameEnglish||cat.name||''):(cat.nameEnglish||cat.name||'')):(product.category||'');
+   document.getElementById('price').textContent=money(product.price);
+   document.getElementById('availabilityText').textContent=t('Available for order. Final availability is confirmed when your order is reviewed.','ඇණවුම සඳහා තෝරාගත හැක. අවසන් ලබාගත හැකි බව ඇණවුම පරීක්ෂා කිරීමේදී තහවුරු කරනු ලැබේ.');
+   document.getElementById('quantityLabel').textContent=t('Quantity','ප්‍රමාණය');
+   document.getElementById('addLabel').textContent=t('Add to Cart','කරත්තයට එක් කරන්න');
+   document.getElementById('descriptionHeading').textContent=t('Product Description','භාණ්ඩ විස්තරය');
+   document.getElementById('informationHeading').textContent=t('Product Information','භාණ්ඩ තොරතුරු');
+   document.getElementById('descriptionTab').textContent=t('Description','විස්තරය');
+   document.getElementById('informationTab').textContent=t('Additional Information','අමතර තොරතුරු');
+   gallery=collectImages(product);
+   renderGallery();
+   renderDescription(product);
+   renderInformation(product);
+   document.getElementById('status').hidden=true;
+   document.getElementById('productContent').hidden=false;
+  }catch(error){document.getElementById('status').textContent=error.message||String(error);document.getElementById('status').className='error-state';}
+ }
+ document.getElementById('minus').onclick=()=>{document.getElementById('qty').value=Math.max(1,quantity()-1);};
+ document.getElementById('plus').onclick=()=>{document.getElementById('qty').value=Math.min(1000,quantity()+1);};
+ document.getElementById('qty').addEventListener('change',()=>{document.getElementById('qty').value=quantity();});
+ document.getElementById('add').onclick=()=>{
+  if(!product)return;
+  window.SBCStorefrontCart.set(product.code,quantity());updateCount();
+  document.getElementById('message').textContent=t('Added to your cart.','ඔබගේ කරත්තයට එක් කරන ලදී.');
+  document.getElementById('add').textContent=t('Added ✓ · View Cart','එක් කළා ✓ · කරත්තය බලන්න');
+  document.getElementById('add').onclick=()=>location.href='/cart.html?lang='+lang;
+ };
+ start();
+})();
+</script>
+
+<div class="sbc-shooting-stars" aria-hidden="true">
+  <span class="sbc-shooting-star" style="--star-top:8%;--star-left:-18%;--star-delay:0s"></span>
+  <span class="sbc-shooting-star" style="--star-top:17%;--star-left:-12%;--star-delay:-1.73s"></span>
+  <span class="sbc-shooting-star" style="--star-top:26%;--star-left:-25%;--star-delay:-3.46s"></span>
+  <span class="sbc-shooting-star" style="--star-top:35%;--star-left:-8%;--star-delay:-5.19s"></span>
+  <span class="sbc-shooting-star" style="--star-top:44%;--star-left:-20%;--star-delay:-6.92s"></span>
+  <span class="sbc-shooting-star" style="--star-top:53%;--star-left:-14%;--star-delay:-8.65s"></span>
+  <span class="sbc-shooting-star" style="--star-top:62%;--star-left:-28%;--star-delay:-10.38s"></span>
+  <span class="sbc-shooting-star" style="--star-top:71%;--star-left:-10%;--star-delay:-12.11s"></span>
+  <span class="sbc-shooting-star" style="--star-top:80%;--star-left:-22%;--star-delay:-13.84s"></span>
+  <span class="sbc-shooting-star" style="--star-top:89%;--star-left:-16%;--star-delay:-15.57s"></span>
+  <span class="sbc-shooting-star" style="--star-top:13%;--star-left:8%;--star-delay:-17.3s"></span>
+  <span class="sbc-shooting-star" style="--star-top:31%;--star-left:18%;--star-delay:-19.03s"></span>
+  <span class="sbc-shooting-star" style="--star-top:49%;--star-left:28%;--star-delay:-20.76s"></span>
+  <span class="sbc-shooting-star" style="--star-top:67%;--star-left:38%;--star-delay:-22.49s"></span>
+  <span class="sbc-shooting-star" style="--star-top:85%;--star-left:48%;--star-delay:-24.22s"></span>
+  <span class="sbc-shooting-star" style="--star-top:5%;--star-left:58%;--star-delay:-25.95s"></span>
+  <span class="sbc-shooting-star" style="--star-top:23%;--star-left:68%;--star-delay:-27.68s"></span>
+  <span class="sbc-shooting-star" style="--star-top:41%;--star-left:78%;--star-delay:-0.41s"></span>
+  <span class="sbc-shooting-star" style="--star-top:59%;--star-left:88%;--star-delay:-2.14s"></span>
+  <span class="sbc-shooting-star" style="--star-top:77%;--star-left:98%;--star-delay:-3.87s"></span>
+</div>
+
+<div class="sbc-fireflies" aria-hidden="true">
+  <span class="firefly" style="--start-x:7%;--start-y:18%;--move-x:-32px;--move-y:26px;--move-x2:22.4px;--move-y2:-15.6px;--move-x3:-14.4px;--move-y3:13px;--duration:13s;--twinkle:5s;--delay:0s"></span>
+  <span class="firefly" style="--start-x:18%;--start-y:63%;--move-x:24px;--move-y:-30px;--move-x2:-16.799999999999997px;--move-y2:18px;--move-x3:10.8px;--move-y3:-15px;--duration:15s;--twinkle:6.7s;--delay:-1.3s"></span>
+  <span class="firefly" style="--start-x:29%;--start-y:34%;--move-x:18px;--move-y:22px;--move-x2:-12.6px;--move-y2:-13.2px;--move-x3:8.1px;--move-y3:11px;--duration:17s;--twinkle:8.4s;--delay:-2.6s"></span>
+  <span class="firefly" style="--start-x:42%;--start-y:82%;--move-x:-26px;--move-y:34px;--move-x2:18.2px;--move-y2:-20.4px;--move-x3:-11.700000000000001px;--move-y3:17px;--duration:19s;--twinkle:10.1s;--delay:-3.9000000000000004s"></span>
+  <span class="firefly" style="--start-x:54%;--start-y:12%;--move-x:35px;--move-y:-18px;--move-x2:-24.5px;--move-y2:10.799999999999999px;--move-x3:15.75px;--move-y3:-9px;--duration:21s;--twinkle:11.8s;--delay:-5.2s"></span>
+  <span class="firefly" style="--start-x:66%;--start-y:49%;--move-x:-20px;--move-y:28px;--move-x2:14px;--move-y2:-16.8px;--move-x3:-9px;--move-y3:14px;--duration:23s;--twinkle:5s;--delay:-6.5s"></span>
+  <span class="firefly" style="--start-x:78%;--start-y:76%;--move-x:28px;--move-y:-24px;--move-x2:-19.599999999999998px;--move-y2:14.399999999999999px;--move-x3:12.6px;--move-y3:-12px;--duration:25s;--twinkle:6.7s;--delay:-7.800000000000001s"></span>
+  <span class="firefly" style="--start-x:91%;--start-y:27%;--move-x:-34px;--move-y:16px;--move-x2:23.799999999999997px;--move-y2:-9.6px;--move-x3:-15.3px;--move-y3:8px;--duration:13s;--twinkle:8.4s;--delay:-9.1s"></span>
+  <span class="firefly" style="--start-x:13%;--start-y:91%;--move-x:22px;--move-y:-28px;--move-x2:-15.399999999999999px;--move-y2:16.8px;--move-x3:9.9px;--move-y3:-14px;--duration:15s;--twinkle:10.1s;--delay:-10.4s"></span>
+  <span class="firefly" style="--start-x:36%;--start-y:7%;--move-x:30px;--move-y:22px;--move-x2:-21px;--move-y2:-13.2px;--move-x3:13.5px;--move-y3:11px;--duration:17s;--twinkle:11.8s;--delay:0s"></span>
+  <span class="firefly" style="--start-x:59%;--start-y:58%;--move-x:-28px;--move-y:30px;--move-x2:19.599999999999998px;--move-y2:-18px;--move-x3:-12.6px;--move-y3:15px;--duration:19s;--twinkle:5s;--delay:-1.3s"></span>
+  <span class="firefly" style="--start-x:83%;--start-y:39%;--move-x:16px;--move-y:-20px;--move-x2:-11.2px;--move-y2:12px;--move-x3:7.2px;--move-y3:-10px;--duration:21s;--twinkle:6.7s;--delay:-2.6s"></span>
+  <span class="firefly" style="--start-x:24%;--start-y:71%;--move-x:-18px;--move-y:18px;--move-x2:12.6px;--move-y2:-10.799999999999999px;--move-x3:-8.1px;--move-y3:9px;--duration:23s;--twinkle:8.4s;--delay:-3.9000000000000004s"></span>
+  <span class="firefly" style="--start-x:72%;--start-y:15%;--move-x:32px;--move-y:-26px;--move-x2:-22.4px;--move-y2:15.6px;--move-x3:14.4px;--move-y3:-13px;--duration:25s;--twinkle:10.1s;--delay:-5.2s"></span>
+  <span class="firefly" style="--start-x:96%;--start-y:88%;--move-x:-24px;--move-y:32px;--move-x2:16.799999999999997px;--move-y2:-19.2px;--move-x3:-10.8px;--move-y3:16px;--duration:13s;--twinkle:11.8s;--delay:-6.5s"></span>
+</div>
+</body></html>
