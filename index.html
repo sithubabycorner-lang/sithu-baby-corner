@@ -2240,7 +2240,7 @@ button,.btn,input,textarea,select {
 <nav class="sk-store-nav" aria-label="Main navigation">
   <a class="sk-store-brand" href="/" aria-label="Sithu Baby Corner home"><span class="sk-brand-mark">🧸</span><span>SITHU BABY CORNER<small>Tiny Wonders, A World of Childhood</small></span></a>
   <div class="sk-store-links">
-    <a href="/" data-i18n="navHome">Home</a>
+    <a href="/" data-i18n="navHome" aria-current="page">Home</a>
     <a href="#categoriesPanel" data-i18n="navCategories" onclick="event.preventDefault();showCategoriesMenu();">Categories</a>
     <a href="#packagesPanel" data-i18n="navPackages" onclick="event.preventDefault();showPackagesMenu();">Baby Packages</a>
     <a href="#productsPanel" data-i18n="navProducts" onclick="event.preventDefault();openAllProducts();">Products</a>
@@ -2665,7 +2665,26 @@ button,.btn,input,textarea,select {
   }
 
 
+  function setMainMenuActive(menuKey) {
+    const activeKey = {
+      home: "navHome",
+      categories: "navCategories",
+      packages: "navPackages",
+      products: "navProducts"
+    }[menuKey];
+    document.querySelectorAll(".sk-store-links a[data-i18n]").forEach(link => {
+      if (link.getAttribute("data-i18n") === activeKey) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function focusCatalogView(targetId) {
+    const menuKey = targetId === "categoriesPanel" ? "categories" :
+      targetId === "productsPanel" ? "products" : "packages";
+    setMainMenuActive(menuKey);
     document.body.classList.add("sbc-catalog-focus");
     document.body.classList.toggle("sbc-package-browse", ["packagesPanel","packageDetailPanel","packageItemPanel"].includes(targetId));
     ["packagesPanel","categoriesPanel","packageDetailPanel","packageItemPanel","productsPanel"].forEach(id => {
@@ -2712,6 +2731,7 @@ button,.btn,input,textarea,select {
     const pkg = allPackages.find(item => item.code === code);
     if (!pkg) return;
 
+    setMainMenuActive("packages");
     currentPackageCode = code;
     currentCategoryCode = null;
     document.getElementById('packagesPanel').style.display = 'none';
@@ -3008,6 +3028,7 @@ button,.btn,input,textarea,select {
   }
 
   function openAllProducts() {
+    setMainMenuActive("products");
     // Open Products as its own focused catalogue page, matching Categories and Baby Packages.
     // The focused layout hides the home hero banner while keeping the top navigation visible.
     document.body.classList.add("sbc-catalog-focus");
@@ -3033,6 +3054,7 @@ button,.btn,input,textarea,select {
   }
 
   function backToHome() {
+    setMainMenuActive("home");
     document.body.classList.remove("sbc-catalog-focus", "sbc-package-browse");
     document.getElementById("packageItemsBackground").classList.remove('sbc-package-photo-frozen');
 
@@ -4178,6 +4200,13 @@ header.sbc-hero h1.sbc-brand-title{
   animation:none!important;
   opacity:1!important;
   transform:none!important;
+}
+/* Persistent highlight for the currently selected main navigation section. */
+.sk-store-links a[aria-current="page"]{
+  color:#29495c!important;
+  background:rgba(223,140,168,.14)!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 -2px 0 #df8ca8!important;
 }
 /* Match the Cart option's lift-and-shadow animation on every main menu link.
    Keep the lettering still: only the button/link surface animates. */
