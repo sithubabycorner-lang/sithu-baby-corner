@@ -4201,12 +4201,15 @@ header.sbc-hero h1.sbc-brand-title{
   opacity:1!important;
   transform:none!important;
 }
-/* Persistent highlight for the currently selected main navigation section. */
+/* Selected menu: plain text with a persistent underline only (no rounded tab). */
 .sk-store-links a[aria-current="page"]{
   color:#29495c!important;
-  background:rgba(223,140,168,.14)!important;
-  border-radius:8px!important;
-  box-shadow:inset 0 -2px 0 #df8ca8!important;
+  background:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.sk-store-links a[aria-current="page"]::after{
+  transform:scaleX(1)!important;
 }
 /* Match the Cart option's lift-and-shadow animation on every main menu link.
    Keep the lettering still: only the button/link surface animates. */
