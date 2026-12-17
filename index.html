@@ -4367,5 +4367,30 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
 }
 </style>
 
+
+<style id="sbc-sticky-full-navigation">
+/* Keep the complete top navigation visible while customers scroll. */
+.sk-store-nav{
+  position:sticky!important;
+  top:0!important;
+  z-index:10000!important;
+  width:100%!important;
+  align-self:flex-start!important;
+  flex-shrink:0!important;
+  isolation:isolate!important;
+  background:rgba(255,255,255,.97)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  backdrop-filter:blur(16px)!important;
+  box-shadow:0 7px 22px rgba(41,73,92,.11)!important;
+}
+@media(max-width:760px){
+  .sk-store-nav{
+    position:sticky!important;
+    top:0!important;
+    z-index:10000!important;
+  }
+}
+</style>
+
 </body>
 </html>
