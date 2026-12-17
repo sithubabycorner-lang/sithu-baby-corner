@@ -4455,13 +4455,18 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
   top:0!important;
   left:0!important;
   right:0!important;
+  bottom:0!important;
+  margin:0!important;
   width:100%!important;
+  display:block!important;
   z-index:10001!important;
   box-sizing:border-box!important;
 }
 .sk-store-nav{
   position:fixed!important;
-  top:var(--sbc-announcement-height,28px)!important;
+  /* Slightly overlap the two bars so no hairline gap can show through. */
+  top:calc(var(--sbc-announcement-height,28px) - 1px)!important;
+  margin:0!important;
   left:0!important;
   right:0!important;
   width:100%!important;
