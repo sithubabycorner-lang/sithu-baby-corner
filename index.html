@@ -4220,12 +4220,20 @@ header.sbc-hero h1.sbc-brand-title{
 .sk-store-links a:active .sbc-wave-letter{
   animation:none!important;
 }
-/* Desktop hover uses the same lift and shadow as the Cart option. */
+/* Hover/focus: keep navigation as plain text with only its underline.
+   The persistent selected-tab highlight remains visible after a menu is chosen. */
+.sk-store-links a:hover,
+.sk-store-links a:focus-visible{
+  background:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.sk-store-links a:hover::after,
+.sk-store-links a:focus-visible::after{
+  transform:scaleX(1)!important;
+}
 @media(hover:hover) and (pointer:fine){
-  .sk-store-links a:hover{
-    transform:translateY(-2px)!important;
-    box-shadow:0 5px 14px rgba(33,67,83,.12)!important;
-  }
   .sk-store-links a:hover .sbc-wave-letter{
     animation:none!important;
   }
