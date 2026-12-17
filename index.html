@@ -7949,10 +7949,16 @@ html, body {
 }
 .container,
 #packageItemsBackground,
-#packageDetailPanel,
 #packageDetailPanel #packageDetail,
 #packageDetailPanel .sbc-package-story {
   display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Size the panel without overriding its JavaScript-controlled display state. */
+#packageDetailPanel {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
