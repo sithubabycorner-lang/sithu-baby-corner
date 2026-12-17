@@ -4447,5 +4447,63 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
 }
 </style>
 
+
+<style id="sbc-fixed-navigation-controller">
+/* Keep the navigation pinned reliably while preserving the announcement above it. */
+.sk-store-nav{
+  position:fixed!important;
+  top:var(--sbc-nav-fixed-top,0px)!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  z-index:10000!important;
+  box-sizing:border-box!important;
+}
+#sbc-nav-flow-spacer{
+  display:block!important;
+  width:100%!important;
+  height:var(--sbc-nav-flow-height,62px)!important;
+  min-height:var(--sbc-nav-flow-height,62px)!important;
+  pointer-events:none!important;
+}
+</style>
+<script id="sbc-fixed-navigation-controller">
+(function(){
+  function setupSbcFixedNavigation(){
+    const nav=document.querySelector('.sk-store-nav');
+    const announcement=document.querySelector('.sk-announcement');
+    if(!nav || nav.dataset.sbcFixedReady==='1') return;
+    nav.dataset.sbcFixedReady='1';
+    const spacer=document.createElement('div');
+    spacer.id='sbc-nav-flow-spacer';
+    nav.insertAdjacentElement('afterend',spacer);
+    function update(){
+      const height=nav.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--sbc-nav-flow-height',height+'px');
+      spacer.style.height=height+'px';
+      spacer.style.minHeight=height+'px';
+      let top=0;
+      if(announcement){
+        const rect=announcement.getBoundingClientRect();
+        top=Math.max(0,Math.min(rect.bottom,announcement.offsetHeight));
+      }
+      document.documentElement.style.setProperty('--sbc-nav-fixed-top',top+'px');
+    }
+    update();
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    if(window.ResizeObserver){
+      new ResizeObserver(update).observe(nav);
+      if(announcement) new ResizeObserver(update).observe(announcement);
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',setupSbcFixedNavigation,{once:true});
+  }else{
+    setupSbcFixedNavigation();
+  }
+})();
+</script>
+
 </body>
 </html>
