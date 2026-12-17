@@ -3,6 +3,9 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* QUICK THEME SETTINGS
@@ -164,30 +167,40 @@
 
     /* Included package products: same compact card style as the individual-item page,
        but read-only (no checkbox and no quantity editing). */
-    /* Package description section — shown above the included products. */
-    #packageDetailPanel .sbc-package-story {
-      width:100%; max-width:100%; min-width:0; box-sizing:border-box;
-      margin:22px 0 26px; padding:clamp(16px,3vw,30px);
-      background:linear-gradient(135deg,#fbfaf5 0%,#eef5f2 100%);
-      border:1px solid #e0e8e2; border-left:5px solid #287c78; border-radius:5px;
-      box-shadow:0 10px 26px rgba(0,44,62,.065); overflow-wrap:anywhere;
-    }
-    #packageDetailPanel .sbc-package-story-kicker {
-      display:inline-block; color:#287c78; font:700 10px/1.4 Arial,sans-serif;
-      letter-spacing:.16em; text-transform:uppercase; margin-bottom:9px;
-    }
-    #packageDetailPanel .sbc-package-story h3 {
-      margin:0 0 10px; color:#173e50; font:700 clamp(23px,2.7vw,32px)/1.2 Georgia,serif;
-    }
-    #packageDetailPanel .sbc-package-story p {
-      width:100%; max-width:100%; min-width:0; margin:0; color:#536c70;
-      line-height:1.8; font-size:15px; white-space:pre-line; overflow-wrap:anywhere;
-    }
-    #packageDetailPanel .sbc-package-story-meta {
-      display:inline-block; margin-top:16px; padding:7px 12px; background:#fff;
-      border:1px solid #dce8e1; border-radius:3px; color:#287c78; font-size:12px; font-weight:700;
-    }
-    #packageDetailPanel #packageDetail > .package-included-list { margin-top:20px; }
+<style id="sbc-famms-package-description">
+#packageDetailPanel,
+#packageDetailPanel #packageDetail,
+#packageDetailPanel .sbc-package-story{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#packageDetailPanel .sbc-package-story{
+  margin:22px 0 26px;padding:clamp(16px,3vw,30px);
+  background:linear-gradient(135deg,#fbfaf5 0%,#eef5f2 100%);
+  border:1px solid #e0e8e2;border-left:5px solid #287c78;border-radius:5px;
+  box-shadow:0 10px 26px rgba(0,44,62,.065);
+  overflow-wrap:anywhere;
+}
+#packageDetailPanel .sbc-package-story-kicker{
+  display:inline-block;color:#287c78;font:700 10px/1.4 Montserrat,Arial,sans-serif;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px
+}
+#packageDetailPanel .sbc-package-story h3{
+  margin:0 0 10px;color:#173e50;font:700 clamp(23px,2.7vw,32px)/1.2 'Playfair Display',Georgia,serif
+}
+#packageDetailPanel .sbc-package-story p{
+  width:100%;max-width:100%;min-width:0;margin:0;
+  color:#536c70;line-height:1.8;font-size:15px;
+  white-space:pre-line;overflow-wrap:anywhere;word-break:normal;
+}
+#packageDetailPanel .sbc-package-story-meta{
+  display:inline-block;margin-top:16px;padding:7px 12px;background:#fff;
+  border:1px solid #dce8e1;border-radius:3px;color:#287c78;font-size:12px;font-weight:700
+}
+#packageDetailPanel #packageDetail> .package-included-list{margin-top:20px}
+</style>
 
     .package-included-list {
       display: grid;
