@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: API credentials must be configured in both Production and Preview environments.
-const ALLOWED_ACTIONS = new Set(['products', 'categories', 'packages', 'settings', 'submitorder', 'uploadpaymentslip']);
+const ALLOWED_ACTIONS = new Set(['products', 'categories', 'packages', 'settings', 'homeintro', 'submitorder', 'uploadpaymentslip']);
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -16,7 +16,7 @@ export async function onRequest(context) {
 
   try {
     let upstream;
-    if (request.method === 'GET' && ['products', 'categories', 'packages', 'settings'].includes(action)) {
+    if (request.method === 'GET' && ['products', 'categories', 'packages', 'settings', 'homeintro'].includes(action)) {
       const target = new URL(env.APPS_SCRIPT_URL);
       target.searchParams.set('api', '1');
       target.searchParams.set('action', action);
