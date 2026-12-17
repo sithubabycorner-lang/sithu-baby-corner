@@ -4405,5 +4405,47 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
 }
 </style>
 
+<style id="sbc-compact-sticky-navigation">
+/* Compact sticky navigation: keep every existing control and its order. */
+.sk-store-nav{
+  min-height:62px!important;
+  padding:6px clamp(12px,2.4vw,30px)!important;
+  gap:clamp(8px,1.2vw,16px)!important;
+}
+.sk-store-brand{font-size:13px!important;line-height:1.12!important}
+.sk-store-brand small{font-size:9px!important;margin-top:2px!important}
+.sk-store-links{gap:clamp(8px,1.15vw,16px)!important}
+.sk-store-links a{
+  min-height:34px!important;
+  padding:5px 2px!important;
+  font-size:clamp(12px,.98vw,14px)!important;
+  line-height:1.2!important;
+}
+.sk-store-actions{gap:6px!important}
+.sk-store-actions .sk-language-link{
+  min-width:38px!important;
+  min-height:32px!important;
+  padding:5px 8px!important;
+}
+.sk-store-actions .sk-cart-link{
+  min-height:34px!important;
+  padding:6px 11px!important;
+  font-size:12px!important;
+}
+@media(max-width:760px){
+  .sk-store-nav{min-height:0!important;padding:6px 10px!important;row-gap:5px!important}
+  .sk-store-brand{font-size:12px!important}
+  .sk-store-brand small{font-size:8px!important}
+  .sk-store-links{gap:4px 11px!important;padding:2px 0!important}
+  .sk-store-links a{min-height:30px!important;padding:4px 1px!important;font-size:12px!important}
+  .sk-store-actions .sk-language-link{min-width:34px!important;min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
+  .sk-store-actions .sk-cart-link{min-height:31px!important;padding:5px 9px!important;font-size:11px!important}
+}
+@media(max-width:380px){
+  .sk-store-links{gap:3px 8px!important}
+  .sk-store-links a{font-size:11px!important}
+}
+</style>
+
 </body>
 </html>
