@@ -2341,7 +2341,7 @@ button,.btn,input,textarea,select {
     </div>
     <div id="packageOffer"></div>
     <div id="packageDetailSelectionSummary"></div>
-    <h3>Items Included in This Package | මෙම පැකේජයට ඇතුළත් භාණ්ඩ</h3>
+    <h3 class="sbc-package-section-heading">What’s Inside | ඇතුළත් භාණ්ඩ</h3>
     <div id="packageDetail"></div>
     <button class="individual-items-btn" type="button" onclick="openPackageIndividualItems(currentPackageCode)">
       Purchase Individual Items | තනි භාණ්ඩ මිලදී ගන්න
@@ -2766,7 +2766,7 @@ button,.btn,input,textarea,select {
     document.getElementById('packageDetail').innerHTML = `
       <section class="sbc-package-story">
         <span class="sbc-package-story-kicker">DISCOVER THE PACKAGE · පැකේජය ගැන</span>
-        <h3>About This Package | මෙම පැකේජය ගැන</h3>
+        <h3 class="sbc-package-section-heading">Package Story | පැකේජය ගැන</h3>
         <p>${packageDescriptionText}</p>
         <div class="sbc-package-story-meta">${(pkg.items || []).length} included product types | භාණ්ඩ වර්ග ${(pkg.items || []).length}ක් ඇතුළත්</div>
       </section>
@@ -4130,15 +4130,15 @@ button:hover,.btn:hover,.main-btn:hover,.package-primary:hover,.sbc-product-add-
 </style>
 
 <style id="sbc-package-detail-heading-font-fix">
-/* Keep both package-detail headings consistent with the Storefront Kit typography.
-   This overrides the later global display-font rule without changing the wording. */
-#packageDetailPanel #packageDetail .sbc-package-story h3,
-#packageDetailPanel > h3 {
+/* Use the same clean storefront font for the two short package section headings. */
+#packageDetailPanel .sbc-package-section-heading {
   font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:clamp(19px,2vw,25px)!important;
   font-weight:700!important;
   font-style:normal!important;
   letter-spacing:-.015em!important;
   line-height:1.3!important;
+  color:#29495c!important;
 }
 </style>
 
