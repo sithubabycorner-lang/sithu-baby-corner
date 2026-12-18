@@ -4068,7 +4068,10 @@ renderSelected();
     }
   };
 
-  // Preserve the language switcher's existing public callback contract.\n  window.sbcApplyHomeIntroCopy = () => applyCopy(false);\n\n  const syncControls = () => {
+  // Preserve the language switcher's existing public callback contract.
+  window.sbcApplyHomeIntroCopy = () => applyCopy(false);
+
+  const syncControls = () => {
     slides.forEach((slide, index) => {
       const active = index === current;
       slide.classList.toggle('active', active);
@@ -4109,7 +4112,8 @@ renderSelected();
 
   root.classList.add('sbc-motion-enabled');
   syncControls();
-  applyCopy(true);\n  restart();
+  applyCopy(true);
+  restart();
 
   // Preload all four built-in images so the first transition is not delayed.
   slides.forEach(slide => {
@@ -4145,7 +4149,10 @@ renderSelected();
   })();
 
   // Keep the visible copy in the selected language when the site language changes.
-  const languageObserver = new MutationObserver(() => {\n    applyCopy(false);\n    if (motionButton) motionButton.textContent = (document.body.dataset.sbcLanguage === 'si' ? 'පෙළ චලනය: ' : 'Text motion: ') + (textMotionEnabled ? (document.body.dataset.sbcLanguage === 'si' ? 'ඔන්' : 'On') : (document.body.dataset.sbcLanguage === 'si' ? 'ඕෆ්' : 'Off'));\n  });
+  const languageObserver = new MutationObserver(() => {
+    applyCopy(false);
+    if (motionButton) motionButton.textContent = (document.body.dataset.sbcLanguage === 'si' ? 'පෙළ චලනය: ' : 'Text motion: ') + (textMotionEnabled ? (document.body.dataset.sbcLanguage === 'si' ? 'ඔන්' : 'On') : (document.body.dataset.sbcLanguage === 'si' ? 'ඕෆ්' : 'Off'));
+  });
   languageObserver.observe(document.body, {attributes:true, attributeFilter:['data-sbc-language']});
 })();
 </script>
