@@ -2178,6 +2178,15 @@ button,.btn,input,textarea,select {
   opacity:1;
   transform:scale(1);
 }
+/* The active photo gets its own zoom animation whenever JavaScript selects it.
+   The JS-selected active class remains the single source of truth for photo, dots and copy. */
+#sbc-home-photo-slider .slide.sbc-photo-motion{
+  animation:sbc-hero-photo-zoom 4.5s ease-in-out both;
+}
+@keyframes sbc-hero-photo-zoom{
+  from{transform:scale(1.045)}
+  to{transform:scale(1)}
+}
 #sbc-home-photo-slider .shade{z-index:2}
 #sbc-home-photo-slider .copy{z-index:3}
 #sbc-home-photo-slider .dots{z-index:4}
@@ -4072,7 +4081,13 @@ renderSelected();
     index = (nextIndex + slides.length) % slides.length;
     slides.forEach((slide,n) => {
       const active = n === index;
+      slide.classList.remove('sbc-photo-motion');
       slide.classList.toggle('active',active);
+      if (active) {
+        /* Restart the zoom on every selection, including a click on the current dot. */
+        void slide.offsetWidth;
+        slide.classList.add('sbc-photo-motion');
+      }
       slide.setAttribute('aria-hidden',String(!active));
       dots[n].classList.toggle('active',active);
       dots[n].setAttribute('aria-pressed',String(active));
