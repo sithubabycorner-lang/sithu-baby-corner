@@ -2158,6 +2158,44 @@ button,.btn,input,textarea,select {
 }
 </style>
 
+<style id="sbc-hero-slider-motion-fix">
+/* Reliable four-image hero rotation and independent, optional text movement. */
+#sbc-home-photo-slider{position:relative;isolation:isolate;min-height:clamp(270px,48vw,560px);background:#f6edf2}
+#sbc-home-photo-slider>.slide{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;z-index:0;
+  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  opacity:0;transform:scale(1.035);
+  transition:opacity 1.15s ease,transform 6s ease!important;
+  pointer-events:none;
+}
+#sbc-home-photo-slider>.slide.active{opacity:1!important;transform:scale(1)!important;z-index:1}
+#sbc-home-photo-slider>.shade{z-index:2}
+#sbc-home-photo-slider>.copy{z-index:3}
+#sbc-home-photo-slider>.dots{z-index:4}
+#sbc-home-photo-slider .copy [data-hero-copy]{opacity:1}
+#sbc-home-photo-slider.sbc-motion-enabled .copy .sbc-hero-copy-motion{
+  animation:sbc-hero-copy-enter .8s cubic-bezier(.2,.75,.25,1) both!important;
+}
+#sbc-home-photo-slider.sbc-motion-enabled .copy [data-hero-copy="heading"].sbc-hero-copy-motion{animation-delay:.12s!important}
+#sbc-home-photo-slider.sbc-motion-enabled .copy [data-hero-copy="description"].sbc-hero-copy-motion{animation-delay:.24s!important}
+@keyframes sbc-hero-copy-enter{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+#sbc-home-photo-slider .sbc-hero-motion-toggle{
+  position:absolute;right:16px;bottom:16px;z-index:5;
+  border:1px solid rgba(255,255,255,.9);border-radius:999px;
+  padding:8px 12px;background:rgba(255,255,255,.88);color:#29495c;
+  font:700 11px/1.2 "DM Sans",sans-serif;cursor:pointer;
+  box-shadow:0 4px 14px rgba(41,73,92,.12);backdrop-filter:blur(8px)
+}
+#sbc-home-photo-slider .sbc-hero-motion-toggle:hover{background:#fff;transform:translateY(-1px)}
+#sbc-home-photo-slider .dots .dot{position:relative;z-index:4}
+@media(max-width:600px){
+  #sbc-home-photo-slider .sbc-hero-motion-toggle{right:10px;bottom:10px;padding:7px 10px;font-size:10px}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -2286,12 +2324,13 @@ button,.btn,input,textarea,select {
     <h1 data-hero-copy="heading">Comfort for their little beginnings</h1>
     <p data-hero-copy="description">Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.</p>
   </div>
-  <div class="dots">
-    <button class="dot active" type="button" aria-label="Show image 1"></button>
-    <button class="dot" type="button" aria-label="Show image 2"></button>
-    <button class="dot" type="button" aria-label="Show image 3"></button>
-    <button class="dot" type="button" aria-label="Show image 4"></button>
+  <div class="dots" aria-label="Choose background image">
+    <button class="dot active" type="button" aria-label="Show image 1" aria-pressed="true"></button>
+    <button class="dot" type="button" aria-label="Show image 2" aria-pressed="false"></button>
+    <button class="dot" type="button" aria-label="Show image 3" aria-pressed="false"></button>
+    <button class="dot" type="button" aria-label="Show image 4" aria-pressed="false"></button>
   </div>
+  <button class="sbc-hero-motion-toggle" type="button" aria-pressed="true">Text motion: On</button>
 </section>
 
 <section class="sbc-video-feature" aria-labelledby="sbcVideoTitle">
@@ -3983,48 +4022,132 @@ renderSelected();
 </div>
 
 <script>
-const slider=document.getElementById('sbc-home-photo-slider');
-const slides=[...slider.querySelectorAll('.slide')],dots=[...slider.querySelectorAll('.dot')];
-let i=0;
-const homeIntroDefaults=[
- {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
- {kickerEn:'LITTLE MOMENTS, BIG LOVE',headingEn:'Made with love for every little dream',descriptionEn:'From cosy bedding to gentle nursery essentials, find lovely pieces to make your baby’s first days even more special.',kickerSi:'පුංචි මොහොතක්, මහත් ආදරයක්',headingSi:'සෑම පුංචි සිහිනයක් වෙනුවෙන්ම ආදරයෙන්',descriptionSi:'සුවපහසු ඇඳ ඇතිරිලිවල සිට මෘදු ළදරු අවශ්‍යතා දක්වා, ඔබේ දරුවාගේ මුල් දින තවත් විශේෂ කරන සුන්දර දෑ සොයාගන්න.'},
- {kickerEn:'A SOFTER START TO EVERY DAY',headingEn:'Beautiful comforts for your little one',descriptionEn:'Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.',kickerSi:'සෑම දිනකම මෘදු ආරම්භයක්',headingSi:'ඔබේ පුංචි පැටියාට සුන්දර සුවපහසුවක්',descriptionSi:'මෘදු ළදරු ඇඳ ඇතිරිලි, ආකර්ෂණීය නර්සරි උපාංග සහ සැලකිල්ලෙන් තෝරාගත් අවශ්‍ය දෑ සමඟ උණුසුම්, සන්සුන් අවකාශයක් නිර්මාණය කරන්න.'},
- {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
-];
-let homeIntros=homeIntroDefaults.map(x=>({...x,imageUrl:''}));
-window.sbcApplyHomeIntroCopy=()=>{
- const copy=slider.querySelector('.copy');if(!copy)return;
- const item=homeIntros[i]||homeIntroDefaults[i]||homeIntroDefaults[0];
- const si=document.body.dataset.sbcLanguage==='si';
- const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
- ['kicker','heading','description'].forEach((key,index)=>{
-  const el=copy.querySelector('[data-hero-copy="'+key+'"]');if(el)el.textContent=String(values[index]||'');
- });
-};
-function show(n){
- slides[i].classList.remove('active');dots[i].classList.remove('active');
- i=(n+slides.length)%slides.length;
- slides[i].classList.add('active');dots[i].classList.add('active');
- window.sbcApplyHomeIntroCopy();
-}
-dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
-let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
-(async()=>{
- try{
-  const response=await fetch('/api/homeintro',{cache:'no-store'});
-  if(!response.ok)return;
-  const payload=await response.json();
-  const incoming=payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null;
-  if(!incoming||incoming.length!==4)return;
-  homeIntros=homeIntroDefaults.map((fallback,index)=>({...fallback,...incoming[index]}));
-  homeIntros.forEach((item,index)=>{
-   if(item.imageUrl&&/^https?:\/\//i.test(item.imageUrl)){
-    slides[index].style.backgroundImage='url("'+item.imageUrl.replace(/["\\]/g,'')+'")';
-   }
+(() => {
+  const root = document.getElementById('sbc-home-photo-slider');
+  if (!root || root.dataset.sbcSliderReady === 'true') return;
+  root.dataset.sbcSliderReady = 'true';
+
+  const slides = Array.from(root.querySelectorAll('.slide'));
+  const dots = Array.from(root.querySelectorAll('.dot'));
+  const motionButton = root.querySelector('.sbc-hero-motion-toggle');
+  if (slides.length !== 4 || dots.length !== 4) {
+    console.error('SBC hero slider requires exactly four slides and four navigation dots.');
+    return;
+  }
+
+  const homeIntroDefaults = [
+    {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
+    {kickerEn:'LITTLE MOMENTS, BIG LOVE',headingEn:'Made with love for every little dream',descriptionEn:'From cosy bedding to gentle nursery essentials, find lovely pieces to make your baby’s first days even more special.',kickerSi:'පුංචි මොහොතක්, මහත් ආදරයක්',headingSi:'සෑම පුංචි සිහිනයක් වෙනුවෙන්ම ආදරයෙන්',descriptionSi:'සුවපහසු ඇඳ ඇතිරිලිවල සිට මෘදු ළදරු අවශ්‍යතා දක්වා, ඔබේ දරුවාගේ මුල් දින තවත් විශේෂ කරන සුන්දර දෑ සොයාගන්න.'},
+    {kickerEn:'A SOFTER START TO EVERY DAY',headingEn:'Beautiful comforts for your little one',descriptionEn:'Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.',kickerSi:'සෑම දිනකම මෘදු ආරම්භයක්',headingSi:'ඔබේ පුංචි පැටියාට සුන්දර සුවපහසුවක්',descriptionSi:'මෘදු ළදරු ඇඳ ඇතිරිලි, ආකර්ෂණීය නර්සරි උපාංග සහ සැලකිල්ලෙන් තෝරාගත් අවශ්‍ය දෑ සමඟ උණුසුම්, සන්සුන් අවකාශයක් නිර්මාණය කරන්න.'},
+    {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
+  ];
+  let homeIntros = homeIntroDefaults.map(item => ({...item, imageUrl:''}));
+  let current = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+  let timer = null;
+  let textMotionEnabled = true;
+
+  const copyElements = () => Array.from(root.querySelectorAll('[data-hero-copy]'));
+  const applyCopy = (animate = true) => {
+    const item = homeIntros[current] || homeIntroDefaults[current];
+    const isSinhala = document.body.dataset.sbcLanguage === 'si';
+    const values = isSinhala
+      ? [item.kickerSi, item.headingSi, item.descriptionSi]
+      : [item.kickerEn, item.headingEn, item.descriptionEn];
+    ['kicker','heading','description'].forEach((key, index) => {
+      const element = root.querySelector('[data-hero-copy="' + key + '"]');
+      if (element) element.textContent = String(values[index] || '');
+    });
+    if (animate && textMotionEnabled) {
+      copyElements().forEach(element => {
+        element.classList.remove('sbc-hero-copy-motion');
+        void element.offsetWidth;
+        element.classList.add('sbc-hero-copy-motion');
+      });
+    } else {
+      copyElements().forEach(element => element.classList.remove('sbc-hero-copy-motion'));
+    }
+  };
+
+  const syncControls = () => {
+    slides.forEach((slide, index) => {
+      const active = index === current;
+      slide.classList.toggle('active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.style.zIndex = active ? '1' : '0';
+      dots[index].classList.toggle('active', active);
+      dots[index].setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  const show = (nextIndex) => {
+    current = (nextIndex + slides.length) % slides.length;
+    syncControls();
+    applyCopy(true);
+  };
+
+  const restart = () => {
+    if (timer) window.clearInterval(timer);
+    timer = window.setInterval(() => show(current + 1), 5000);
+  };
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      show(index);
+      restart();
+    });
   });
-  window.sbcApplyHomeIntroCopy();
- }catch(error){/* Keep the four built-in introductions if the content API is unavailable. */}
+
+  if (motionButton) {
+    motionButton.addEventListener('click', () => {
+      textMotionEnabled = !textMotionEnabled;
+      root.classList.toggle('sbc-motion-enabled', textMotionEnabled);
+      motionButton.setAttribute('aria-pressed', String(textMotionEnabled));
+      motionButton.textContent = 'Text motion: ' + (textMotionEnabled ? 'On' : 'Off');
+      applyCopy(textMotionEnabled);
+    });
+  }
+
+  root.classList.add('sbc-motion-enabled');
+  syncControls();
+  applyCopy(false);
+  restart();
+
+  // Preload all four built-in images so the first transition is not delayed.
+  slides.forEach(slide => {
+    const match = (slide.style.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+    if (match && match[1]) {
+      const image = new Image();
+      image.src = match[1];
+    }
+  });
+
+  // Optional four-slide content from the existing read-only home-intro endpoint.
+  (async () => {
+    try {
+      const response = await fetch('/api/homeintro', {cache:'no-store'});
+      if (!response.ok) return;
+      const payload = await response.json();
+      const incoming = payload && payload.data && Array.isArray(payload.data.slides)
+        ? payload.data.slides : null;
+      if (!incoming || incoming.length !== 4) return;
+
+      homeIntros = homeIntroDefaults.map((fallback, index) => ({...fallback, ...incoming[index]}));
+      homeIntros.forEach((item, index) => {
+        if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) {
+          slides[index].style.backgroundImage = 'url("' + item.imageUrl.replace(/["\\]/g, '') + '")';
+          const image = new Image();
+          image.src = item.imageUrl;
+        }
+      });
+      applyCopy(false);
+    } catch (error) {
+      // Built-in four-image slideshow remains available if the optional API is offline.
+    }
+  })();
+
+  // Keep the visible copy in the selected language when the site language changes.
+  const languageObserver = new MutationObserver(() => applyCopy(false));
+  languageObserver.observe(document.body, {attributes:true, attributeFilter:['data-sbc-language']});
 })();
 </script>
 
