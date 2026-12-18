@@ -3824,6 +3824,8 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
   }
   function translateNode(node){
     if(node.nodeType===Node.TEXT_NODE){
+      /* Hero copy is localized by its own bilingual slide data, not the page-wide observer. */
+      if(node.parentElement&&node.parentElement.closest('#sbc-home-photo-slider .copy'))return;
       const original=node.nodeValue;
       if(original.trim()&&/[A-Za-z]/.test(original)){
         const leading=original.match(/^\s*/)[0], trailing=original.match(/\s*$/)[0];
@@ -3834,6 +3836,7 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
       return;
     }
     if(node.nodeType!==Node.ELEMENT_NODE)return;
+    if(node.closest&&node.closest('#sbc-home-photo-slider .copy'))return;
     if(['SCRIPT','STYLE','VIDEO','SOURCE'].includes(node.tagName))return;
     if(node.matches('.category-name-en,.category-name-si'))return;
     for(const attr of ['placeholder','aria-label','title']){
@@ -4020,39 +4023,42 @@ const homeIntroDefaults=[
 ];
 let homeIntros=homeIntroDefaults.map(x=>({...x,imageUrl:''}));
 let textIndex=0;
-window.sbcApplyHomeIntroCopy=()=>{
- const copy=slider.querySelector('.copy');if(!copy)return;
+const textElements=['kicker','heading','description'].map(key=>slider.querySelector('.copy [data-hero-copy="'+key+'"]'));
+function applyHeroText(index,animate=true){
+ textIndex=(index+homeIntros.length)%homeIntros.length;
  const item=homeIntros[textIndex]||homeIntroDefaults[textIndex]||homeIntroDefaults[0];
  const si=document.body.dataset.sbcLanguage==='si';
  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
- const textElements=['kicker','heading','description'].map(key=>copy.querySelector('[data-hero-copy="'+key+'"]'));
  textElements.forEach((el,index)=>{
   if(!el)return;
   el.style.transition='none';
-  el.style.opacity='0';
-  el.style.transform='translateX(-28px)';
+  el.style.opacity=animate?'0':'1';
+  el.style.transform=animate?'translateX(-24px)':'none';
   el.textContent=String(values[index]||'');
+  if(!animate)return;
   void el.offsetWidth;
   requestAnimationFrame(()=>{
-   el.style.transition='opacity 950ms cubic-bezier(.2,.75,.25,1), transform 950ms cubic-bezier(.2,.75,.25,1)';
-   el.style.transitionDelay=[80,230,380][index]+'ms';
+   el.style.transition='opacity 700ms ease, transform 700ms ease';
+   el.style.transitionDelay=[0,120,240][index]+'ms';
    el.style.opacity='1';
    el.style.transform='translateX(0)';
   });
  });
-};
+}
+window.sbcApplyHomeIntroCopy=()=>applyHeroText(textIndex,false);
+function rotateHeroText(){applyHeroText(textIndex+1,true)}
 function show(n){
  dots[i].classList.remove('active');
  i=(n+slides.length)%slides.length;
  dots[i].classList.add('active');
- /* Keep each introduction paired with its matching photo.
-    The text transition runs independently inside sbcApplyHomeIntroCopy(). */
- textIndex=i;
- window.sbcApplyHomeIntroCopy();
 }
 dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
-let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
-window.sbcApplyHomeIntroCopy();
+let timer;
+function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}
+restart();
+applyHeroText(0,false);
+/* Text runs on its own clock, separate from the photo slideshow. */
+setInterval(rotateHeroText,5200);
 (async()=>{
  try{
   const response=await fetch('/api/homeintro',{cache:'no-store'});
