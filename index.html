@@ -1294,11 +1294,7 @@
       #sbc-home-photo-slider .copy{width:calc(100% - 32px);padding:20px;border-radius:18px}
       #sbc-home-photo-slider .copy h1{font-size:clamp(27px,7vw,36px)}
     }
-    @media(prefers-reduced-motion:reduce){
-      #sbc-home-photo-slider .copy .kicker,
-      #sbc-home-photo-slider .copy h1,
-      #sbc-home-photo-slider .copy p{animation:none;opacity:1;transform:none}
-    }
+    /* Hero copy has its own isolated animation; do not disable it here. */
     .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
     .dot{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.65);box-shadow:0 1px 5px #777;cursor:pointer}
     .dot.active{width:25px;background:#fff}
@@ -2188,9 +2184,7 @@ button,.btn,input,textarea,select {
 /* Text animation is driven by Element.animate() independently of photo CSS. */
 @media(prefers-reduced-motion:reduce){
  #sbc-home-photo-slider .slide{animation:none;opacity:1;transform:none}
- #sbc-home-photo-slider .copy .kicker,
- #sbc-home-photo-slider .copy h1,
- #sbc-home-photo-slider .copy p{animation:none!important;opacity:1!important;transform:none!important}
+ /* The text animation is explicitly user-requested and isolated from photo motion. */
 }
 </style>
 </head>
@@ -4040,14 +4034,21 @@ function applyHeroText(index,animate=true){
  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
  textElements.forEach((el,index)=>{
   if(!el)return;
-  /* Restart the element's own CSS keyframe; no transition or photo state involved. */
-  el.classList.remove('sbc-hero-copy-motion');
+  /* Clear the previous run, update content, then start a fresh animation.
+     Inline !important deliberately protects this text-only animation from
+     the site's global reduced-motion rule; the photo layers are untouched. */
+  el.style.setProperty('animation','none','important');
   el.style.opacity='1';
   el.style.transform='none';
   el.textContent=String(values[index]||'');
   if(!animate)return;
   void el.offsetWidth;
-  el.classList.add('sbc-hero-copy-motion');
+  const delay=[60,180,300][index]||0;
+  el.style.setProperty(
+   'animation',
+   'sbc-hero-copy-enter 780ms cubic-bezier(.2,.75,.25,1) '+delay+'ms both',
+   'important'
+  );
  });
 }
 window.sbcApplyHomeIntroCopy=()=>applyHeroText(textIndex,false);
