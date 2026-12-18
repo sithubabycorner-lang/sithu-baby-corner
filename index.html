@@ -1263,17 +1263,11 @@
       background:rgba(255,255,255,.90);backdrop-filter:blur(10px);
       box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
+    /* Text entrance is controlled independently by the hero text script. */
     #sbc-home-photo-slider .copy .kicker,
     #sbc-home-photo-slider .copy h1,
     #sbc-home-photo-slider .copy p{
-      opacity:0;animation:sbc-hero-text-from-left .85s cubic-bezier(.2,.75,.25,1) forwards
-    }
-    #sbc-home-photo-slider .copy .kicker{animation-delay:.08s}
-    #sbc-home-photo-slider .copy h1{animation-delay:.22s}
-    #sbc-home-photo-slider .copy p{animation-delay:.36s}
-    @keyframes sbc-hero-text-from-left{
-      from{opacity:0;transform:translateX(-24px)}
-      to{opacity:1;transform:translateX(0)}
+      opacity:1;animation:none;transform:none
     }
     #sbc-home-photo-slider .copy .kicker{
       display:block;font-size:clamp(12px,1.05vw,14px);letter-spacing:1.35px;
@@ -2182,23 +2176,7 @@ button,.btn,input,textarea,select {
 #sbc-home-photo-slider .shade{z-index:2;pointer-events:none}
 #sbc-home-photo-slider .copy{z-index:3}
 #sbc-home-photo-slider .dots{z-index:4}
-#sbc-home-photo-slider .copy .kicker,
-#sbc-home-photo-slider .copy h1,
-#sbc-home-photo-slider .copy p{
- opacity:1;animation:none;transform:none;
-}
-#sbc-home-photo-slider .copy.sbc-text-animate .kicker,
-#sbc-home-photo-slider .copy.sbc-text-animate h1,
-#sbc-home-photo-slider .copy.sbc-text-animate p{
- opacity:0;animation:sbc-hero-text-independent .85s cubic-bezier(.2,.75,.25,1) both;
-}
-#sbc-home-photo-slider .copy.sbc-text-animate .kicker{animation-delay:.08s}
-#sbc-home-photo-slider .copy.sbc-text-animate h1{animation-delay:.22s}
-#sbc-home-photo-slider .copy.sbc-text-animate p{animation-delay:.36s}
-@keyframes sbc-hero-text-independent{
- from{opacity:0;transform:translateX(-24px)}
- to{opacity:1;transform:translateX(0)}
-}
+/* Text animation is driven by Element.animate() independently of photo CSS. */
 @media(prefers-reduced-motion:reduce){
  #sbc-home-photo-slider .slide{animation:none;opacity:1;transform:none}
  #sbc-home-photo-slider .copy .kicker,
@@ -4047,12 +4025,20 @@ window.sbcApplyHomeIntroCopy=()=>{
  const item=homeIntros[textIndex]||homeIntroDefaults[textIndex]||homeIntroDefaults[0];
  const si=document.body.dataset.sbcLanguage==='si';
  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
- copy.classList.remove('sbc-text-animate');
- ['kicker','heading','description'].forEach((key,index)=>{
-  const el=copy.querySelector('[data-hero-copy="'+key+'"]');if(el)el.textContent=String(values[index]||'');
+ const textElements=['kicker','heading','description'].map(key=>copy.querySelector('[data-hero-copy="'+key+'"]'));
+ textElements.forEach((el,index)=>{
+  if(!el)return;
+  if(el.getAnimations)el.getAnimations().forEach(animation=>animation.cancel());
+  el.textContent=String(values[index]||'');
+  el.style.opacity='1';
+  el.style.transform='none';
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof el.animate==='function'){
+   el.animate(
+    [{opacity:0,transform:'translateX(-28px)'},{opacity:1,transform:'translateX(0)'}],
+    {duration:950,delay:[80,230,380][index],easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
+   );
+  }
  });
- void copy.offsetWidth;
- copy.classList.add('sbc-text-animate');
 };
 function show(n){
  dots[i].classList.remove('active');
