@@ -2161,6 +2161,23 @@ button,.btn,input,textarea,select {
 <style id="sbc-hero-slider-motion-fix">
 /* Keep the proven abd6311 photo slideshow CSS untouched.
    Text movement is an independent opt-in layer. */
+/* Independent CSS photo rotation: keeps the four hero photos moving even if page scripts fail.
+   Each image gets a 4.5-second turn in an 18-second loop. */
+#sbc-home-photo-slider .slide{
+  opacity:0!important;
+  transform:scale(1.045)!important;
+  animation:sbc-hero-photo-cycle 18s linear infinite!important;
+}
+#sbc-home-photo-slider .slide:nth-child(1){animation-delay:0s!important}
+#sbc-home-photo-slider .slide:nth-child(2){animation-delay:-13.5s!important}
+#sbc-home-photo-slider .slide:nth-child(3){animation-delay:-9s!important}
+#sbc-home-photo-slider .slide:nth-child(4){animation-delay:-4.5s!important}
+@keyframes sbc-hero-photo-cycle{
+  0%{opacity:1;transform:scale(1.045)}
+  20%{opacity:1;transform:scale(1)}
+  25%{opacity:0;transform:scale(1.015)}
+  100%{opacity:0;transform:scale(1.045)}
+}
 #sbc-home-photo-slider .copy .kicker,
 #sbc-home-photo-slider .copy h1,
 #sbc-home-photo-slider .copy p{
