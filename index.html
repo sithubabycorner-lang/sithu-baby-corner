@@ -2158,6 +2158,54 @@ button,.btn,input,textarea,select {
 }
 </style>
 
+
+<style id="sbc-hero-independent-motion">
+/* Photo motion follows the proven overlapping cross-fade from b147fe1.
+   Text remains an overlay, but has its own animation and independent index. */
+#sbc-home-photo-slider{isolation:isolate;background:#253747!important}
+#sbc-home-photo-slider .slide{
+ z-index:1;opacity:0;transform:scale(1.045);
+ animation:sbc-hero-photo-cycle 18s linear infinite;
+ will-change:opacity,transform;backface-visibility:hidden;
+}
+#sbc-home-photo-slider .slide:nth-child(1){animation-delay:0s}
+#sbc-home-photo-slider .slide:nth-child(2){animation-delay:-13.5s}
+#sbc-home-photo-slider .slide:nth-child(3){animation-delay:-9s}
+#sbc-home-photo-slider .slide:nth-child(4){animation-delay:-4.5s}
+@keyframes sbc-hero-photo-cycle{
+ 0%{opacity:0;transform:scale(1.045)}
+ 5%{opacity:1;transform:scale(1.035)}
+ 25%{opacity:1;transform:scale(1)}
+ 30%{opacity:0;transform:scale(1.015)}
+ 100%{opacity:0;transform:scale(1.045)}
+}
+#sbc-home-photo-slider .shade{z-index:2;pointer-events:none}
+#sbc-home-photo-slider .copy{z-index:3}
+#sbc-home-photo-slider .dots{z-index:4}
+#sbc-home-photo-slider .copy .kicker,
+#sbc-home-photo-slider .copy h1,
+#sbc-home-photo-slider .copy p{
+ opacity:1;animation:none;transform:none;
+}
+#sbc-home-photo-slider .copy.sbc-text-animate .kicker,
+#sbc-home-photo-slider .copy.sbc-text-animate h1,
+#sbc-home-photo-slider .copy.sbc-text-animate p{
+ opacity:0;animation:sbc-hero-text-independent .85s cubic-bezier(.2,.75,.25,1) both;
+}
+#sbc-home-photo-slider .copy.sbc-text-animate .kicker{animation-delay:.08s}
+#sbc-home-photo-slider .copy.sbc-text-animate h1{animation-delay:.22s}
+#sbc-home-photo-slider .copy.sbc-text-animate p{animation-delay:.36s}
+@keyframes sbc-hero-text-independent{
+ from{opacity:0;transform:translateX(-24px)}
+ to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #sbc-home-photo-slider .slide{animation:none;opacity:1;transform:none}
+ #sbc-home-photo-slider .copy .kicker,
+ #sbc-home-photo-slider .copy h1,
+ #sbc-home-photo-slider .copy p{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -3993,23 +4041,36 @@ const homeIntroDefaults=[
  {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
 ];
 let homeIntros=homeIntroDefaults.map(x=>({...x,imageUrl:''}));
+let textIndex=0;
 window.sbcApplyHomeIntroCopy=()=>{
  const copy=slider.querySelector('.copy');if(!copy)return;
- const item=homeIntros[i]||homeIntroDefaults[i]||homeIntroDefaults[0];
+ const item=homeIntros[textIndex]||homeIntroDefaults[textIndex]||homeIntroDefaults[0];
  const si=document.body.dataset.sbcLanguage==='si';
  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
+ copy.classList.remove('sbc-text-animate');
  ['kicker','heading','description'].forEach((key,index)=>{
   const el=copy.querySelector('[data-hero-copy="'+key+'"]');if(el)el.textContent=String(values[index]||'');
  });
+ void copy.offsetWidth;
+ copy.classList.add('sbc-text-animate');
 };
 function show(n){
- slides[i].classList.remove('active');dots[i].classList.remove('active');
+ dots[i].classList.remove('active');
  i=(n+slides.length)%slides.length;
- slides[i].classList.add('active');dots[i].classList.add('active');
- window.sbcApplyHomeIntroCopy();
+ dots[i].classList.add('active');
 }
 dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
 let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
+let textTimer;
+function restartText(){
+ clearInterval(textTimer);
+ textTimer=setInterval(()=>{
+  textIndex=(textIndex+1)%homeIntros.length;
+  window.sbcApplyHomeIntroCopy();
+ },4500);
+}
+window.sbcApplyHomeIntroCopy();
+restartText();
 (async()=>{
  try{
   const response=await fetch('/api/homeintro',{cache:'no-store'});
