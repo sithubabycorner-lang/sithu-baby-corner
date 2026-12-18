@@ -4045,19 +4045,14 @@ function show(n){
  dots[i].classList.remove('active');
  i=(n+slides.length)%slides.length;
  dots[i].classList.add('active');
+ /* Keep each introduction paired with its matching photo.
+    The text transition runs independently inside sbcApplyHomeIntroCopy(). */
+ textIndex=i;
+ window.sbcApplyHomeIntroCopy();
 }
 dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
 let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
-let textTimer;
-function restartText(){
- clearInterval(textTimer);
- textTimer=setInterval(()=>{
-  textIndex=(textIndex+1)%homeIntros.length;
-  window.sbcApplyHomeIntroCopy();
- },4500);
-}
 window.sbcApplyHomeIntroCopy();
-restartText();
 (async()=>{
  try{
   const response=await fetch('/api/homeintro',{cache:'no-store'});
