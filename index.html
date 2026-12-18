@@ -2159,26 +2159,29 @@ button,.btn,input,textarea,select {
 </style>
 
 <style id="sbc-hero-slider-motion-fix">
-/* Run the hero photo carousel independently of JavaScript.
-   Important: do not force opacity:0!important here; that would hide every photo
-   and also prevent the keyframe animation from making them visible. */
-#sbc-home-photo-slider{isolation:isolate}
+/* Smooth overlapping cross-fades: the next photo starts appearing
+   before the outgoing photo finishes fading, preventing a white/blank flash. */
+#sbc-home-photo-slider{
+  isolation:isolate;
+  background:#253747!important;
+}
 #sbc-home-photo-slider .slide{
   z-index:1;
   opacity:0;
   transform:scale(1.045);
   animation:sbc-hero-photo-cycle 18s linear infinite;
   will-change:opacity,transform;
+  backface-visibility:hidden;
 }
 #sbc-home-photo-slider .slide:nth-child(1){animation-delay:0s}
 #sbc-home-photo-slider .slide:nth-child(2){animation-delay:-13.5s}
 #sbc-home-photo-slider .slide:nth-child(3){animation-delay:-9s}
 #sbc-home-photo-slider .slide:nth-child(4){animation-delay:-4.5s}
 @keyframes sbc-hero-photo-cycle{
-  0%{opacity:1;transform:scale(1.045)}
-  4%{opacity:1;transform:scale(1.035)}
-  20%{opacity:1;transform:scale(1)}
-  25%{opacity:0;transform:scale(1.015)}
+  0%{opacity:0;transform:scale(1.045)}
+  5%{opacity:1;transform:scale(1.035)}
+  25%{opacity:1;transform:scale(1)}
+  30%{opacity:0;transform:scale(1.015)}
   100%{opacity:0;transform:scale(1.045)}
 }
 #sbc-home-photo-slider .slide.active{z-index:1}
