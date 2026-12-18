@@ -1263,11 +1263,20 @@
       background:rgba(255,255,255,.90);backdrop-filter:blur(10px);
       box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
-    /* Text entrance is controlled independently by the hero text script. */
+    /* Text elements animate inside the stationary glass panel, independently of the photos. */
     #sbc-home-photo-slider .copy .kicker,
     #sbc-home-photo-slider .copy h1,
-    #sbc-home-photo-slider .copy p{
-      opacity:1;animation:none;transform:none
+    #sbc-home-photo-slider .copy p{opacity:1;transform:none}
+    #sbc-home-photo-slider .copy .sbc-hero-copy-motion{
+      animation:sbc-hero-copy-enter .78s cubic-bezier(.2,.75,.25,1) both;
+      will-change:opacity,transform
+    }
+    #sbc-home-photo-slider .copy .kicker.sbc-hero-copy-motion{animation-delay:.06s}
+    #sbc-home-photo-slider .copy h1.sbc-hero-copy-motion{animation-delay:.18s}
+    #sbc-home-photo-slider .copy p.sbc-hero-copy-motion{animation-delay:.30s}
+    @keyframes sbc-hero-copy-enter{
+      from{opacity:0;transform:translateX(-22px)}
+      to{opacity:1;transform:translateX(0)}
     }
     #sbc-home-photo-slider .copy .kicker{
       display:block;font-size:clamp(12px,1.05vw,14px);letter-spacing:1.35px;
@@ -4031,18 +4040,14 @@ function applyHeroText(index,animate=true){
  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
  textElements.forEach((el,index)=>{
   if(!el)return;
-  el.style.transition='none';
-  el.style.opacity=animate?'0':'1';
-  el.style.transform=animate?'translateX(-24px)':'none';
+  /* Restart the element's own CSS keyframe; no transition or photo state involved. */
+  el.classList.remove('sbc-hero-copy-motion');
+  el.style.opacity='1';
+  el.style.transform='none';
   el.textContent=String(values[index]||'');
   if(!animate)return;
   void el.offsetWidth;
-  requestAnimationFrame(()=>{
-   el.style.transition='opacity 700ms ease, transform 700ms ease';
-   el.style.transitionDelay=[0,120,240][index]+'ms';
-   el.style.opacity='1';
-   el.style.transform='translateX(0)';
-  });
+  el.classList.add('sbc-hero-copy-motion');
  });
 }
 window.sbcApplyHomeIntroCopy=()=>applyHeroText(textIndex,false);
@@ -4072,7 +4077,7 @@ setInterval(rotateHeroText,5200);
     slides[index].style.backgroundImage='url("'+item.imageUrl.replace(/["\\]/g,'')+'")';
    }
   });
-  window.sbcApplyHomeIntroCopy();
+  applyHeroText(textIndex,true);
  }catch(error){/* Keep the four built-in introductions if the content API is unavailable. */}
 })();
 </script>
