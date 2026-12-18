@@ -4028,16 +4028,17 @@ window.sbcApplyHomeIntroCopy=()=>{
  const textElements=['kicker','heading','description'].map(key=>copy.querySelector('[data-hero-copy="'+key+'"]'));
  textElements.forEach((el,index)=>{
   if(!el)return;
-  if(el.getAnimations)el.getAnimations().forEach(animation=>animation.cancel());
+  el.style.transition='none';
+  el.style.opacity='0';
+  el.style.transform='translateX(-28px)';
   el.textContent=String(values[index]||'');
-  el.style.opacity='1';
-  el.style.transform='none';
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof el.animate==='function'){
-   el.animate(
-    [{opacity:0,transform:'translateX(-28px)'},{opacity:1,transform:'translateX(0)'}],
-    {duration:950,delay:[80,230,380][index],easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
-   );
-  }
+  void el.offsetWidth;
+  requestAnimationFrame(()=>{
+   el.style.transition='opacity 950ms cubic-bezier(.2,.75,.25,1), transform 950ms cubic-bezier(.2,.75,.25,1)';
+   el.style.transitionDelay=[80,230,380][index]+'ms';
+   el.style.opacity='1';
+   el.style.transform='translateX(0)';
+  });
  });
 };
 function show(n){
