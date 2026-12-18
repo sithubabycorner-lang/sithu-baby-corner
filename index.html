@@ -4036,7 +4036,7 @@ renderSelected();
  }));
 })();
 
-/* Homepage copy: isolated, text-only rotation using the Web Animations API. */
+/* Homepage copy: independent text rotation; animation support is optional. */
 (function(){
  const defaults=[
   {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
@@ -4052,7 +4052,10 @@ renderSelected();
    root.querySelector('.copy [data-hero-copy="heading"]'),
    root.querySelector('.copy [data-hero-copy="description"]')
   ];
-  if(nodes.some(node=>!node))return;
+  if(nodes.some(node=>!node)){
+   console.warn('[SBC hero copy] Required text elements were not found.');
+   return;
+  }
   let items=defaults.map(item=>({...item}));
   let index=0;
   function applyCopy(next,animate){
@@ -4063,21 +4066,28 @@ renderSelected();
     ?[item.kickerSi,item.headingSi,item.descriptionSi]
     :[item.kickerEn,item.headingEn,item.descriptionEn];
    nodes.forEach((node,n)=>{
-    node.getAnimations().forEach(animation=>animation.cancel());
     node.textContent=String(values[n]||'');
+    if(typeof node.getAnimations==='function'){
+     try{node.getAnimations().forEach(animation=>animation.cancel());}catch(error){}
+    }
     node.style.opacity='1';
     node.style.transform='none';
-    if(animate){
-     node.animate(
-      [{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],
-      {duration:780,delay:[60,180,300][n],easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
-     );
+    if(animate&&typeof node.animate==='function'){
+     try{
+      node.animate(
+       [{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],
+       {duration:780,delay:[60,180,300][n],easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
+      );
+     }catch(error){}
     }
    });
   }
   window.sbcApplyHomeIntroCopy=()=>applyCopy(index,false);
+  /* Start the text cycle before optional visual effects are attempted. */
+  window.setInterval(()=>{
+   try{applyCopy(index+1,true);}catch(error){console.error('[SBC hero copy] Rotation error:',error);}
+  },5200);
   applyCopy(0,true);
-  window.setInterval(()=>applyCopy(index+1,true),5200);
   window.fetch('/api/homeintro',{cache:'no-store'})
    .then(response=>response.ok?response.json():null)
    .then(payload=>{
@@ -4087,7 +4097,7 @@ renderSelected();
     items.forEach((item,n)=>{
      if(item.imageUrl&&/^https?:\/\//i.test(item.imageUrl)){
       const photo=root.querySelectorAll('.slide')[n];
-      if(photo)photo.style.backgroundImage='url("'+item.imageUrl.replace(/["\\]/g,'')+'")';
+      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.replace(/["\\]/g,'') + '")';
      }
     });
     applyCopy(index,true);
