@@ -4061,7 +4061,7 @@ dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
 let timer;
 function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}
 restart();
-applyHeroText(0,false);
+applyHeroText(0,true);
 /* Text runs on its own clock, separate from the photo slideshow. */
 setInterval(rotateHeroText,5200);
 (async()=>{
