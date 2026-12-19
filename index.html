@@ -4106,9 +4106,9 @@ renderSelected();
     if(!incoming||incoming.length!==4)return;
     items=defaults.map((fallback,n)=>({...fallback,...incoming[n]}));
     items.forEach((item,n)=>{
-     if(item.imageUrl&&/^https?:\\/\\//i.test(item.imageUrl)){
+     if(typeof item.imageUrl==='string'&&(item.imageUrl.startsWith('https://')||item.imageUrl.startsWith('http://'))){
       const photo=photoRoot.querySelectorAll('.slide')[n];
-      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.replace(/["\\\\]/g,'') + '")';
+      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.split('"').join('') + '")';
      }
     });
     applyCopy(index,true);
