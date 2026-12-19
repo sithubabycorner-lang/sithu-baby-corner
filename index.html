@@ -1247,10 +1247,11 @@
 
 
     /* Independent photo stage and copy overlay. */
-    .sbc-home-hero-stage{position:relative;height:clamp(330px,48vw,560px);overflow:hidden;background:#eee}
-    .sbc-home-hero-stage > #sbc-home-photo-slider{height:100%}
-    .sbc-home-hero-copy-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
+    .sbc-home-hero-stage{position:relative;isolation:isolate;height:clamp(330px,48vw,560px);overflow:hidden;background:#eee}
+    .sbc-home-hero-stage > #sbc-home-photo-slider{position:relative;z-index:0;height:100%}
+    .sbc-home-hero-copy-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
     .sbc-home-hero-copy-layer .copy{pointer-events:auto}
+    @media(max-width:600px){.sbc-home-hero-stage{height:clamp(270px,72vw,390px)}}
     .slider{position:relative;height:clamp(330px,48vw,560px);overflow:hidden;background:#eee}
     .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.025);transition:opacity 1.1s ease,transform 6s ease}
     .slide.active{opacity:1;transform:scale(1)}
@@ -4051,7 +4052,7 @@ renderSelected();
  }));
 })();
 
-/* Homepage copy: CSS-driven text animation, independent of the photo slideshow. */
+/* Homepage copy: Web Animations API, independent of the photo slideshow. */
 (function(){
  const defaults=[
   {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
@@ -4059,16 +4060,22 @@ renderSelected();
   {kickerEn:'A SOFTER START TO EVERY DAY',headingEn:'Beautiful comforts for your little one',descriptionEn:'Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.',kickerSi:'සෑම දිනකම මෘදු ආරම්භයක්',headingSi:'ඔබේ පුංචි පැටියාට සුන්දර සුවපහසුවක්',descriptionSi:'මෘදු ළදරු ඇඳ ඇතිරිලි, ආකර්ෂණීය නර්සරි උපාංග සහ සැලකිල්ලෙන් තෝරාගත් අවශ්‍ය දෑ සමඟ උණුසුම්, සන්සුන් අවකාශයක් නිර්මාණය කරන්න.'},
   {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
  ];
- const motionClasses=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'];
+ const motions=[
+  [{opacity:0,transform:'translate3d(-34px,0,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
+  [{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
+  [{opacity:0,transform:'translate3d(34px,0,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
+  [{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}]
+ ];
  function init(){
-  const root=document.getElementById('sbc-home-photo-slider');
-  if(!root)return;
+  const photoRoot=document.getElementById('sbc-home-photo-slider');
+  const copyRoot=document.getElementById('sbc-home-hero-copy');
+  if(!photoRoot||!copyRoot){console.error('[SBC hero] Required photo or copy layer is missing.');return;}
   const nodes=[
-   document.querySelector('#sbc-home-hero-copy [data-hero-copy="kicker"]'),
-   document.querySelector('#sbc-home-hero-copy [data-hero-copy="heading"]'),
-   document.querySelector('#sbc-home-hero-copy [data-hero-copy="description"]')
+   copyRoot.querySelector('[data-hero-copy="kicker"]'),
+   copyRoot.querySelector('[data-hero-copy="heading"]'),
+   copyRoot.querySelector('[data-hero-copy="description"]')
   ];
-  if(nodes.some(node=>!node)){console.error('[SBC hero copy] Text elements missing.');return;}
+  if(nodes.some(node=>!node)){console.error('[SBC hero] One or more copy elements are missing.');return;}
   let items=defaults.map(item=>({...item}));
   let index=0;
   function applyCopy(next,animate){
@@ -4076,17 +4083,20 @@ renderSelected();
    const item=items[index]||defaults[0];
    const si=document.body.dataset.sbcLanguage==='si';
    const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
-   const motion=motionClasses[index%motionClasses.length];
    nodes.forEach((node,n)=>{
-    node.classList.remove(...motionClasses);
+    node.getAnimations().forEach(animation=>animation.cancel());
     node.textContent=String(values[n]||'');
     if(animate){
-     void node.offsetWidth;
-     node.classList.add(motion);
+     node.animate(motions[index%motions.length],{
+      duration:900,
+      delay:n*120,
+      easing:index%4===3?'cubic-bezier(.16,1,.3,1)':'cubic-bezier(.2,.75,.25,1)',
+      fill:'both'
+     });
     }
    });
   }
-  window.sbcApplyHomeIntroCopy=()=>applyCopy(index,false);
+  window.sbcApplyHomeIntroCopy=()=>applyCopy(index,true);
   applyCopy(0,true);
   window.setInterval(()=>applyCopy(index+1,true),5000);
   window.fetch('/api/homeintro',{cache:'no-store'})
@@ -4096,11 +4106,12 @@ renderSelected();
     if(!incoming||incoming.length!==4)return;
     items=defaults.map((fallback,n)=>({...fallback,...incoming[n]}));
     items.forEach((item,n)=>{
-     if(item.imageUrl&&/^https?:\/\//i.test(item.imageUrl)){
-      const photo=root.querySelectorAll('.slide')[n];
-      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.replace(/["\\]/g,'') + '")';
+     if(item.imageUrl&&/^https?:\\/\\//i.test(item.imageUrl)){
+      const photo=photoRoot.querySelectorAll('.slide')[n];
+      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.replace(/["\\\\]/g,'') + '")';
      }
     });
+    applyCopy(index,true);
    })
    .catch(()=>{/* Built-in bilingual text remains available. */});
  }
