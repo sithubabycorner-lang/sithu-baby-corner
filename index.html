@@ -1263,21 +1263,19 @@
       background:rgba(255,255,255,.90);backdrop-filter:blur(10px);
       box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
-    /* Text elements animate inside the stationary glass panel, independently of the photos. */
-    #sbc-home-photo-slider .copy .kicker,
-    #sbc-home-photo-slider .copy h1,
-    #sbc-home-photo-slider .copy p{opacity:1;transform:none}
-    #sbc-home-photo-slider .copy .sbc-hero-copy-motion{
-      animation:sbc-hero-copy-enter .78s cubic-bezier(.2,.75,.25,1) both;
-      will-change:opacity,transform
-    }
-    #sbc-home-photo-slider .copy .kicker.sbc-hero-copy-motion{animation-delay:.06s}
-    #sbc-home-photo-slider .copy h1.sbc-hero-copy-motion{animation-delay:.18s}
-    #sbc-home-photo-slider .copy p.sbc-hero-copy-motion{animation-delay:.30s}
-    @keyframes sbc-hero-copy-enter{
-      from{opacity:0;transform:translateX(-22px)}
-      to{opacity:1;transform:translateX(0)}
-    }
+    /* The panel stays fixed; only its three text elements receive entry animations. */
+    #sbc-home-photo-slider .copy [data-hero-copy]{opacity:1;transform:none;will-change:opacity,transform}
+    #sbc-home-photo-slider .copy .sbc-copy-enter-left{animation:sbc-copy-enter-left .85s cubic-bezier(.2,.75,.25,1) both}
+    #sbc-home-photo-slider .copy .sbc-copy-fade-up{animation:sbc-copy-fade-up .8s ease-out both}
+    #sbc-home-photo-slider .copy .sbc-copy-enter-right{animation:sbc-copy-enter-right .85s cubic-bezier(.2,.75,.25,1) both}
+    #sbc-home-photo-slider .copy .sbc-copy-soft-zoom{animation:sbc-copy-soft-zoom .9s ease-out both}
+    #sbc-home-photo-slider .copy .kicker{animation-delay:.04s}
+    #sbc-home-photo-slider .copy h1{animation-delay:.16s}
+    #sbc-home-photo-slider .copy p{animation-delay:.28s}
+    @keyframes sbc-copy-enter-left{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes sbc-copy-fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes sbc-copy-enter-right{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes sbc-copy-soft-zoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
     #sbc-home-photo-slider .copy .kicker{
       display:block;font-size:clamp(12px,1.05vw,14px);letter-spacing:1.35px;
       font-weight:800;color:#936b89;margin:0 0 11px
@@ -4036,7 +4034,7 @@ renderSelected();
  }));
 })();
 
-/* Homepage copy: independent text rotation; animation support is optional. */
+/* Homepage copy: CSS-driven text animation, independent of the photo slideshow. */
 (function(){
  const defaults=[
   {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
@@ -4044,6 +4042,7 @@ renderSelected();
   {kickerEn:'A SOFTER START TO EVERY DAY',headingEn:'Beautiful comforts for your little one',descriptionEn:'Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.',kickerSi:'සෑම දිනකම මෘදු ආරම්භයක්',headingSi:'ඔබේ පුංචි පැටියාට සුන්දර සුවපහසුවක්',descriptionSi:'මෘදු ළදරු ඇඳ ඇතිරිලි, ආකර්ෂණීය නර්සරි උපාංග සහ සැලකිල්ලෙන් තෝරාගත් අවශ්‍ය දෑ සමඟ උණුසුම්, සන්සුන් අවකාශයක් නිර්මාණය කරන්න.'},
   {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
  ];
+ const motionClasses=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'];
  function init(){
   const root=document.getElementById('sbc-home-photo-slider');
   if(!root)return;
@@ -4052,42 +4051,27 @@ renderSelected();
    root.querySelector('.copy [data-hero-copy="heading"]'),
    root.querySelector('.copy [data-hero-copy="description"]')
   ];
-  if(nodes.some(node=>!node)){
-   console.warn('[SBC hero copy] Required text elements were not found.');
-   return;
-  }
+  if(nodes.some(node=>!node)){console.error('[SBC hero copy] Text elements missing.');return;}
   let items=defaults.map(item=>({...item}));
   let index=0;
   function applyCopy(next,animate){
    index=(next+items.length)%items.length;
    const item=items[index]||defaults[0];
-   const sinhala=document.body.dataset.sbcLanguage==='si';
-   const values=sinhala
-    ?[item.kickerSi,item.headingSi,item.descriptionSi]
-    :[item.kickerEn,item.headingEn,item.descriptionEn];
+   const si=document.body.dataset.sbcLanguage==='si';
+   const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
+   const motion=motionClasses[index%motionClasses.length];
    nodes.forEach((node,n)=>{
+    node.classList.remove(...motionClasses);
     node.textContent=String(values[n]||'');
-    if(typeof node.getAnimations==='function'){
-     try{node.getAnimations().forEach(animation=>animation.cancel());}catch(error){}
-    }
-    node.style.opacity='1';
-    node.style.transform='none';
-    if(animate&&typeof node.animate==='function'){
-     try{
-      node.animate(
-       [{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],
-       {duration:780,delay:[60,180,300][n],easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
-      );
-     }catch(error){}
+    if(animate){
+     void node.offsetWidth;
+     node.classList.add(motion);
     }
    });
   }
   window.sbcApplyHomeIntroCopy=()=>applyCopy(index,false);
-  /* Start the text cycle before optional visual effects are attempted. */
-  window.setInterval(()=>{
-   try{applyCopy(index+1,true);}catch(error){console.error('[SBC hero copy] Rotation error:',error);}
-  },5200);
   applyCopy(0,true);
+  window.setInterval(()=>applyCopy(index+1,true),5000);
   window.fetch('/api/homeintro',{cache:'no-store'})
    .then(response=>response.ok?response.json():null)
    .then(payload=>{
@@ -4100,15 +4084,11 @@ renderSelected();
       if(photo)photo.style.backgroundImage='url("' + item.imageUrl.replace(/["\\]/g,'') + '")';
      }
     });
-    applyCopy(index,true);
    })
-   .catch(()=>{/* Keep the built-in bilingual introductions if the content API is unavailable. */});
+   .catch(()=>{/* Built-in bilingual text remains available. */});
  }
- if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',init,{once:true});
- }else{
-  init();
- }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
 })();
 </script>
 
