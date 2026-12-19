@@ -1456,6 +1456,17 @@ footer{background:#29495c;color:#fff;padding:30px 18px;margin-top:25px}
  .selected-item{grid-template-columns:minmax(0,1fr) 76px 76px;gap:7px;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* The hero copy has an explicit motion request; preserve its four CSS entrances
+   even when the device asks the rest of the page to reduce motion. */
+@media(prefers-reduced-motion:reduce){
+ #sbc-home-photo-slider .copy .sbc-copy-enter-left{animation:sbc-copy-enter-left .85s cubic-bezier(.2,.75,.25,1) both!important}
+ #sbc-home-photo-slider .copy .sbc-copy-fade-up{animation:sbc-copy-fade-up .8s ease-out both!important}
+ #sbc-home-photo-slider .copy .sbc-copy-enter-right{animation:sbc-copy-enter-right .85s cubic-bezier(.2,.75,.25,1) both!important}
+ #sbc-home-photo-slider .copy .sbc-copy-soft-zoom{animation:sbc-copy-soft-zoom .9s ease-out both!important}
+ #sbc-home-photo-slider .copy .kicker{animation-delay:.04s!important}
+ #sbc-home-photo-slider .copy h1{animation-delay:.16s!important}
+ #sbc-home-photo-slider .copy p{animation-delay:.28s!important}
+}
 
 /* StorefrontKit-inspired individual product detail and quick-cart actions */
 .sbc-product-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
