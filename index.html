@@ -1268,10 +1268,10 @@
       backdrop-filter:blur(10px);box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
     .sbc-home-hero-copy-layer [data-hero-copy]{display:block;opacity:1;transform:none;will-change:opacity,transform}
-    .sbc-home-hero-copy-layer .sbc-copy-enter-left{animation:sbc-copy-enter-left .85s cubic-bezier(.2,.75,.25,1) both}
-    .sbc-home-hero-copy-layer .sbc-copy-fade-up{animation:sbc-copy-fade-up .8s ease-out both}
-    .sbc-home-hero-copy-layer .sbc-copy-enter-right{animation:sbc-copy-enter-right .85s cubic-bezier(.2,.75,.25,1) both}
-    .sbc-home-hero-copy-layer .sbc-copy-soft-zoom{animation:sbc-copy-soft-zoom .9s ease-out both}
+    .sbc-home-hero-copy-layer [data-hero-copy].sbc-copy-enter-left{animation:sbc-copy-enter-left .85s cubic-bezier(.2,.75,.25,1) both}
+    .sbc-home-hero-copy-layer [data-hero-copy].sbc-copy-fade-up{animation:sbc-copy-fade-up .8s ease-out both}
+    .sbc-home-hero-copy-layer [data-hero-copy].sbc-copy-enter-right{animation:sbc-copy-enter-right .85s cubic-bezier(.2,.75,.25,1) both}
+    .sbc-home-hero-copy-layer [data-hero-copy].sbc-copy-soft-zoom{animation:sbc-copy-soft-zoom .9s ease-out both}
     .sbc-home-hero-copy-layer .copy .kicker{animation-delay:.04s}
     .sbc-home-hero-copy-layer .copy h1{animation-delay:.16s}
     .sbc-home-hero-copy-layer .copy p{animation-delay:.28s}
@@ -4087,23 +4087,14 @@ renderSelected();
    const si=document.body.dataset.sbcLanguage==='si';
    const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
    nodes.forEach((node,n)=>{
-    /* Content rotation is independent: update text before attempting animation. */
+    /* Restart a real CSS animation on each text element; keep the panel and photos untouched. */
     node.textContent=String(values[n]||'');
     node.dataset.heroSlide=String(index);
-    try{
-     if(typeof node.getAnimations==='function'){
-      node.getAnimations().forEach(animation=>animation.cancel());
-     }
-     if(animate&&typeof node.animate==='function'){
-      node.animate(motions[index%motions.length],{
-       duration:900,
-       delay:n*120,
-       easing:index%4===3?'cubic-bezier(.16,1,.3,1)':'cubic-bezier(.2,.75,.25,1)',
-       fill:'both'
-      });
-     }
-    }catch(animationError){
-     console.warn('[SBC hero] Text updated; animation unavailable.',animationError);
+    node.classList.remove('sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom');
+    if(animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+     void node.offsetWidth;
+     const motion=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'][index%4];
+     node.classList.add(motion);
     }
    });
   }
