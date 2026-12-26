@@ -2335,22 +2335,72 @@ button,.btn,input,textarea,select {
 }
 </style>
 <script id="sbc-home-copy-rotation">
-/* Rotate only the left-side text every five seconds; photo slideshow remains independent. */
+/* Load the four editable text introductions from SBC Management.
+   This controls text only; the photo slideshow remains fully independent. */
 (function(){
  const copy=document.querySelector('.sbc-home-hero-copy');
  if(!copy||copy.dataset.rotationReady==='true')return;
- const slides=Array.from(copy.querySelectorAll('.sbc-home-copy-slide'));
- if(slides.length<2)return;
- copy.dataset.rotationReady='true';
- let current=slides.findIndex(slide=>slide.classList.contains('is-active'));
- if(current<0)current=0;
- window.setInterval(function(){
-   slides[current].classList.remove('is-active');
-   slides[current].setAttribute('aria-hidden','true');
-   current=(current+1)%slides.length;
-   slides[current].classList.add('is-active');
-   slides[current].setAttribute('aria-hidden','false');
- },5000);
+ const language=()=>{
+   const path=window.location.pathname.replace(/\\/+$/,'')||'/';
+   const params=new URLSearchParams(window.location.search);
+   return document.body.dataset.sbcLanguage || ((path==='/si'||path.startsWith('/si/')||params.get('lang')==='si')?'si':'en');
+ };
+ const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ function headingMarkup(value){
+   const heading=String(value||'').trim();
+   const comma=heading.indexOf(',');
+   if(comma>=0){
+     const first=heading.slice(0,comma+1).trim();
+     const second=heading.slice(comma+1).trim();
+     return escapeHtml(first)+'<br><span>'+escapeHtml(second)+'</span>';
+   }
+   return escapeHtml(heading);
+ }
+ function startRotation(){
+   const slides=Array.from(copy.querySelectorAll('.sbc-home-copy-slide'));
+   if(!slides.length)return;
+   let current=slides.findIndex(slide=>slide.classList.contains('is-active'));
+   if(current<0)current=0;
+   slides.forEach((slide,index)=>{
+     slide.classList.toggle('is-active',index===current);
+     slide.setAttribute('aria-hidden',index===current?'false':'true');
+   });
+   if(copy.dataset.rotationReady==='true')return;
+   copy.dataset.rotationReady='true';
+   if(slides.length>1)window.setInterval(function(){
+     slides[current].classList.remove('is-active');
+     slides[current].setAttribute('aria-hidden','true');
+     current=(current+1)%slides.length;
+     slides[current].classList.add('is-active');
+     slides[current].setAttribute('aria-hidden','false');
+   },5000);
+ }
+ async function loadManagedIntroductions(){
+   try{
+     const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+     if(!response.ok)throw new Error('Homepage introductions are not available.');
+     const payload=await response.json();
+     const data=payload&&payload.data?payload.data:payload;
+     const items=Array.isArray(data.texts)&&data.texts.length?data.texts:(Array.isArray(data.slides)?data.slides:[]);
+     if(!items.length)throw new Error('No homepage text introductions were returned.');
+     const lang=language();
+     const slides=items.slice(0,4).map((item,index)=>{
+       const kicker=item[(lang==='si'?'kickerSi':'kickerEn')]||item.kickerEn||'';
+       const heading=item[(lang==='si'?'headingSi':'headingEn')]||item.headingEn||'';
+       const description=item[(lang==='si'?'descriptionSi':'descriptionEn')]||item.descriptionEn||'';
+       return '<div class="sbc-home-copy-slide'+(index===0?' is-active':'')+'" aria-hidden="'+(index===0?'false':'true')+'">'+
+         '<h1>'+headingMarkup(kicker)+'</h1>'+
+         '<h2>'+escapeHtml(heading)+'</h2>'+
+         '<p>'+escapeHtml(description)+'</p>'+
+       '</div>';
+     }).join('');
+     if(slides)copy.innerHTML=slides;
+   }catch(error){
+     /* Keep the built-in homepage copy visible if the API is temporarily unavailable. */
+   }
+   startRotation();
+ }
+ loadManagedIntroductions();
 })();
 </script>
 
