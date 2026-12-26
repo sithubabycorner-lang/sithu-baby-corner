@@ -4096,7 +4096,7 @@ renderSelected();
   window.fetch('/api/homeintro',{cache:'no-store'})
    .then(response=>response.ok?response.json():null)
    .then(payload=>{
-    const slides=payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null;
+    const slides=payload&&payload.data&&Array.isArray(payload.data.texts)?payload.data.texts:(payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null);
     if(!slides||slides.length!==4)return;
     items=defaults.map((fallback,n)=>({...fallback,...slides[n]}));
     render(index<0?0:index,true);
