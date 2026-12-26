@@ -2285,16 +2285,17 @@ button,.btn,input,textarea,select {
 </section>
 
   <div class="sbc-home-hero-copy" aria-label="Sithu Baby Corner introductions">
-    <div class="sbc-home-copy-slide is-active" aria-hidden="false">
-      <span class="sbc-home-hero-eyebrow">SITHU BABY CORNER</span>
-      <h1>LITTLE MOMENTS,<br><span>BIG LOVE</span></h1>
-      <h2>Made with love for every little dream</h2>
-      <p>From cosy bedding to gentle nursery essentials, find lovely pieces to make your baby’s first days even more special.</p>
-    </div>
-    <div class="sbc-home-copy-slide" aria-hidden="true">
-      <h1>A SOFTER START<br><span>TO EVERY DAY</span></h1>
-      <h2>Beautiful comforts for your little one</h2>
-      <p>Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.</p>
+    <div class="sbc-home-copy-slides" id="sbc-home-copy-slides">
+      <div class="sbc-home-copy-slide is-active" aria-hidden="false">
+        <h1>LITTLE MOMENTS, BIG LOVE</h1>
+        <h2>Made with love for every little dream</h2>
+        <p>From cosy bedding to gentle nursery essentials, find lovely pieces to make your baby’s first days even more special.</p>
+      </div>
+      <div class="sbc-home-copy-slide" aria-hidden="true">
+        <h1>A SOFTER START TO EVERY DAY</h1>
+        <h2>Beautiful comforts for your little one</h2>
+        <p>Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -2335,22 +2336,59 @@ button,.btn,input,textarea,select {
 }
 </style>
 <script id="sbc-home-copy-rotation">
-/* Rotate only the left-side text every five seconds; photo slideshow remains independent. */
+/* Text is managed in SBC Management. This timer rotates copy only, never the photo slideshow. */
 (function(){
  const copy=document.querySelector('.sbc-home-hero-copy');
- if(!copy||copy.dataset.rotationReady==='true')return;
- const slides=Array.from(copy.querySelectorAll('.sbc-home-copy-slide'));
- if(slides.length<2)return;
+ const host=document.getElementById('sbc-home-copy-slides');
+ if(!copy||!host||copy.dataset.rotationReady==='true')return;
  copy.dataset.rotationReady='true';
- let current=slides.findIndex(slide=>slide.classList.contains('is-active'));
- if(current<0)current=0;
- window.setInterval(function(){
-   slides[current].classList.remove('is-active');
-   slides[current].setAttribute('aria-hidden','true');
-   current=(current+1)%slides.length;
-   slides[current].classList.add('is-active');
-   slides[current].setAttribute('aria-hidden','false');
- },5000);
+ let current=0;
+ function render(items){
+   const valid=Array.isArray(items)?items.filter(item=>item&&
+     (String(item.kickerEn||'').trim()||String(item.headingEn||'').trim()||String(item.descriptionEn||'').trim())):[];
+   if(!valid.length)return;
+   host.replaceChildren();
+   valid.slice(0,4).forEach(function(item,index){
+     const slide=document.createElement('div');
+     slide.className='sbc-home-copy-slide'+(index===0?' is-active':'');
+     slide.setAttribute('aria-hidden',index===0?'false':'true');
+     const title=document.createElement('h1');
+     title.textContent=String(item.kickerEn||'').trim();
+     const subtitle=document.createElement('h2');
+     subtitle.textContent=String(item.headingEn||'').trim();
+     const description=document.createElement('p');
+     description.textContent=String(item.descriptionEn||'').trim();
+     if(title.textContent)slide.appendChild(title);
+     if(subtitle.textContent)slide.appendChild(subtitle);
+     if(description.textContent)slide.appendChild(description);
+     host.appendChild(slide);
+   });
+   current=0;
+ }
+ async function loadManagedText(){
+   try{
+     const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store'});
+     if(!response.ok)return;
+     const payload=await response.json();
+     if(payload&&payload.success===false)return;
+     const data=payload&&payload.data?payload.data:payload;
+     render(data&&Array.isArray(data.texts)?data.texts:(data&&data.slides));
+   }catch(error){
+     /* Keep the local fallback copy visible if the public settings API is unavailable. */
+   }
+ }
+ function rotate(){
+   const slides=Array.from(host.querySelectorAll('.sbc-home-copy-slide'));
+   if(slides.length<2)return;
+   window.setInterval(function(){
+     slides[current].classList.remove('is-active');
+     slides[current].setAttribute('aria-hidden','true');
+     current=(current+1)%slides.length;
+     slides[current].classList.add('is-active');
+     slides[current].setAttribute('aria-hidden','false');
+   },5000);
+ }
+ loadManagedText().finally(rotate);
 })();
 </script>
 
