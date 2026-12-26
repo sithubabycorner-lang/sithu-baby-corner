@@ -4091,7 +4091,7 @@ renderSelected();
     node.textContent=String(values[n]||'');
     node.dataset.heroSlide=String(index);
     node.classList.remove('sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom');
-    if(animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(animate){
      void node.offsetWidth;
      const motion=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'][index%4];
      node.classList.add(motion);
