@@ -4048,8 +4048,8 @@ async function sbcRefreshHomepageIntro(){
   if(!incoming||incoming.length!==4)return;
   homeIntros=homeIntroDefaults.map((fallback,index)=>({...fallback,...incoming[index]}));
   homeIntros.forEach((item,index)=>{
-   if(item.imageUrl&&/^https?:\\/\\//i.test(item.imageUrl)){
-    slides[index].style.backgroundImage='url("'+item.imageUrl.replace(/["\\\\]/g,'')+'")';
+   if(item.imageUrl&&/^https?:\/\//i.test(item.imageUrl)){
+    slides[index].style.backgroundImage='url("'+item.imageUrl.replace(/["\\]/g,'')+'")';
    }
   });
   window.sbcApplyHomeIntroCopy();
