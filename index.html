@@ -4762,6 +4762,15 @@ body:has(.sk-store-nav) .sk-announcement{
 }
 </style>
 
+
+<style id="sbc-home-hero-copy-steady-position">
+/* Fade text without moving it, so all four introductions stay at the same
+   vertical position while the photo slideshow continues independently. */
+.sbc-home-hero-copy{animation:none!important}
+.sbc-home-copy-slide.is-active{animation:sbc-home-copy-steady-fade .65s ease both!important}
+@keyframes sbc-home-copy-steady-fade{from{opacity:0}to{opacity:1}}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
