@@ -2341,7 +2341,7 @@ button,.btn,input,textarea,select {
  const copy=document.querySelector('.sbc-home-hero-copy');
  if(!copy||copy.dataset.rotationReady==='true')return;
  const language=()=>{
-   const path=window.location.pathname.replace(/\\/+$/,'')||'/';
+   const path=window.location.pathname.replace(/\/+$/,'')||'/';
    const params=new URLSearchParams(window.location.search);
    return document.body.dataset.sbcLanguage || ((path==='/si'||path.startsWith('/si/')||params.get('lang')==='si')?'si':'en');
  };
