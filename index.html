@@ -4029,7 +4029,7 @@ renderSelected();
   if(!Array.isArray(photos)||photos.length!==slides.length)return;
   photos.forEach((photo,n)=>{
    const url=String(photo&&photo.imageUrl||'').trim();
-   if(/^https?:\\/\\//i.test(url))slides[n].style.backgroundImage='url("'+url.replace(/["\\\\]/g,'')+'")';
+   if(/^https?:\/\//i.test(url))slides[n].style.backgroundImage='url("'+url.replace(/["\\]/g,'')+'")';
   });
  };
 })();
