@@ -2303,9 +2303,9 @@ button,.btn,input,textarea,select {
 <style id="sbc-home-hero-copy-independent">
 /* Independent left-side introduction. Its one-time entrance never controls or listens to the photo slideshow. */
 .sbc-home-hero-copy{
- position:absolute;z-index:5;left:clamp(22px,7.2vw,112px);top:50%;
- width:min(43%,540px);transform:translateY(-50%);
- padding:clamp(20px,3vw,38px) 0;color:#fff;
+ position:absolute;z-index:5;left:clamp(26px,6.5vw,100px);top:50%;
+ width:min(46%,560px);transform:translateY(-50%);
+ padding:clamp(22px,3.2vw,40px) 0;color:#fff;
  text-align:left;pointer-events:none;
  animation:sbc-home-copy-enter 1.05s cubic-bezier(.2,.75,.25,1) both;
 }
@@ -2316,8 +2316,9 @@ button,.btn,input,textarea,select {
  display:inline-block;margin:0 0 14px;padding:7px 13px;border:1px solid rgba(255,255,255,.58);
  border-radius:30px;background:rgba(38,65,79,.28);font-size:11px;font-weight:800;letter-spacing:2px;
 }
-.sbc-home-hero-copy h1{margin:0 0 13px;color:#fff;font-size:clamp(35px,5.2vw,68px);font-weight:900;line-height:.99;letter-spacing:-1.8px;text-shadow:0 3px 18px rgba(18,36,48,.32)}
-.sbc-home-hero-copy h1 span{color:#ffe1eb}
+.sbc-home-hero-copy h1{margin:0 0 15px;color:#ffd1e2;font-size:clamp(36px,5.3vw,70px);font-weight:900;line-height:1.02;letter-spacing:-1.7px;text-shadow:0 3px 20px rgba(18,36,48,.4)}
+.sbc-home-hero-copy h1 .sbc-home-letter{display:inline-block;color:#ffd1e2;animation:sbc-home-letter-in .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sbc-home-letter-in{from{opacity:0;transform:translateY(15px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 .sbc-home-hero-copy h2{margin:0 0 12px;color:#fff;font-size:clamp(17px,2vw,25px);font-weight:700;line-height:1.3;text-shadow:0 2px 12px rgba(18,36,48,.3)}
 .sbc-home-hero-copy p{max-width:470px;margin:0;color:rgba(255,255,255,.96);font-size:clamp(13px,1.2vw,16px);font-weight:500;line-height:1.75;text-shadow:0 2px 10px rgba(18,36,48,.38)}
 @keyframes sbc-home-copy-enter{
@@ -2343,6 +2344,20 @@ button,.btn,input,textarea,select {
  if(!copy||!host||copy.dataset.rotationReady==='true')return;
  copy.dataset.rotationReady='true';
  let current=0;
+ /* Apply the same pink letter-by-letter entrance to the local fallback headings. */
+ host.querySelectorAll('.sbc-home-copy-slide h1').forEach(function(heading){
+   const value=heading.textContent.trim();
+   heading.setAttribute('aria-label',value);
+   heading.textContent='';
+   Array.from(value).forEach(function(character,letterIndex){
+     const letter=document.createElement('span');
+     letter.className='sbc-home-letter';
+     letter.setAttribute('aria-hidden','true');
+     letter.textContent=character===' '?'\\u00a0':character;
+     letter.style.animationDelay=(letterIndex*0.035)+'s';
+     heading.appendChild(letter);
+   });
+ });
  function render(items){
    const valid=Array.isArray(items)?items.filter(item=>item&&
      (String(item.kickerEn||'').trim()||String(item.headingEn||'').trim()||String(item.descriptionEn||'').trim())):[];
@@ -2353,7 +2368,16 @@ button,.btn,input,textarea,select {
      slide.className='sbc-home-copy-slide'+(index===0?' is-active':'');
      slide.setAttribute('aria-hidden',index===0?'false':'true');
      const title=document.createElement('h1');
-     title.textContent=String(item.kickerEn||'').trim();
+     const headingText=String(item.kickerEn||'').trim();
+     title.setAttribute('aria-label',headingText);
+     Array.from(headingText).forEach(function(character,letterIndex){
+       const letter=document.createElement('span');
+       letter.className='sbc-home-letter';
+       letter.setAttribute('aria-hidden','true');
+       letter.textContent=character===' '?'\\u00a0':character;
+       letter.style.animationDelay=(letterIndex*0.035)+'s';
+       title.appendChild(letter);
+     });
      const subtitle=document.createElement('h2');
      subtitle.textContent=String(item.headingEn||'').trim();
      const description=document.createElement('p');
