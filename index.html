@@ -4032,30 +4032,35 @@ renderSelected();
 </div>
 
 <script>
-/* Homepage photo slideshow: keep the proven photo cycle independent. */
+/* Homepage photo slideshow: independent rotation and independent photo data loading. */
 (function(){
  const root=document.getElementById('sbc-home-photo-slider');
- if(!root)return;
+ if(!root){console.error('[SBC photos] Slider element not found.');return;}
  const photoSlides=Array.from(root.querySelectorAll('.slide'));
  const photoDots=Array.from(root.querySelectorAll('.dot'));
- if(!photoSlides.length||!photoDots.length)return;
- let photoIndex=0;
+ if(!photoSlides.length){console.error('[SBC photos] No photo slides found.');return;}
+ let photoIndex=Math.max(0,photoSlides.findIndex(slide=>slide.classList.contains('active')));
  function showPhoto(next){
   if(photoSlides[photoIndex])photoSlides[photoIndex].classList.remove('active');
   if(photoDots[photoIndex])photoDots[photoIndex].classList.remove('active');
   photoIndex=(next+photoSlides.length)%photoSlides.length;
-  if(photoSlides[photoIndex])photoSlides[photoIndex].classList.add('active');
+  photoSlides[photoIndex].classList.add('active');
   if(photoDots[photoIndex])photoDots[photoIndex].classList.add('active');
  }
  let photoTimer=window.setInterval(()=>showPhoto(photoIndex+1),4500);
  photoDots.forEach((dot,n)=>dot.addEventListener('click',()=>{
-  showPhoto(n);
-  window.clearInterval(photoTimer);
-  photoTimer=window.setInterval(()=>showPhoto(photoIndex+1),4500);
+  showPhoto(n);window.clearInterval(photoTimer);photoTimer=window.setInterval(()=>showPhoto(photoIndex+1),4500);
  }));
+ window.sbcApplyHomeIntroPhotos=photos=>{
+  if(!Array.isArray(photos)||photos.length!==photoSlides.length)return;
+  photos.forEach((photo,n)=>{
+   const url=String(photo&&photo.imageUrl||'').trim();
+   if(/^https?:\\/\\//i.test(url))photoSlides[n].style.backgroundImage='url("'+url.replace(/["\\\\]/g,'')+'")';
+  });
+ };
 })();
 
-/* Homepage copy rotator: depends only on the text layer, never on the photo slider. */
+/* Homepage copy rotation and Management text data are independent of photos. */
 (function(){
  const defaults=[
   {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
@@ -4064,49 +4069,54 @@ renderSelected();
   {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
  ];
  const classNames=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'];
- function start(){
-  const root=document.getElementById('sbc-home-hero-copy');
-  if(!root){console.error('[SBC copy] Text layer #sbc-home-hero-copy was not found.');return;}
-  const nodes=[
-   root.querySelector('[data-hero-copy="kicker"]'),
-   root.querySelector('[data-hero-copy="heading"]'),
-   root.querySelector('[data-hero-copy="description"]')
-  ];
-  if(nodes.some(node=>!node)){console.error('[SBC copy] A text element is missing.');return;}
-  let items=defaults.map(item=>({...item}));
-  let index=-1;
-  function render(next,animate){
-   index=(next+items.length)%items.length;
-   const item=items[index]||defaults[0];
-   const isSinhala=document.body.dataset.sbcLanguage==='si';
-   const values=isSinhala?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
-   nodes.forEach((node,n)=>{
-    node.textContent=String(values[n]||'');
-    node.classList.remove(...classNames);
-    if(animate){
-     void node.offsetWidth;
-     node.classList.add(classNames[index%classNames.length]);
-    }
-   });
-  }
-  window.sbcApplyHomeIntroCopy=()=>render(index<0?0:index,true);
-  if(window.sbcHomeCopyTimer)window.clearInterval(window.sbcHomeCopyTimer);
-  render(0,true);
-  window.sbcHomeCopyTimer=window.setInterval(()=>render(index+1,true),5000);
-  window.fetch('/api/homeintro',{cache:'no-store'})
-   .then(response=>response.ok?response.json():null)
-   .then(payload=>{
-    const slides=payload&&payload.data&&Array.isArray(payload.data.texts)?payload.data.texts:(payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null);
-    if(!slides||slides.length!==4)return;
-    items=defaults.map((fallback,n)=>({...fallback,...slides[n]}));
-    render(index<0?0:index,true);
-   })
-   .catch(error=>console.warn('[SBC copy] Using built-in homepage introductions.',error));
+ const root=document.getElementById('sbc-home-hero-copy');
+ if(!root){console.error('[SBC copy] Text layer not found; photo rotation continues.');return;}
+ const nodes=['kicker','heading','description'].map(key=>root.querySelector('[data-hero-copy="'+key+'"]'));
+ if(nodes.some(node=>!node)){console.error('[SBC copy] Text elements missing; photo rotation continues.');return;}
+ let items=defaults.map(item=>({...item})),index=0;
+ function render(next,animate){
+  index=(next+items.length)%items.length;
+  const item=items[index],si=document.body.dataset.sbcLanguage==='si';
+  const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
+  nodes.forEach((node,n)=>{
+   node.textContent=String(values[n]||'');
+   node.classList.remove(...classNames);
+   if(animate){void node.offsetWidth;node.classList.add(classNames[index%classNames.length]);}
+  });
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else start();
+ window.sbcApplyHomeIntroCopy=()=>render(index,true);
+ window.sbcApplyHomeIntroTexts=texts=>{
+  if(!Array.isArray(texts)||texts.length!==4)return;
+  items=defaults.map((fallback,n)=>({...fallback,...(texts[n]||{})}));
+  render(index,true);
+ };
+ render(0,true);
+ if(window.sbcHomeCopyTimer)window.clearInterval(window.sbcHomeCopyTimer);
+ window.sbcHomeCopyTimer=window.setInterval(()=>render(index+1,true),5000);
 })();
-</script>
+
+/* Refresh both independent Management data groups without reloading the page. */
+(function(){
+ let busy=false;
+ async function refresh(){
+  if(busy||document.visibilityState==='hidden')return;
+  busy=true;
+  try{
+   const response=await fetch('/api/homeintro',{cache:'no-store',credentials:'same-origin'});
+   if(!response.ok)return;
+   const payload=await response.json(),data=payload&&payload.data?payload.data:payload;
+   if(!data)return;
+   const texts=Array.isArray(data.texts)?data.texts:(Array.isArray(data.slides)?data.slides:null);
+   const photos=Array.isArray(data.photos)?data.photos:(Array.isArray(data.slides)?data.slides:null);
+   if(texts&&typeof window.sbcApplyHomeIntroTexts==='function')window.sbcApplyHomeIntroTexts(texts);
+   if(photos&&typeof window.sbcApplyHomeIntroPhotos==='function')window.sbcApplyHomeIntroPhotos(photos);
+  }catch(error){console.warn('[SBC homepage] Management refresh failed.',error);}
+  finally{busy=false;}
+ }
+ refresh();
+ window.setInterval(refresh,30000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
+})();</script>
 
 
 <style id="sbc-package-overflow-and-heading-alignment">
