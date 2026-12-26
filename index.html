@@ -1263,14 +1263,19 @@
       background:rgba(255,255,255,.90);backdrop-filter:blur(10px);
       box-shadow:0 16px 42px rgba(70,50,65,.16)
     }
+    /* Animate the words only. The white copy panel remains completely still.
+       The animation class is restarted by JavaScript whenever slide text changes. */
     #sbc-home-photo-slider .copy .kicker,
     #sbc-home-photo-slider .copy h1,
-    #sbc-home-photo-slider .copy p{
-      opacity:0;animation:sbc-hero-text-from-left .85s cubic-bezier(.2,.75,.25,1) forwards
+    #sbc-home-photo-slider .copy p{opacity:1;transform:none}
+    #sbc-home-photo-slider .copy.sbc-copy-animate .kicker,
+    #sbc-home-photo-slider .copy.sbc-copy-animate h1,
+    #sbc-home-photo-slider .copy.sbc-copy-animate p{
+      opacity:0;animation:sbc-hero-text-from-left .85s cubic-bezier(.2,.75,.25,1) both
     }
-    #sbc-home-photo-slider .copy .kicker{animation-delay:.08s}
-    #sbc-home-photo-slider .copy h1{animation-delay:.22s}
-    #sbc-home-photo-slider .copy p{animation-delay:.36s}
+    #sbc-home-photo-slider .copy.sbc-copy-animate .kicker{animation-delay:.08s}
+    #sbc-home-photo-slider .copy.sbc-copy-animate h1{animation-delay:.22s}
+    #sbc-home-photo-slider .copy.sbc-copy-animate p{animation-delay:.36s}
     @keyframes sbc-hero-text-from-left{
       from{opacity:0;transform:translateX(-24px)}
       to{opacity:1;transform:translateX(0)}
@@ -1294,7 +1299,7 @@
     @media(prefers-reduced-motion:reduce){
       #sbc-home-photo-slider .copy .kicker,
       #sbc-home-photo-slider .copy h1,
-      #sbc-home-photo-slider .copy p{animation:none;opacity:1;transform:none}
+      #sbc-home-photo-slider .copy p{animation:none!important;opacity:1!important;transform:none!important}
     }
     .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
     .dot{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.65);box-shadow:0 1px 5px #777;cursor:pointer}
@@ -4001,6 +4006,13 @@ window.sbcApplyHomeIntroCopy=()=>{
  ['kicker','heading','description'].forEach((key,index)=>{
   const el=copy.querySelector('[data-hero-copy="'+key+'"]');if(el)el.textContent=String(values[index]||'');
  });
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  copy.classList.remove('sbc-copy-animate');
+  void copy.offsetWidth;
+  copy.classList.add('sbc-copy-animate');
+ }else{
+  copy.classList.remove('sbc-copy-animate');
+ }
 };
 function show(n){
  slides[i].classList.remove('active');dots[i].classList.remove('active');
@@ -4010,22 +4022,29 @@ function show(n){
 }
 dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));
 let timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4500)}restart();
-(async()=>{
+async function loadHomeIntroFromManagement(){
  try{
   const response=await fetch('/api/homeintro',{cache:'no-store'});
   if(!response.ok)return;
   const payload=await response.json();
   const incoming=payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null;
   if(!incoming||incoming.length!==4)return;
-  homeIntros=homeIntroDefaults.map((fallback,index)=>({...fallback,...incoming[index]}));
+  const updated=homeIntroDefaults.map((fallback,index)=>({...fallback,...incoming[index]}));
+  const changed=JSON.stringify(updated)!==JSON.stringify(homeIntros);
+  homeIntros=updated;
   homeIntros.forEach((item,index)=>{
    if(item.imageUrl&&/^https?:\/\//i.test(item.imageUrl)){
     slides[index].style.backgroundImage='url("'+item.imageUrl.replace(/["\\]/g,'')+'")';
    }
   });
-  window.sbcApplyHomeIntroCopy();
- }catch(error){/* Keep the four built-in introductions if the content API is unavailable. */}
-})();
+  if(changed)window.sbcApplyHomeIntroCopy();
+ }catch(error){/* Keep the latest successfully loaded content if the API is temporarily unavailable. */}
+}
+loadHomeIntroFromManagement();
+/* Pick up Management edits without requiring customers to clear their browser cache or reopen the page. */
+window.setInterval(()=>{
+ if(!document.hidden)loadHomeIntroFromManagement();
+},30000);
 </script>
 
 
