@@ -4771,6 +4771,78 @@ body:has(.sk-store-nav) .sk-announcement{
 @keyframes sbc-home-copy-steady-fade{from{opacity:0}to{opacity:1}}
 </style>
 
+
+<style id="sbc-home-hero-copy-larger-type">
+/* Make every management introduction much more prominent while keeping
+   the same left alignment and centred position over the photo. */
+.sbc-home-hero-stage{height:clamp(430px,54vw,640px)!important}
+#sbc-home-photo-slider.slider{min-height:430px!important}
+.sbc-home-hero-copy{
+  width:min(55%,760px)!important;
+  max-width:calc(100% - 48px)!important;
+  padding:clamp(20px,3vw,38px)!important;
+}
+.sbc-home-hero-copy h1{
+  font-size:clamp(48px,5.4vw,76px)!important;
+  line-height:1.08!important;
+  letter-spacing:-1.1px!important;
+  margin-bottom:16px!important;
+}
+.sbc-home-hero-copy h2{
+  font-size:clamp(22px,2.25vw,30px)!important;
+  line-height:1.35!important;
+  margin-bottom:14px!important;
+}
+.sbc-home-hero-copy p{
+  max-width:650px!important;
+  font-size:clamp(16px,1.45vw,19px)!important;
+  line-height:1.6!important;
+}
+.sbc-home-hero-copy .sbc-home-hero-eyebrow{
+  font-size:13px!important;
+  padding:9px 15px!important;
+  letter-spacing:2px!important;
+  margin-bottom:16px!important;
+}
+@media(max-width:700px){
+  .sbc-home-hero-stage{height:clamp(490px,112vw,570px)!important}
+  #sbc-home-photo-slider.slider{min-height:490px!important}
+  .sbc-home-hero-copy{
+    left:16px!important;
+    width:calc(100% - 32px)!important;
+    max-width:560px!important;
+    padding:16px 15px!important;
+  }
+  .sbc-home-hero-copy h1{
+    font-size:clamp(39px,10vw,52px)!important;
+    line-height:1.08!important;
+    letter-spacing:-.7px!important;
+    margin-bottom:12px!important;
+  }
+  .sbc-home-hero-copy h2{
+    font-size:clamp(19px,5vw,24px)!important;
+    line-height:1.32!important;
+    margin-bottom:10px!important;
+  }
+  .sbc-home-hero-copy p{
+    font-size:clamp(14px,3.8vw,16px)!important;
+    line-height:1.5!important;
+  }
+  .sbc-home-hero-copy .sbc-home-hero-eyebrow{
+    font-size:10px!important;
+    padding:7px 11px!important;
+    margin-bottom:11px!important;
+  }
+}
+@media(max-width:380px){
+  .sbc-home-hero-stage{height:520px!important}
+  #sbc-home-photo-slider.slider{min-height:520px!important}
+  .sbc-home-hero-copy h1{font-size:37px!important}
+  .sbc-home-hero-copy h2{font-size:18px!important}
+  .sbc-home-hero-copy p{font-size:14px!important;line-height:1.45!important}
+}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
