@@ -4055,7 +4055,7 @@ renderSelected();
  }));
 })();
 
-/* Homepage copy: Web Animations API, independent of the photo slideshow. */
+/* Homepage copy rotator: depends only on the text layer, never on the photo slider. */
 (function(){
  const defaults=[
   {kickerEn:'A LITTLE WORLD OF WONDER',headingEn:'Comfort for their little beginnings',descriptionEn:'Discover soft nursery essentials, beautiful baby bedding and thoughtful little comforts.',kickerSi:'පුංචි ආශ්චර්යයන්ගෙන් පිරුණු ලෝකයක්',headingSi:'ඔවුන්ගේ පුංචි ආරම්භයට සුවපහසුව',descriptionSi:'මෘදු ළදරු අවශ්‍යතා, අලංකාර ඇඳ ඇතිරිලි සහ ආදරණීය සුවපහසු දෑ සොයා බලන්න.'},
@@ -4063,62 +4063,48 @@ renderSelected();
   {kickerEn:'A SOFTER START TO EVERY DAY',headingEn:'Beautiful comforts for your little one',descriptionEn:'Create a warm and peaceful space with soft baby bedding, charming nursery accessories and carefully chosen essentials.',kickerSi:'සෑම දිනකම මෘදු ආරම්භයක්',headingSi:'ඔබේ පුංචි පැටියාට සුන්දර සුවපහසුවක්',descriptionSi:'මෘදු ළදරු ඇඳ ඇතිරිලි, ආකර්ෂණීය නර්සරි උපාංග සහ සැලකිල්ලෙන් තෝරාගත් අවශ්‍ය දෑ සමඟ උණුසුම්, සන්සුන් අවකාශයක් නිර්මාණය කරන්න.'},
   {kickerEn:'WHERE LITTLE DREAMS BEGIN',headingEn:'Thoughtful details for precious beginnings',descriptionEn:'Explore sweet nursery collections, cuddly comforts and beautiful essentials designed to make every little moment feel special.',kickerSi:'පුංචි සිහින ඇරඹෙන තැන',headingSi:'වටිනා ආරම්භයන්ට ආදරණීය විශේෂතා',descriptionSi:'සෑම පුංචි මොහොතක්ම විශේෂ කරන සුන්දර නර්සරි එකතු, සුරතල් සුවපහසු දෑ සහ අත්‍යවශ්‍ය භාණ්ඩ ගවේෂණය කරන්න.'}
  ];
- const motions=[
-  [{opacity:0,transform:'translate3d(-34px,0,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
-  [{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
-  [{opacity:0,transform:'translate3d(34px,0,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
-  [{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}]
- ];
- function init(){
-  const photoRoot=document.getElementById('sbc-home-photo-slider');
-  const copyRoot=document.getElementById('sbc-home-hero-copy');
-  if(!photoRoot||!copyRoot){console.error('[SBC hero] Required photo or copy layer is missing.');return;}
+ const classNames=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'];
+ function start(){
+  const root=document.getElementById('sbc-home-hero-copy');
+  if(!root){console.error('[SBC copy] Text layer #sbc-home-hero-copy was not found.');return;}
   const nodes=[
-   copyRoot.querySelector('[data-hero-copy="kicker"]'),
-   copyRoot.querySelector('[data-hero-copy="heading"]'),
-   copyRoot.querySelector('[data-hero-copy="description"]')
+   root.querySelector('[data-hero-copy="kicker"]'),
+   root.querySelector('[data-hero-copy="heading"]'),
+   root.querySelector('[data-hero-copy="description"]')
   ];
-  if(nodes.some(node=>!node)){console.error('[SBC hero] One or more copy elements are missing.');return;}
+  if(nodes.some(node=>!node)){console.error('[SBC copy] A text element is missing.');return;}
   let items=defaults.map(item=>({...item}));
-  let index=0;
-  function applyCopy(next,animate){
+  let index=-1;
+  function render(next,animate){
    index=(next+items.length)%items.length;
    const item=items[index]||defaults[0];
-   const si=document.body.dataset.sbcLanguage==='si';
-   const values=si?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
+   const isSinhala=document.body.dataset.sbcLanguage==='si';
+   const values=isSinhala?[item.kickerSi,item.headingSi,item.descriptionSi]:[item.kickerEn,item.headingEn,item.descriptionEn];
    nodes.forEach((node,n)=>{
-    /* Restart a real CSS animation on each text element; keep the panel and photos untouched. */
     node.textContent=String(values[n]||'');
-    node.dataset.heroSlide=String(index);
-    node.classList.remove('sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom');
+    node.classList.remove(...classNames);
     if(animate){
      void node.offsetWidth;
-     const motion=['sbc-copy-enter-left','sbc-copy-fade-up','sbc-copy-enter-right','sbc-copy-soft-zoom'][index%4];
-     node.classList.add(motion);
+     node.classList.add(classNames[index%classNames.length]);
     }
    });
   }
-  window.sbcApplyHomeIntroCopy=()=>applyCopy(index,true);
-  applyCopy(0,true);
-  window.setInterval(()=>applyCopy(index+1,true),5000);
+  window.sbcApplyHomeIntroCopy=()=>render(index<0?0:index,true);
+  if(window.sbcHomeCopyTimer)window.clearInterval(window.sbcHomeCopyTimer);
+  render(0,true);
+  window.sbcHomeCopyTimer=window.setInterval(()=>render(index+1,true),5000);
   window.fetch('/api/homeintro',{cache:'no-store'})
    .then(response=>response.ok?response.json():null)
    .then(payload=>{
-    const incoming=payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null;
-    if(!incoming||incoming.length!==4)return;
-    items=defaults.map((fallback,n)=>({...fallback,...incoming[n]}));
-    items.forEach((item,n)=>{
-     if(typeof item.imageUrl==='string'&&(item.imageUrl.startsWith('https://')||item.imageUrl.startsWith('http://'))){
-      const photo=photoRoot.querySelectorAll('.slide')[n];
-      if(photo)photo.style.backgroundImage='url("' + item.imageUrl.split('"').join('') + '")';
-     }
-    });
-    applyCopy(index,true);
+    const slides=payload&&payload.data&&Array.isArray(payload.data.slides)?payload.data.slides:null;
+    if(!slides||slides.length!==4)return;
+    items=defaults.map((fallback,n)=>({...fallback,...slides[n]}));
+    render(index<0?0:index,true);
    })
-   .catch(()=>{/* Built-in bilingual text remains available. */});
+   .catch(error=>console.warn('[SBC copy] Using built-in homepage introductions.',error));
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
 })();
 </script>
 
