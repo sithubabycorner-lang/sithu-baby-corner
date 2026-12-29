@@ -2129,19 +2129,19 @@ button,.btn,input,textarea,select {
 #sbc-home-photo-slider{isolation:isolate;background:#253747!important}
 #sbc-home-photo-slider .slide{
  z-index:1;opacity:0;transform:scale(1.045);
- animation:sbc-hero-photo-cycle 18s linear infinite;
+ animation:sbc-hero-photo-cycle 28s ease-in-out infinite;
  will-change:opacity,transform;backface-visibility:hidden;
 }
 #sbc-home-photo-slider .slide:nth-child(1){animation-delay:0s}
-#sbc-home-photo-slider .slide:nth-child(2){animation-delay:-13.5s}
-#sbc-home-photo-slider .slide:nth-child(3){animation-delay:-9s}
-#sbc-home-photo-slider .slide:nth-child(4){animation-delay:-4.5s}
+#sbc-home-photo-slider .slide:nth-child(2){animation-delay:-21s}
+#sbc-home-photo-slider .slide:nth-child(3){animation-delay:-14s}
+#sbc-home-photo-slider .slide:nth-child(4){animation-delay:-7s}
 @keyframes sbc-hero-photo-cycle{
- 0%{opacity:0;transform:scale(1.045)}
- 5%{opacity:1;transform:scale(1.035)}
- 25%{opacity:1;transform:scale(1)}
- 30%{opacity:0;transform:scale(1.015)}
- 100%{opacity:0;transform:scale(1.045)}
+ 0%{opacity:0;transform:scale(1.025)}
+ 5%{opacity:1;transform:scale(1.02)}
+ 29%{opacity:1;transform:scale(1)}
+ 34%{opacity:0;transform:scale(1.01)}
+ 100%{opacity:0;transform:scale(1.025)}
 }
 #sbc-home-photo-slider .shade{z-index:2;pointer-events:none}
 /* Copy is now in a separate overlay layer above the photos. */
@@ -2302,12 +2302,12 @@ button,.btn,input,textarea,select {
 .sbc-home-copy-slide.sbc-copy-first-entry > h2,
 .sbc-home-copy-slide.sbc-copy-first-entry > p{
  opacity:0;
- animation:sbc-home-copy-left-to-right .72s cubic-bezier(.2,.75,.25,1) forwards;
+ animation:sbc-home-copy-left-to-right 1.05s cubic-bezier(.2,.75,.25,1) forwards;
 }
 .sbc-home-copy-slide.sbc-copy-first-entry > .sbc-home-hero-eyebrow{animation-delay:0s}
-.sbc-home-copy-slide.sbc-copy-first-entry > h1{animation-delay:.12s}
-.sbc-home-copy-slide.sbc-copy-first-entry > h2{animation-delay:.24s}
-.sbc-home-copy-slide.sbc-copy-first-entry > p{animation-delay:.36s}
+.sbc-home-copy-slide.sbc-copy-first-entry > h1{animation-delay:.18s}
+.sbc-home-copy-slide.sbc-copy-first-entry > h2{animation-delay:.36s}
+.sbc-home-copy-slide.sbc-copy-first-entry > p{animation-delay:.54s}
 @keyframes sbc-home-copy-left-to-right{
  from{opacity:0;transform:translateX(-34px)}
  to{opacity:1;transform:translateX(0)}
@@ -2402,7 +2402,7 @@ button,.btn,input,textarea,select {
      slides[current].classList.add('is-active');
      slides[current].setAttribute('aria-hidden','false');
      animateSlideOnFirstView(slides[current]);
-   },5000);
+   },7000);
  }
  async function loadManagedIntroductions(){
    try{
@@ -4153,10 +4153,10 @@ renderSelected();
   dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
    show(n);
    if(window.sbcHomePhotoTimer)window.clearInterval(window.sbcHomePhotoTimer);
-   window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),4500);
+   window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),7000);
   }));
   if(window.sbcHomePhotoTimer)window.clearInterval(window.sbcHomePhotoTimer);
-  window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),4500);
+  window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),7000);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startPhotos,{once:true});
  else startPhotos();
@@ -4805,7 +4805,7 @@ body:has(.sk-store-nav) .sk-announcement{
 /* Fade text without moving it, so all four introductions stay at the same
    vertical position while the photo slideshow continues independently. */
 .sbc-home-hero-copy{animation:none!important}
-.sbc-home-copy-slide.is-active{animation:sbc-home-copy-steady-fade .65s ease both!important}
+.sbc-home-copy-slide.is-active{animation:sbc-home-copy-steady-fade 1.1s ease both!important}
 @keyframes sbc-home-copy-steady-fade{from{opacity:0}to{opacity:1}}
 </style>
 
