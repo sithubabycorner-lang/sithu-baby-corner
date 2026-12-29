@@ -4151,9 +4151,10 @@ renderSelected();
     try{
       const url=new URL(value,window.location.href);
       if(!['http:','https:'].includes(url.protocol))return '';
-      if(/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)){
-        const match=url.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);
-        const id=(match&&match[1])||url.searchParams.get('id')||'';
+      if(url.hostname.toLowerCase()==='drive.google.com'){
+        const parts=url.pathname.split('/');
+        const dIndex=parts.indexOf('d');
+        const id=(dIndex>=0&&parts[dIndex+1])||url.searchParams.get('id')||'';
         if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
       }
       return url.href;
