@@ -4160,10 +4160,7 @@ renderSelected();
      let parsed;
      try{parsed=new URL(raw,window.location.href);}catch(e){return;}
      if(!['http:','https:'].includes(parsed.protocol))return;
-     slides[i].style.backgroundImage='url("'+parsed.href.replace(/["\\\\\n\r]/g,'\\\\  const slides=Array.from(root.querySelectorAll('.slide'));
-  const dots=Array.from(root.querySelectorAll('.dot'));
-  if(!slides.length)return;
-  let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));')+'")';
+     slides[i].style.backgroundImage='url('+JSON.stringify(parsed.href)+')';
     });
    }catch(error){
     // The original bundled photos remain visible when the live API is offline.
