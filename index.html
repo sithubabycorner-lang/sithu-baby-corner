@@ -2384,7 +2384,16 @@ button,.btn,input,textarea,select {
      }).join('');
      if(slides)copy.innerHTML=slides;
    }catch(error){
-     /* Keep the built-in homepage copy visible if the API is temporarily unavailable. */
+     /* Show one non-animated fallback only when the management API cannot load.
+        A successful API response replaces this fallback with the four managed slides. */
+     if(!copy.querySelector('.sbc-home-copy-slide')){
+       copy.innerHTML='<div class="sbc-home-copy-slide is-active" aria-hidden="false">'+
+         '<span class="sbc-home-hero-eyebrow">SITHU BABY CORNER</span>'+
+         '<h1>LITTLE MOMENTS,<br><span>BIG LOVE</span></h1>'+
+         '<h2>Made with love for every little dream</h2>'+
+         '<p>From cosy bedding to gentle nursery essentials, find lovely pieces to make your baby’s first days even more special.</p>'+
+       '</div>';
+     }
    }
    startRotation();
  }
