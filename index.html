@@ -4145,6 +4145,20 @@ renderSelected();
 
   // Pull the four live photo URLs saved through SBC Management.
   // Keep the bundled images as a safe fallback if the API is unavailable.
+  function sbcHomepageImageUrl(raw){
+    const value=String(raw||'').trim();
+    if(!value)return '';
+    try{
+      const url=new URL(value,window.location.href);
+      if(!['http:','https:'].includes(url.protocol))return '';
+      if(/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)){
+        const match=url.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);
+        const id=(match&&match[1])||url.searchParams.get('id')||'';
+        if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
+      }
+      return url.href;
+    }catch(error){return '';}
+  }
   async function loadManagedPhotos(){
    try{
     const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
@@ -4157,10 +4171,9 @@ renderSelected();
     photos.slice(0,slides.length).forEach((item,i)=>{
      const raw=String(item&&item.imageUrl||'').trim();
      if(!raw)return;
-     let parsed;
-     try{parsed=new URL(raw,window.location.href);}catch(e){return;}
-     if(!['http:','https:'].includes(parsed.protocol))return;
-     slides[i].style.backgroundImage='url('+JSON.stringify(parsed.href)+')';
+     const imageUrl=sbcHomepageImageUrl(raw);
+     if(!imageUrl)return;
+     slides[i].style.backgroundImage='url('+JSON.stringify(imageUrl)+')';
     });
    }catch(error){
     // The original bundled photos remain visible when the live API is offline.
