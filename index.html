@@ -2206,14 +2206,14 @@ button,.btn,input,textarea,select {
 }
 </style>
 <style id="sbc-header-drop-animation">
-/* Bring every header control down smoothly from above the hero heading area. */
-.sk-store-brand,
+/* Keep the store logo and brand text visible immediately; no first-load logo animation. */
+.sk-store-brand{opacity:1!important;animation:none!important;transform:none!important}
+/* Navigation links and actions retain their existing entrance effect. */
 .sk-store-links a,
 .sk-store-actions > a{
   opacity:0;
   animation:sbc-header-drop-in .72s cubic-bezier(.2,.75,.25,1) forwards;
 }
-.sk-store-brand{animation-delay:.04s}
 .sk-store-links a:nth-child(1){animation-delay:.12s}
 .sk-store-links a:nth-child(2){animation-delay:.19s}
 .sk-store-links a:nth-child(3){animation-delay:.26s}
