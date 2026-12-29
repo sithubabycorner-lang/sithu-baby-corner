@@ -2354,6 +2354,11 @@ button,.btn,input,textarea,select {
  const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  function headingMarkup(value){
    const heading=String(value||'').trim();
+   const requestedPinkPhrase='TO EVERY DAY - DREAMS BEGIN';
+   const phraseAt=heading.toUpperCase().indexOf(requestedPinkPhrase);
+   if(phraseAt>=0){
+     return escapeHtml(heading.slice(0,phraseAt))+'<span>'+escapeHtml(heading.slice(phraseAt,phraseAt+requestedPinkPhrase.length))+'</span>'+escapeHtml(heading.slice(phraseAt+requestedPinkPhrase.length));
+   }
    const comma=heading.indexOf(',');
    if(comma>=0){
      const first=heading.slice(0,comma+1).trim();
