@@ -4025,14 +4025,38 @@ renderSelected();
  dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
   show(n);window.clearInterval(timer);timer=window.setInterval(()=>show(index+1),4500);
  }));
- window.sbcApplyHomeIntroPhotos=photos=>{
-  if(!Array.isArray(photos)||photos.length!==slides.length)return;
-  photos.forEach((photo,n)=>{
-   const url=String(photo&&photo.imageUrl||'').trim();
-   if(/^https?:\/\//i.test(url))slides[n].style.backgroundImage='url("'+url.replace(/["\\]/g,'')+'")';
-  });
- };
-})();
+ function homepageImageUrl(raw){
+   const value=String(raw||'').trim();
+   if(!value)return '';
+   try{
+    const url=new URL(value,window.location.href);
+    if(!['http:','https:'].includes(url.protocol))return '';
+    if(url.hostname.toLowerCase()==='drive.google.com'){
+     const parts=url.pathname.split('/');
+     const dIndex=parts.indexOf('d');
+     const id=(dIndex>=0&&parts[dIndex+1])||url.searchParams.get('id')||'';
+     if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
+    }
+    return url.href;
+   }catch(error){return '';}
+  }
+  window.sbcApplyHomeIntroPhotos=photos=>{
+   if(!Array.isArray(photos)||photos.length!==slides.length)return;
+   photos.forEach((photo,n)=>{
+    const url=homepageImageUrl(photo&&photo.imageUrl);
+    if(url)slides[n].style.backgroundImage='url('+JSON.stringify(url)+')';
+   });
+  };
+  (async()=>{
+   try{
+    const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('Homepage photo API unavailable');
+    const payload=await response.json();
+    const data=payload&&payload.data?payload.data:payload;
+    const photos=Array.isArray(data.photos)&&data.photos.length?data.photos:(Array.isArray(data.slides)?data.slides:[]);
+    window.sbcApplyHomeIntroPhotos(photos);
+   }catch(error){/* Keep the bundled storefront photos if managed photos are unavailable. */}
+  })();
 
 (function(){
  const root=document.getElementById('sbc-home-hero-copy');
