@@ -2363,16 +2363,19 @@ button,.btn,input,textarea,select {
    }
    return result+escapeHtml(text.slice(last));
  }
- function headingMarkup(value){
-   const heading=String(value||'').trim();
-   if(/TO\s+EVERY\s+DAY\s*-\s*DREAMS\s+BEGIN/i.test(heading))return highlightDreamsPhrase(heading);
-   const comma=heading.indexOf(',');
+ function kickerMarkup(value){
+   const kicker=String(value||'').trim();
+   if(!kicker)return '';
+   const comma=kicker.indexOf(',');
    if(comma>=0){
-     const first=heading.slice(0,comma+1).trim();
-     const second=heading.slice(comma+1).trim();
+     const first=kicker.slice(0,comma+1).trim();
+     const second=kicker.slice(comma+1).trim();
      return escapeHtml(first)+'<br><span>'+escapeHtml(second)+'</span>';
    }
-   return escapeHtml(heading);
+   const words=kicker.split(/\s+/);
+   if(words.length<2)return escapeHtml(kicker);
+   const splitAt=Math.ceil(words.length/2);
+   return escapeHtml(words.slice(0,splitAt).join(' '))+'<br><span>'+escapeHtml(words.slice(splitAt).join(' '))+'</span>';
  }
  function animateSlideOnFirstView(slide){
    if(!slide||slide.dataset.firstEntryPlayed==='true')return;
@@ -2415,8 +2418,8 @@ button,.btn,input,textarea,select {
        const heading=item[(lang==='si'?'headingSi':'headingEn')]||item.headingEn||'';
        const description=item[(lang==='si'?'descriptionSi':'descriptionEn')]||item.descriptionEn||'';
        return '<div class="sbc-home-copy-slide'+(index===0?' is-active':'')+'" aria-hidden="'+(index===0?'false':'true')+'">'+
-         '<h1>'+headingMarkup(kicker)+'</h1>'+
-         '<h2>'+headingMarkup(heading)+'</h2>'+
+         '<h1>'+kickerMarkup(kicker)+'</h1>'+
+         '<h2>'+escapeHtml(heading)+'</h2>'+
          '<p>'+highlightDreamsPhrase(description)+'</p>'+
        '</div>';
      }).join('');
