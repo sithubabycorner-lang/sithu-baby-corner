@@ -2355,7 +2355,7 @@ button,.btn,input,textarea,select {
  const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  function highlightDreamsPhrase(value){
    const text=String(value||'');
-   const pattern=/TO\\s+EVERY\\s+DAY\\s*-\\s*DREAMS\\s+BEGIN/gi;
+   const pattern=/TO\s+EVERY\s+DAY\s*-\s*DREAMS\s+BEGIN/gi;
    let result='';let last=0;let match;
    while((match=pattern.exec(text))!==null){
      result+=escapeHtml(text.slice(last,match.index))+'<span class="sbc-home-pink-phrase">'+escapeHtml(match[0])+'</span>';
@@ -2365,7 +2365,7 @@ button,.btn,input,textarea,select {
  }
  function headingMarkup(value){
    const heading=String(value||'').trim();
-   if(/TO\\s+EVERY\\s+DAY\\s*-\\s*DREAMS\\s+BEGIN/i.test(heading))return highlightDreamsPhrase(heading);
+   if(/TO\s+EVERY\s+DAY\s*-\s*DREAMS\s+BEGIN/i.test(heading))return highlightDreamsPhrase(heading);
    const comma=heading.indexOf(',');
    if(comma>=0){
      const first=heading.slice(0,comma+1).trim();
