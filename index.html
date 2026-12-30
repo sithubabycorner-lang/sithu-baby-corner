@@ -2409,7 +2409,7 @@ button,.btn,input,textarea,select {
      animateSlide(slides[current],current,false);
    },5000);
  }
- async function loadManagedIntroductions(){
+ async async function loadManagedIntroductions(){
    try{
      const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
      if(!response.ok)throw new Error('Homepage introductions are not available.');
