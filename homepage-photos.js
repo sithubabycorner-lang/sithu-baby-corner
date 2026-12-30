@@ -31,8 +31,8 @@
       try {
         var url = new URL(value, window.location.href);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') return [];
-        if (/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)) {
-          var match = url.pathname.match(/\\/file\\/d\\/([^/]+)/i);
+        if (/(^|\.)drive\.google\.com$/i.test(url.hostname)) {
+          var match = url.pathname.match(/\/file\/d\/([^/]+)/i);
           var id = (match && match[1]) || url.searchParams.get('id') || '';
           if (id) {
             var encoded = encodeURIComponent(id);
@@ -76,6 +76,7 @@
     var current = 0;
     var rotation = null;
     var rotationStarted = false;
+    var firstManagedPhotoShown = false;
 
     function addSlide(url) {
       if (!url || slides.some(function (item) { return item.dataset.photoUrl === url; })) return;
@@ -123,7 +124,7 @@
     // Reuse the last successfully displayed Management photo immediately on repeat visits.
     try {
       var lastPhoto = window.localStorage.getItem(LAST_PHOTO_KEY);
-      if (lastPhoto && /^https?:\\/\\//i.test(lastPhoto)) {
+      if (lastPhoto && /^https?:\/\//i.test(lastPhoto)) {
         addSlide(lastPhoto);
         show(0);
       }
@@ -141,16 +142,18 @@
           var url = await loadPhoto(managed[i] && managed[i].imageUrl);
           if (!url) continue;
           try { window.localStorage.setItem(LAST_PHOTO_KEY, url); } catch (e) {}
-          var slide = addSlide(url);
-          if (slides.length === 1 || (slides.length === 2 && slides[0].dataset.photoUrl === url)) show(0);
-          else if (slide && slides.length === 1) show(0);
+          addSlide(url);
+          if (!firstManagedPhotoShown) {
+            var managedIndex = slides.findIndex(function (item) { return item.dataset.photoUrl === url; });
+            if (managedIndex >= 0) show(managedIndex);
+            firstManagedPhotoShown = true;
+          }
         }
 
         if (!slides.length) throw new Error('SBC Management returned no usable homepage photos.');
         root.dataset.photoCount = String(slides.length);
         root.dataset.sbcPhotoManagementOnly = 'true';
         root.dataset.photoLoadError = '';
-        show(0);
         startRotation();
       } catch (error) {
         if (slides.length) {
