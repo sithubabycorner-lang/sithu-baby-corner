@@ -3379,11 +3379,6 @@ button,.btn,input,textarea,select {
 
       return `
         <div class="individual-product-row">
-          <label class="individual-product-check" aria-label="Select ${name}">
-            <input type="checkbox" data-category-product-code="${code}" ${checked ? 'checked' : ''}
-              aria-label="Select ${name}"
-              onchange="toggleCategoryProductSelection('${code}', this.checked)">
-          </label>
           ${imageHTML}
           <div class="individual-product-details">
             <div class="individual-product-name">${name}</div>
