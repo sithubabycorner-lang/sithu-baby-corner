@@ -1,0 +1,133 @@
+/* Sithu Baby Corner — clean, open storefront presentation.
+   Visual-only overrides: preserves markup, scripts, data and shopping actions. */
+:root{
+  --pale:#ffffff;
+  --white:#ffffff;
+  --border:#eee9e7;
+  --product-photo-bg:#f7f6f4;
+}
+body{background:#fff;color:#30343a}
+.container{padding:clamp(16px,2.2vw,32px) clamp(14px,3vw,44px)}
+.panel{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:clamp(14px,2vw,26px) 0;
+  margin-bottom:clamp(24px,3vw,42px);
+}
+h2{color:#30343a;font-weight:800;letter-spacing:-.35px}
+.products{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(18px,2vw,30px);
+}
+.product{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+  overflow:visible;
+}
+.product img{
+  padding:0;
+  border-radius:0;
+  background:#f7f6f4;
+  object-fit:contain;
+}
+.product-info{padding:12px 0 4px}
+.product-name{color:#30343a;font-weight:650;line-height:1.4}
+.price{color:#a45d7b;font-weight:800}
+.categories{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(12px,2vw,24px);
+}
+.category-card{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  padding:10px 4px 14px;
+  min-height:0;
+}
+.category-card:hover{box-shadow:none;transform:translateY(-3px)}
+.category-image{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:0;
+  background:#f7f6f4;
+  margin:0 auto 12px;
+}
+.category-name-en{font-weight:750;color:#30343a}
+.category-name-si{color:#777}
+.category-count{color:#888}
+.all-products-card{
+  border:0;
+  border-bottom:1px solid #eee9e7;
+  padding:14px 0;
+}
+.packages-grid{gap:clamp(18px,2.5vw,34px)}
+.package-card{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+  overflow:visible;
+}
+.package-cover{
+  height:auto;
+  aspect-ratio:4/3;
+  padding:0;
+  border-radius:0;
+  background:#f7f6f4;
+  object-fit:contain;
+}
+.package-body{padding:12px 0}
+.package-title{color:#30343a}
+.package-price{color:#a45d7b}
+.package-included-row,
+.package-item-detail-card{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+}
+.package-item-detail-card{padding:0}
+.package-item-detail-image{border-radius:0;background:#f7f6f4}
+#products .individual-product-row{
+  border:0!important;
+  border-bottom:1px solid #eee9e7!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:12px 0!important;
+}
+#products .individual-product-thumb,
+#products .individual-product-thumb-placeholder{
+  border-radius:0!important;
+  background:#f7f6f4!important;
+}
+.product-detail-card,.product-gallery,.product-image-frame{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+header h1,header p{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .container{padding-left:14px;padding-right:14px}
+  .panel{padding-top:12px;padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .category-card:hover{transform:none}
+}
