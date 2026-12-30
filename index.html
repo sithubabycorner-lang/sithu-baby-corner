@@ -2145,19 +2145,6 @@ button,.btn,input,textarea,select {
 </style>
 
 
-<style id="sbc-first-home-photo-arrival">
-/* First-ever homepage photo: a single soft reveal, independent of text animation. */
-#sbc-home-photo-slider .slide.active.sbc-first-photo-arrive{
-  animation:sbc-first-photo-reveal 1.45s cubic-bezier(.2,.72,.22,1) both;
-}
-@keyframes sbc-first-photo-reveal{
-  from{opacity:0;transform:scale(1.075);filter:blur(5px)}
-  to{opacity:1;transform:scale(1);filter:blur(0)}
-}
-@media(prefers-reduced-motion:reduce){
-  #sbc-home-photo-slider .slide.active.sbc-first-photo-arrive{animation:none!important}
-}
-</style>
 </head>
 
 <body data-sbc-page="home">
