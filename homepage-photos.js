@@ -30,8 +30,8 @@
       try {
         var url = new URL(value, window.location.href);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') return [];
-        if (/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)) {
-          var match = url.pathname.match(/\\/file\\/d\\/([^/]+)/i);
+        if (/(^|\.)drive\.google\.com$/i.test(url.hostname)) {
+          var match = url.pathname.match(/\/file\/d\/([^/]+)/i);
           var id = (match && match[1]) || url.searchParams.get('id') || '';
           if (id) {
             var encoded = encodeURIComponent(id);
