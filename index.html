@@ -2323,6 +2323,7 @@ button,.btn,input,textarea,select {
  .sbc-home-copy-slide.sbc-copy-first-entry > p{animation:none!important;opacity:1!important;transform:none!important}
 }
 </style>
+<script src="/homeintro-cache.js?v=20261230"></script>
 <script id="sbc-home-copy-rotation">
 /* Load the four editable text introductions from SBC Management.
    This controls text only; the photo slideshow remains fully independent. */
@@ -2402,9 +2403,7 @@ button,.btn,input,textarea,select {
  }
  async function loadManagedIntroductions(){
    try{
-     const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
-     if(!response.ok)throw new Error('Homepage introductions are not available.');
-     const payload=await response.json();
+     const payload=await window.sbcGetHomeIntroData();
      const data=payload&&payload.data?payload.data:payload;
      const items=Array.isArray(data.texts)&&data.texts.length?data.texts:(Array.isArray(data.slides)?data.slides:[]);
      animationEnabled=data.animationEnabled!==false && !(items[0]&&items[0].animationEnabled===false);
