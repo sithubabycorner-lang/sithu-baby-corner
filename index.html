@@ -5553,6 +5553,36 @@ html body #categoriesPanel .category-card .category-view-button{margin-top:auto!
 html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 28px rgba(40,62,77,.12)!important}
 @media(prefers-reduced-motion:reduce){html body #categoriesPanel button.category-card{transition:none!important;animation:none!important}}
 </style>
+
+<style id="sbc-category-photo-hover-shake">
+/* Give category photos the same pointer-hover photo motion as the baby package cards. */
+#categoriesPanel .category-cover-frame{perspective:700px}
+#categoriesPanel .category-cover-frame>img,
+#categoriesPanel .category-cover-frame .category-square-image{
+  transform-origin:50% 55%;
+  backface-visibility:hidden;
+}
+#categoriesPanel .category-card:hover .category-cover-frame>img,
+#categoriesPanel .category-card:focus-visible .category-cover-frame>img,
+#categoriesPanel .category-card:hover .category-cover-frame .category-square-image,
+#categoriesPanel .category-card:focus-visible .category-cover-frame .category-square-image{
+  animation:sbc-category-photo-hover-shake .62s ease-in-out both;
+}
+@keyframes sbc-category-photo-hover-shake{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  18%{transform:translate3d(-2px,-1px,0) rotate(-1.1deg) scale(1.025)}
+  36%{transform:translate3d(2px,0,0) rotate(1.1deg) scale(1.035)}
+  54%{transform:translate3d(-1.5px,1px,0) rotate(-.7deg) scale(1.025)}
+  72%{transform:translate3d(1px,0,0) rotate(.5deg) scale(1.015)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #categoriesPanel .category-card:hover .category-cover-frame>img,
+  #categoriesPanel .category-card:focus-visible .category-cover-frame>img,
+  #categoriesPanel .category-card:hover .category-cover-frame .category-square-image,
+  #categoriesPanel .category-card:focus-visible .category-cover-frame .category-square-image{animation:none!important}
+}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
