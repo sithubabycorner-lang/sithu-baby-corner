@@ -2146,6 +2146,46 @@ button,.btn,input,textarea,select {
 
 
   <link rel="stylesheet" href="/storefront-clean-design.css?v=20261230">
+
+<style id="sbc-simple-text-section-headings">
+/* Simple text-only section headings: no frames, badges, icons or decorative rules. */
+#categoriesPanel .section-heading h2,
+#packagesPanel h2.sbc-special-packages-title,
+#productsPanel > h2,
+#productsPanel .section-heading h2 {
+  display:block!important;
+  width:auto!important;
+  margin:0 0 22px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  color:#29495c!important;
+  font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:clamp(22px,2.5vw,30px)!important;
+  font-weight:700!important;
+  line-height:1.3!important;
+  letter-spacing:-.02em!important;
+  text-align:left!important;
+  animation:none!important;
+}
+#categoriesPanel .section-heading h2::before,
+#categoriesPanel .section-heading h2::after,
+#packagesPanel h2.sbc-special-packages-title::before,
+#packagesPanel h2.sbc-special-packages-title::after,
+#productsPanel > h2::before,
+#productsPanel > h2::after,
+#productsPanel .section-heading h2::before,
+#productsPanel .section-heading h2::after {content:none!important;display:none!important}
+@media(max-width:600px){
+ #categoriesPanel .section-heading h2,
+ #packagesPanel h2.sbc-special-packages-title,
+ #productsPanel > h2,
+ #productsPanel .section-heading h2 {font-size:22px!important;margin-bottom:16px!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -2469,7 +2509,7 @@ button,.btn,input,textarea,select {
       <button class="back-btn" type="button" onclick="backToHome()">← Back to Main Menu | ප්‍රධාන මෙනුවට</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
-    <h2 class="sbc-special-packages-title">🎁 Special Baby Packages | විශේෂ ළදරු පැකේජ</h2>
+    <h2 class="sbc-special-packages-title">Special Baby Packages | විශේෂ ළදරු පැකේජ</h2>
     <p>Choose a package to view its items. | භාණ්ඩ බැලීමට පැකේජයක් තෝරන්න.</p>
     <div id="packageStatus" class="status-text"></div>
     <div class="packages-grid" id="packages"></div>
@@ -2521,7 +2561,7 @@ button,.btn,input,textarea,select {
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
     <div class="section-heading">
-      <h2>🧸 Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
+      <h2>Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
       <p>Browse our baby and mother product categories. | අපගේ ළදරු සහ මව සඳහා වන භාණ්ඩ කාණ්ඩ තෝරන්න.</p>
     </div>
     <div id="categoryStatus" class="status-text"></div>
@@ -2534,7 +2574,7 @@ button,.btn,input,textarea,select {
       <button class="back-btn" type="button" onclick="backToCategories()">← Back to Categories | කාණ්ඩ වෙත</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
-    <h2 id="currentCategoryTitle">🛍️ All Products | සියලුම භාණ්ඩ</h2>
+    <h2 id="currentCategoryTitle">All Products | සියලුම භාණ්ඩ</h2>
     <p id="currentCategorySubtitle">Browse and shop all our baby and mother care products. | අපගේ සියලුම ළදරු සහ මව්වරුන්ගේ භාණ්ඩ තෝරා මිලදී ගන්න.</p>
     <div class="ordering-whatsapp-support">
       <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">💬 WhatsApp Support</a>
