@@ -2793,24 +2793,37 @@ body #categoriesPanel .section-heading h2::after{
       <button class="back-btn" type="button" onclick="backToCategories()">← Back to Categories | කාණ්ඩ වෙත</button>
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
-    <h2 id="currentCategoryTitle">All Products | සියලුම භාණ්ඩ</h2>
-    <p id="currentCategorySubtitle">Browse and shop all our baby and mother care products. | අපගේ සියලුම ළදරු සහ මව්වරුන්ගේ භාණ්ඩ තෝරා මිලදී ගන්න.</p>
-    <div class="ordering-whatsapp-support">
-      <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">💬 WhatsApp Support</a>
-      <span>+94 76 749 9056</span>
+    <div class="sbc-collection-heading">
+      <div>
+        <h2 id="currentCategoryTitle">Products</h2>
+        <p id="currentCategorySubtitle">Browse our baby and mother care collection.</p>
+      </div>
+      <span class="sbc-collection-count" id="productsCount" aria-live="polite">Loading products…</span>
     </div>
-
-    <input
-      class="search"
-      id="search"
-      placeholder="Search product name or code... | භාණ්ඩයේ නම හෝ කේතය සොයන්න..."
-      oninput="renderProducts()"
-    >
-
-    <div class="bulk-select-bar">
+    <div class="sbc-collection-toolbar">
+      <label class="sbc-search-wrap" for="search">
+        <span aria-hidden="true">⌕</span>
+        <input class="search" id="search" placeholder="Search products or product code…" oninput="renderProducts()">
+      </label>
+      <label class="sbc-sort-wrap" for="productsSort">
+        <span>Sort by</span>
+        <select id="productsSort" onchange="renderProducts()">
+          <option value="featured">Featured</option>
+          <option value="name-asc">Alphabetically, A–Z</option>
+          <option value="name-desc">Alphabetically, Z–A</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+        </select>
+      </label>
       <button class="bulk-select-btn" id="productsBulkSelectBtn" type="button" onclick="toggleAllVisibleProducts()">Select All | සියල්ල තෝරන්න</button>
     </div>
-    <div id="productStatus">Loading products...</div>
+    <div class="sbc-collection-meta">
+      <div id="productStatus" aria-live="polite">Loading products...</div>
+      <div class="ordering-whatsapp-support">
+        <a href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20help%20with%20your%20products." target="_blank" rel="noopener">WhatsApp Support</a>
+        <span>+94 76 749 9056</span>
+      </div>
+    </div>
     <div class="products" id="products"></div>
     <div id="productsCheckoutSlot"></div>
   </section>
@@ -3550,7 +3563,14 @@ body #categoriesPanel .section-heading h2::after{
       (p.code + ' ' + getLocalizedCatalogName(p) + ' ' + p.category)
         .toLowerCase().includes(search)
     );
+    const sortMode = (document.getElementById('productsSort') || {}).value || 'featured';
+    if (sortMode === 'name-asc') filtered.sort((a,b) => getLocalizedCatalogName(a).localeCompare(getLocalizedCatalogName(b)));
+    else if (sortMode === 'name-desc') filtered.sort((a,b) => getLocalizedCatalogName(b).localeCompare(getLocalizedCatalogName(a)));
+    else if (sortMode === 'price-asc') filtered.sort((a,b) => Number(a.price || 0) - Number(b.price || 0));
+    else if (sortMode === 'price-desc') filtered.sort((a,b) => Number(b.price || 0) - Number(a.price || 0));
 
+    const count = document.getElementById('productsCount');
+    if (count) count.textContent = filtered.length + ' products';
     document.getElementById('productStatus').textContent =
       filtered.length
         ? filtered.length + ' products shown | භාණ්ඩ ' + filtered.length + 'ක්'
@@ -5598,6 +5618,42 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
   border:0!important;border-radius:50%!important;background:#f7e8ed!important;
 }
 </style>
+
+<style id="sbc-all-products-collection-layout">
+#productsPanel{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:clamp(18px,3vw,42px)!important}
+.sbc-collection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid #e8eef0}
+.sbc-collection-heading h2{margin:0;color:#103741;font-size:clamp(27px,3vw,38px);font-weight:800;letter-spacing:-.7px}
+.sbc-collection-heading p{margin:7px 0 0;color:#71818a;font-size:14px;line-height:1.5}
+.sbc-collection-count{flex:0 0 auto;color:#647780;font-size:13px;font-weight:700}
+.sbc-collection-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 15px}
+.sbc-search-wrap{display:flex;align-items:center;gap:9px;flex:1 1 340px;min-width:180px;height:48px;padding:0 14px;border:1px solid #dce5e8;border-radius:8px;background:#fff;color:#71818a}
+.sbc-search-wrap>span{font-size:23px;line-height:1}
+.sbc-search-wrap .search{width:100%;min-width:0;height:44px;margin:0;padding:8px 0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;font:inherit;font-size:14px}
+.sbc-search-wrap .search:focus{outline:none!important}
+.sbc-sort-wrap{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 12px;border:1px solid #dce5e8;border-radius:8px;color:#647780;font-size:13px;white-space:nowrap}
+.sbc-sort-wrap select{max-width:190px;min-width:150px;height:42px;padding:0 25px 0 2px;border:0!important;background:#fff;color:#103741;font:inherit;font-weight:700}
+.sbc-collection-toolbar .bulk-select-btn{min-height:48px;padding:0 17px;border:1px solid #dce5e8!important;border-radius:8px!important;background:#fff!important;color:#103741!important;white-space:nowrap}
+.sbc-collection-toolbar .bulk-select-btn:hover{border-color:#34c0d8!important;color:#087f98!important}
+.sbc-collection-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;color:#71818a;font-size:13px}
+.sbc-collection-meta .ordering-whatsapp-support{display:flex;align-items:center;gap:12px;margin:0;font-size:12px}
+.sbc-collection-meta .ordering-whatsapp-support a{color:#087f98;font-weight:700;text-decoration:none}
+#products .individual-product-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:0}
+#products .individual-product-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid #e3ecee;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(16,55,65,.045);transition:transform .2s ease,box-shadow .2s ease}
+#products .individual-product-row:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(16,55,65,.10)}
+#products .individual-product-row .sbc-image-flash-frame{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;overflow:hidden;background:#fff}
+#products .individual-product-row .individual-product-thumb,#products .individual-product-row .individual-product-thumb-placeholder{width:100%;height:100%;max-width:none;aspect-ratio:1/1;object-fit:contain;padding:12px;background:#fff}
+#products .individual-product-details{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;padding:14px}
+#products .individual-product-name{color:#103741;font-size:14px;font-weight:700;line-height:1.4;min-height:40px}
+#products .individual-product-details>small{color:#829198;font-size:11px}
+#products .individual-product-price{color:#087f98;font-size:18px;font-weight:800}
+#products .sbc-product-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
+#products .sbc-product-actions button{min-height:40px;border-radius:7px}
+#products .individual-product-qty{margin-top:5px}
+@media(max-width:1050px){#products .individual-product-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sbc-collection-heading{align-items:flex-start;flex-direction:column;gap:7px}.sbc-collection-toolbar{align-items:stretch;flex-wrap:wrap}.sbc-search-wrap{flex-basis:100%}.sbc-sort-wrap{flex:1;justify-content:space-between}.sbc-collection-toolbar .bulk-select-btn{flex:0 0 auto}.sbc-collection-meta{align-items:flex-start;flex-direction:column}#products .individual-product-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#products .individual-product-row{border-radius:12px}#products .individual-product-details{padding:10px}#products .individual-product-name{font-size:12px;min-height:34px}#products .individual-product-price{font-size:15px}#products .sbc-product-actions button{font-size:11px;min-height:36px}}
+@media(max-width:390px){#products .individual-product-list{grid-template-columns:1fr 1fr}.sbc-sort-wrap select{min-width:120px;max-width:145px}}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
