@@ -5073,47 +5073,85 @@ section#packagesPanel.panel{
 
 
 <style id="sbc-rockabye-card-layout-and-loading">
-/* Use one clean, rounded card treatment for Products, Packages and Categories. */
+/* Match Product and Category cards to the Package card's exact visual treatment. */
+#productsPanel .individual-product-row,
 #productsPanel .product,
 #packagesPanel .package-card,
 #categoriesPanel .category-card{
   box-sizing:border-box!important;
   display:flex!important;
   flex-direction:column!important;
+  align-items:stretch!important;
   min-width:0!important;
   padding:10px 10px 16px!important;
   background:#fff!important;
   border:1px solid #e3ecee!important;
   border-radius:24px!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+  backdrop-filter:blur(9px)!important;
   overflow:hidden!important;
   box-shadow:none!important;
-  transition:
-    opacity .8s .09s,
-    transform .9s cubic-bezier(.2,.8,.2,1) .09s,
-    box-shadow .25s!important;
+  font-weight:700!important;
+  letter-spacing:.466667px!important;
+  text-align:left!important;
+  transition:opacity .8s .09s,transform .9s cubic-bezier(.2,.8,.2,1) .09s,box-shadow .25s!important;
 }
-/* Keep media and text comfortably inside the rounded card. */
-#productsPanel .product-info,
-#packagesPanel .package-body{
-  padding:10px 0 0!important;
-  min-width:0!important;
+/* Product cards use the same vertical image-then-details structure as packages. */
+#productsPanel .individual-product-row{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
 }
-#productsPanel .product img,
-#productsPanel .no-image,
-#packagesPanel .package-cover,
-#packagesPanel .package-placeholder{
+#productsPanel .sbc-product-image-flash{
+  display:block!important;
   width:100%!important;
   max-width:100%!important;
+  aspect-ratio:1/1!important;
   border-radius:16px!important;
   overflow:hidden!important;
+}
+#productsPanel .individual-product-thumb,
+#productsPanel .individual-product-thumb-placeholder{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  border-radius:16px!important;
+  box-sizing:border-box!important;
+}
+#productsPanel .individual-product-details,
+#packagesPanel .package-body{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  padding:0!important;
+  text-align:left!important;
+}
+#productsPanel .individual-product-name,
+#productsPanel .individual-product-price,
+#productsPanel .individual-product-details small,
+#packagesPanel .package-body{
+  text-align:left!important;
 }
 #categoriesPanel .category-card{
   justify-content:flex-start!important;
-  text-align:center!important;
+  cursor:pointer!important;
 }
 #categoriesPanel .category-image{
+  width:100%!important;
+  max-width:100%!important;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  margin:0 0 8px!important;
   border-radius:16px!important;
 }
+#categoriesPanel .category-icon{
+  align-self:flex-start!important;
+  margin:0 0 8px!important;
+}
+#productsPanel .individual-product-row:hover,
 #productsPanel .product:hover,
 #packagesPanel .package-card:hover,
 #categoriesPanel .category-card:hover{
@@ -5121,6 +5159,7 @@ section#packagesPanel.panel{
   box-shadow:0 10px 24px rgba(16,55,65,.09)!important;
 }
 @media(prefers-reduced-motion:reduce){
+  #productsPanel .individual-product-row,
   #productsPanel .product,
   #packagesPanel .package-card,
   #categoriesPanel .category-card{
