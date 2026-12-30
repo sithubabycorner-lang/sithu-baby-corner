@@ -94,13 +94,7 @@
 
     async function loadManagedPhotos() {
       try {
-        var response = await fetch('/api/homeintro?photos=' + Date.now(), {
-          method: 'GET',
-          cache: 'no-store',
-          headers: { 'Accept': 'application/json' }
-        });
-        if (!response.ok) throw new Error('SBC Management photo request failed: HTTP ' + response.status);
-        var payload = await response.json();
+        var payload = await window.sbcGetHomeIntroData();
         var data = payload && payload.data ? payload.data : payload;
         var managed = Array.isArray(data && data.photos) ? data.photos : [];
         var loaded = await Promise.all(managed.map(function (item) {
