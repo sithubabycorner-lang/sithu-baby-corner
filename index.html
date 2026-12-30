@@ -4866,18 +4866,18 @@ body:has(.sk-store-nav) .sk-announcement{
 @keyframes sbc-loading-spin{to{transform:rotate(360deg)}}
 @keyframes sbc-loading-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .sbc-image-flash-frame,.category-cover-frame{
-  position:relative;overflow:hidden;
+  position:relative;overflow:hidden;background:#f5f3f6;
 }
-.sbc-image-flash-frame:has(img:not(.sbc-image-ready)):before,
-.category-cover-frame:has(img:not(.sbc-image-ready)):before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+.sbc-image-flash-frame:has(img:not(.sbc-image-ready)),
+.category-cover-frame:has(img:not(.sbc-image-ready)){
   background:linear-gradient(105deg,#f8edf4 25%,#fff 43%,#eaf3fb 60%,#f8edf4 78%);
-  background-size:220% 100%;animation:sbc-loading-shimmer 1.5s ease-in-out infinite;
+  background-size:220% 100%;
+  animation:sbc-loading-shimmer 1.5s ease-in-out infinite;
 }
+/* Keep the image visible as soon as the browser can paint it; shimmer stays behind it. */
 .sbc-image-flash-frame img,.category-cover-frame img{
-  opacity:0;transition:opacity .45s ease;
+  opacity:1;transition:none;
 }
-.sbc-image-flash-frame img.sbc-image-ready,.category-cover-frame img.sbc-image-ready{opacity:1}
 .category-card,.package-card,.individual-product-row{
   animation:sbc-content-arrive .48s cubic-bezier(.2,.7,.25,1) both;
 }
@@ -4887,10 +4887,10 @@ body:has(.sk-store-nav) .sk-announcement{
 }
 @media(prefers-reduced-motion:reduce){
   .sbc-loading-status,.sbc-loading-status:before,
-  .sbc-image-flash-frame:has(img:not(.sbc-image-ready)):before,
-  .category-cover-frame:has(img:not(.sbc-image-ready)):before,
+  .sbc-image-flash-frame:has(img:not(.sbc-image-ready)),
+  .category-cover-frame:has(img:not(.sbc-image-ready)),
   .category-card,.package-card,.individual-product-row{animation:none!important}
-  .sbc-image-flash-frame img,.category-cover-frame img{transition:none}
+  .sbc-image-flash-frame,.category-cover-frame{animation:none!important}
 }
 </style>
 <script src="/sbc-loading-effects.js?v=20261230"></script>
