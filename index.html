@@ -2124,32 +2124,21 @@ button,.btn,input,textarea,select {
 
 
 <style id="sbc-hero-independent-motion">
-/* Photo motion follows the proven overlapping cross-fade from b147fe1.
-   Text remains an overlay, but has its own animation and independent index. */
+/* One slideshow controller owns photo timing, fading and dot state. */
 #sbc-home-photo-slider{isolation:isolate;background:#253747!important}
 #sbc-home-photo-slider .slide{
- z-index:1;opacity:0;transform:scale(1.045);
- animation:sbc-hero-photo-cycle 28s ease-in-out infinite;
+ z-index:1;opacity:0;transform:scale(1.025);
+ transition:opacity .9s ease,transform 7s ease;
  will-change:opacity,transform;backface-visibility:hidden;
 }
-#sbc-home-photo-slider .slide:nth-child(1){animation-delay:0s}
-#sbc-home-photo-slider .slide:nth-child(2){animation-delay:-21s}
-#sbc-home-photo-slider .slide:nth-child(3){animation-delay:-14s}
-#sbc-home-photo-slider .slide:nth-child(4){animation-delay:-7s}
-@keyframes sbc-hero-photo-cycle{
- 0%{opacity:0;transform:scale(1.025)}
- 5%{opacity:1;transform:scale(1.02)}
- 29%{opacity:1;transform:scale(1)}
- 34%{opacity:0;transform:scale(1.01)}
- 100%{opacity:0;transform:scale(1.025)}
+#sbc-home-photo-slider .slide.active{
+ z-index:2;opacity:1;transform:scale(1);
 }
-#sbc-home-photo-slider .shade{z-index:2;pointer-events:none}
-/* Copy is now in a separate overlay layer above the photos. */
+#sbc-home-photo-slider .shade{z-index:3;pointer-events:none}
 #sbc-home-photo-slider .dots{z-index:4}
-/* Text animation is driven by Element.animate() independently of photo CSS. */
+/* The independently managed text remains above the photo and shade layers. */
 @media(prefers-reduced-motion:reduce){
- #sbc-home-photo-slider .slide{animation:none;opacity:1;transform:none}
- /* The text animation is explicitly user-requested and isolated from photo motion. */
+ #sbc-home-photo-slider .slide{transition:none;transform:none}
 }
 </style>
 </head>
@@ -2347,6 +2336,7 @@ button,.btn,input,textarea,select {
 (function(){
  const copy=document.querySelector('.sbc-home-hero-copy');
  if(!copy||copy.dataset.rotationReady==='true')return;
+ let animationEnabled=true;
  const language=()=>{
    const path=window.location.pathname.replace(/\/+$/,'')||'/';
    const params=new URLSearchParams(window.location.search);
@@ -2377,11 +2367,24 @@ button,.btn,input,textarea,select {
    const splitAt=Math.ceil(words.length/2);
    return escapeHtml(words.slice(0,splitAt).join(' '))+'<br><span>'+escapeHtml(words.slice(splitAt).join(' '))+'</span>';
  }
- function animateSlideOnFirstView(slide){
-   if(!slide||slide.dataset.firstEntryPlayed==='true')return;
-   slide.dataset.firstEntryPlayed='true';
-   slide.classList.add('sbc-copy-first-entry');
-   window.setTimeout(()=>slide.classList.remove('sbc-copy-first-entry'),1200);
+ function animateSlide(slide,index,initial){
+   if(!slide||!animationEnabled||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const nodes=Array.from(slide.querySelectorAll('h1,h2,p,.sbc-home-hero-eyebrow'));
+   const effects=[
+     [{opacity:0,transform:'translateX(-30px)'},{opacity:1,transform:'translateX(0)'}],
+     [{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],
+     [{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],
+     [{opacity:0,filter:'blur(7px)'},{opacity:1,filter:'blur(0)'}]
+   ];
+   const frames=initial
+     ?[{opacity:0,transform:'translateX(-38px)'},{opacity:1,transform:'translateX(0)'}]
+     :effects[index%effects.length];
+   nodes.forEach((node,n)=>{
+     try{
+       node.getAnimations().forEach(animation=>animation.cancel());
+       node.animate(frames,{duration:720,delay:n*115,easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'});
+     }catch(error){}
+   });
  }
  function startRotation(){
    const slides=Array.from(copy.querySelectorAll('.sbc-home-copy-slide'));
@@ -2392,7 +2395,7 @@ button,.btn,input,textarea,select {
      slide.classList.toggle('is-active',index===current);
      slide.setAttribute('aria-hidden',index===current?'false':'true');
    });
-   animateSlideOnFirstView(slides[current]);
+   animateSlide(slides[current],current,true);
    if(copy.dataset.rotationReady==='true')return;
    copy.dataset.rotationReady='true';
    if(slides.length>1)window.setInterval(function(){
@@ -2401,8 +2404,8 @@ button,.btn,input,textarea,select {
      current=(current+1)%slides.length;
      slides[current].classList.add('is-active');
      slides[current].setAttribute('aria-hidden','false');
-     animateSlideOnFirstView(slides[current]);
-   },7000);
+     animateSlide(slides[current],current,false);
+   },5000);
  }
  async function loadManagedIntroductions(){
    try{
@@ -2411,6 +2414,7 @@ button,.btn,input,textarea,select {
      const payload=await response.json();
      const data=payload&&payload.data?payload.data:payload;
      const items=Array.isArray(data.texts)&&data.texts.length?data.texts:(Array.isArray(data.slides)?data.slides:[]);
+     animationEnabled=data.animationEnabled!==false && !(items[0]&&items[0].animationEnabled===false);
      if(!items.length)throw new Error('No homepage text introductions were returned.');
      const lang=language();
      const slides=items.slice(0,4).map((item,index)=>{
