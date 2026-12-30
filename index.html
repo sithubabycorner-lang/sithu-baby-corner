@@ -5026,6 +5026,54 @@ section#packagesPanel.panel{
   transition:none!important;
 }
 </style>
+
+<style id="sbc-align-section-headings-with-packages">
+/* Match Categories and All Products headings to the Packages heading:
+   same left edge, single text line, and a fine rule extending to the right. */
+#packagesPanel > h2.sbc-special-packages-title,
+#categoriesPanel > .section-heading > h2,
+#productsPanel > #currentCategoryTitle{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  border:0!important;
+  text-align:left!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+}
+#packagesPanel > h2.sbc-special-packages-title::after,
+#categoriesPanel > .section-heading > h2::after,
+#productsPanel > #currentCategoryTitle::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:24px!important;
+  height:2px!important;
+  border:0!important;
+  border-radius:99px!important;
+  background:linear-gradient(90deg,#e7a9c9,#c6e6f6)!important;
+  box-shadow:none!important;
+}
+#categoriesPanel > .section-heading,
+#productsPanel > #currentCategoryTitle{
+  text-align:left!important;
+}
+@media(max-width:600px){
+  #packagesPanel > h2.sbc-special-packages-title,
+  #categoriesPanel > .section-heading > h2,
+  #productsPanel > #currentCategoryTitle{
+    gap:9px!important;
+    margin-bottom:14px!important;
+  }
+}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
