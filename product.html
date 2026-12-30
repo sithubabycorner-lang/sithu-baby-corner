@@ -218,7 +218,6 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
   box-shadow:0 3px 10px rgba(41,73,92,.08)!important;
   transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease!important;
 }
-.sk-store-actions > .sk-language-link:first-child,
 .sk-store-actions > .sk-language-link[aria-current="page"],
 .sk-store-actions > .sk-language-link[aria-current="true"],
 .sk-store-actions > .sk-language-link.is-active{
@@ -362,6 +361,7 @@ header.store-top{min-height:72px!important;height:auto!important;aspect-ratio:au
  const code=params.get('code')||'';
  const t=(en,si)=>lang==='si'?si:en;
  document.documentElement.lang=lang;
+ document.querySelectorAll('.sk-store-actions .sk-language-link').forEach(link=>{if((link.id==='langSi'?'si':'en')===lang)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  const home='/?lang='+lang+'&restoreView=1';
  document.getElementById('navHome').href=home;
  document.getElementById('navCategories').href=home+'#categoriesPanel';
