@@ -2397,6 +2397,42 @@ body #categoriesPanel .section-heading h2::after{
 }
 </style>
 
+<style id="sbc-product-detail-popup">
+.sbc-detail-backdrop{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(16,55,65,.42);backdrop-filter:blur(3px)}
+.sbc-detail-backdrop.is-open{display:flex}
+.sbc-detail-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 520px;width:min(100%,1000px);max-height:min(675px,calc(100dvh - 44px));overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 18px 55px #00000025;transform:translateY(8px);transition:transform .5s}
+.sbc-detail-backdrop.is-open .sbc-detail-dialog{transform:translateY(0)}
+.sbc-detail-media{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:28px;background:#f7fbfc}
+.sbc-detail-media img{display:block;width:100%;height:100%;max-height:610px;object-fit:contain}
+.sbc-detail-media-placeholder{font-size:88px}
+.sbc-detail-content{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;padding:40px 24px 20px;background:#fff;color:#103741}
+.sbc-detail-close{position:absolute;top:12px;right:14px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#e3f6fa;color:#103741;font-size:25px;cursor:pointer}
+.sbc-detail-category{margin:0 42px 8px 0;color:#34c0d8;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sbc-detail-name{margin:0 35px 12px 0;color:#103741;font-family:Quicksand,sans-serif;font-size:24px;font-weight:800;line-height:1.3}
+.sbc-detail-code{margin:0 0 12px;color:#829198;font-size:11px}
+.sbc-detail-price{margin:0 0 8px;color:#34c0d8;font-size:24px;font-weight:800}
+.sbc-detail-shipping{margin:0 0 18px;color:#73838a;font-size:12px}
+.sbc-detail-stock{display:flex;align-items:center;gap:8px;margin:0 0 20px;padding:12px 0;border-top:1px solid #e5edef;border-bottom:1px solid #e5edef;color:#526b72;font-size:13px}
+.sbc-detail-stock:before{width:8px;height:8px;border-radius:50%;background:#55a77c;content:""}
+.sbc-detail-description{margin:0 0 18px;color:#526b72;font-size:13px;line-height:1.65;white-space:pre-line}
+.sbc-detail-quantity{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:14px}
+.sbc-detail-quantity label{font-size:12px;font-weight:800}
+.sbc-detail-stepper{display:flex;align-items:center;height:42px;border:1px solid #d6dfe1;border-radius:8px;overflow:hidden}
+.sbc-detail-stepper button{width:38px;height:40px;border:0;background:#fff;color:#103741;font-size:20px;cursor:pointer}
+.sbc-detail-stepper input{width:48px;height:40px;border:0;outline:0;text-align:center;color:#103741;font-weight:800}
+.sbc-detail-add{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:8px;background:#34c0d8;color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.sbc-detail-add:hover{background:#e46ca4}
+@media(max-width:760px){
+ .sbc-detail-backdrop{padding:12px}
+ .sbc-detail-dialog{grid-template-columns:1fr;width:min(100%,520px);max-height:calc(100dvh - 24px);overflow-y:auto}
+ .sbc-detail-media{height:230px;min-height:230px;padding:18px}
+ .sbc-detail-media img{max-height:210px}
+ .sbc-detail-content{min-height:0;padding:28px 20px 18px}
+ .sbc-detail-name{font-size:20px}
+ .sbc-detail-price{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.sbc-detail-dialog{transition:none}}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -2958,6 +2994,28 @@ body #categoriesPanel .section-heading h2::after{
 </footer>
 <a class="whatsapp-float" href="https://wa.me/94767499056?text=Hello%20Sithu%20Baby%20Corner%2C%20I%20need%20some%20help." target="_blank" rel="noopener" aria-label="Contact Sithu Baby Corner on WhatsApp">💬 WhatsApp: +94 76 749 9056</a>
 
+<div class="sbc-detail-backdrop" id="sbcDetailBackdrop" aria-hidden="true">
+ <section class="sbc-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="sbcDetailName">
+  <div class="sbc-detail-media" id="sbcDetailMedia"><div class="sbc-detail-media-placeholder">🧸</div></div>
+  <div class="sbc-detail-content">
+   <button class="sbc-detail-close" type="button" id="sbcDetailClose" aria-label="Close product details">×</button>
+   <div class="sbc-detail-category" id="sbcDetailCategory"></div>
+   <h2 class="sbc-detail-name" id="sbcDetailName"></h2>
+   <div class="sbc-detail-code" id="sbcDetailCode"></div>
+   <div class="sbc-detail-price" id="sbcDetailPrice"></div>
+   <p class="sbc-detail-shipping">Shipping calculated at checkout.</p>
+   <div class="sbc-detail-stock">Available for order</div>
+   <p class="sbc-detail-description" id="sbcDetailDescription" hidden></p>
+   <div class="sbc-detail-quantity"><label for="sbcDetailQty">Quantity</label><div class="sbc-detail-stepper">
+    <button type="button" id="sbcDetailMinus" aria-label="Decrease quantity">−</button>
+    <input type="number" id="sbcDetailQty" min="1" max="1000" step="1" value="1">
+    <button type="button" id="sbcDetailPlus" aria-label="Increase quantity">+</button>
+   </div></div>
+   <button class="sbc-detail-add" type="button" id="sbcDetailAdd">Add to Cart</button>
+  </div>
+ </section>
+</div>
+
 <div class="sbc-photo-viewer" id="sbcPhotoViewer" role="dialog" aria-modal="true" aria-label="Product photo preview" aria-hidden="true">
   <button class="sbc-photo-close" type="button" id="sbcPhotoClose" aria-label="Close photo preview">×</button>
   <img id="sbcPhotoViewerImage" alt="Product photo preview">
@@ -2965,6 +3023,26 @@ body #categoriesPanel .section-heading h2::after{
 </div>
 <script src="/storefront-cart.js"></script>
 <script>
+  document.getElementById('sbcDetailClose').addEventListener('click', closeProductDetail);
+  document.getElementById('sbcDetailBackdrop').addEventListener('click', event => {
+    if (event.target.id === 'sbcDetailBackdrop') closeProductDetail();
+  });
+  document.getElementById('sbcDetailMinus').addEventListener('click', () => {
+    const input = document.getElementById('sbcDetailQty');
+    input.value = Math.max(1, (Number(input.value) || 1) - 1);
+  });
+  document.getElementById('sbcDetailPlus').addEventListener('click', () => {
+    const input = document.getElementById('sbcDetailQty');
+    input.value = Math.min(1000, (Number(input.value) || 1) + 1);
+  });
+  document.getElementById('sbcDetailQty').addEventListener('change', event => {
+    event.target.value = Math.max(1, Math.min(1000, Math.floor(Number(event.target.value) || 1)));
+  });
+  document.getElementById('sbcDetailAdd').addEventListener('click', addDetailProductToCart);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeProductDetail();
+  });
+
   let allProducts = [];
   let allCategories = [];
   let allPackages = [];
@@ -3542,10 +3620,62 @@ body #categoriesPanel .section-heading h2::after{
     requestAnimationFrame(() => window.scrollTo({ top: currentScrollY, behavior: 'instant' }));
   }
 
+  let sbcActiveDetailProduct = null;
   function openProductDetail(code) {
-    if (window.sbcRememberCurrentView) window.sbcRememberCurrentView();
+    const product = allProducts.find(item => String(item.code) === String(code));
+    if (!product) return;
+    sbcActiveDetailProduct = product;
     const lang = document.body.dataset.sbcLanguage || 'en';
-    window.location.href = '/product.html?code=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang) + '&returnView=1';
+    const name = getLocalizedCatalogName(product);
+    const image = product.image ? normalizeImageUrl(product.image) : '';
+    const category = allCategories.find(item => String(item.code) === String(product.category));
+    const categoryName = category ? (lang === 'si' ? (category.nameSinhala || category.nameEnglish || category.name || '') : (category.nameEnglish || category.name || '')) : '';
+    const description = product.description || product.longDescription || product.productDescription || product.details || '';
+    document.getElementById('sbcDetailCategory').textContent = categoryName;
+    document.getElementById('sbcDetailName').textContent = name;
+    document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
+    document.getElementById('sbcDetailPrice').textContent = money(product.price);
+    const descriptionEl = document.getElementById('sbcDetailDescription');
+    descriptionEl.textContent = String(description);
+    descriptionEl.hidden = !String(description).trim();
+    const media = document.getElementById('sbcDetailMedia');
+    media.replaceChildren();
+    if (image) {
+      const img = document.createElement('img');
+      img.src = image; img.alt = name; img.loading = 'eager';
+      img.onerror = () => { media.innerHTML = '<div class="sbc-detail-media-placeholder">🧸</div>'; };
+      media.appendChild(img);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'sbc-detail-media-placeholder';
+      placeholder.textContent = '🧸';
+      media.appendChild(placeholder);
+    }
+    document.getElementById('sbcDetailQty').value = Math.max(1, Number(selected[code]) || 1);
+    const backdrop = document.getElementById('sbcDetailBackdrop');
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('sbcDetailClose').focus();
+  }
+
+  function closeProductDetail() {
+    const backdrop = document.getElementById('sbcDetailBackdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    sbcActiveDetailProduct = null;
+  }
+
+  function addDetailProductToCart() {
+    if (!sbcActiveDetailProduct) return;
+    const input = document.getElementById('sbcDetailQty');
+    const qty = Math.max(1, Math.min(1000, Math.floor(Number(input.value) || 1)));
+    selected[sbcActiveDetailProduct.code] = qty;
+    renderProducts();
+    renderSelected();
+    closeProductDetail();
   }
 
   function renderProducts() {
