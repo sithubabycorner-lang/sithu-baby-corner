@@ -5533,17 +5533,25 @@ section#categoriesPanel.panel{
 
 
 <style id="sbc-category-cards-match-product-reference">
-/* Give Shop by Category cards the same clean product-card shell and spacing. */
-#categoriesPanel .category-card{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;height:100%!important;padding:10px 10px 16px!important;background:#fff!important;border:1px solid #e3ecee!important;border-radius:24px!important;overflow:hidden!important;box-shadow:none!important;text-align:left!important;transition:opacity .8s .18s,transform .9s cubic-bezier(.2,.8,.2,1) .18s,box-shadow .25s!important}
-#categoriesPanel .category-cover-frame{width:100%!important;aspect-ratio:1/1!important;flex:0 0 auto!important;margin:0 0 12px!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#fff!important}
-#categoriesPanel .category-square-image{display:block!important;width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;border:0!important;border-radius:16px!important;background:#fff!important}
-#categoriesPanel .category-square-placeholder{width:100%!important;height:100%!important;border-radius:16px!important;background:#fff!important}
-#categoriesPanel .category-card-body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;padding:0!important;text-align:left!important}
-#categoriesPanel .category-card .category-name-en{margin:0 0 5px!important;color:#103741!important;font-family:Quicksand,sans-serif!important;font-size:16px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:0!important;text-align:left!important}
-#categoriesPanel .category-card .category-name-si{margin:0 0 12px!important;color:#5c707e!important;font-family:Quicksand,sans-serif!important;font-size:13px!important;line-height:1.4!important;font-weight:500!important;text-align:left!important}
-#categoriesPanel .category-card .category-view-button{margin-top:auto!important}
-#categoriesPanel .category-card:hover{transform:translateY(-3px)!important;box-shadow:0 10px 24px rgba(16,55,65,.09)!important}
-@media(prefers-reduced-motion:reduce){#categoriesPanel .category-card{transition:none!important}}
+/* Match Shop by Category cards to the Special Baby Packages card treatment. */
+html body #categoriesPanel button.category-card{
+  box-sizing:border-box!important;display:flex!important;position:relative!important;top:0!important;right:auto!important;bottom:auto!important;left:auto!important;
+  flex-direction:column!important;align-items:stretch!important;min-width:0!important;max-width:100%!important;height:100%!important;
+  padding:10px 10px 16px!important;background:#fff!important;border:0.8px solid #e3ecee!important;border-radius:24px!important;
+  overflow:hidden!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+  box-shadow:0 9px 24px rgba(40,62,77,.06)!important;text-align:left!important;letter-spacing:.466667px!important;font-weight:700!important;
+  cursor:pointer!important;will-change:transform!important;
+  transition:opacity .8s .09s,transform .9s cubic-bezier(.2,.8,.2,1) .09s,box-shadow .25s!important;
+}
+html body #categoriesPanel .category-cover-frame{width:100%!important;aspect-ratio:1/1!important;flex:0 0 auto!important;margin:0 0 12px!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#fff!important}
+html body #categoriesPanel .category-square-image{display:block!important;width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;border:0!important;border-radius:16px!important;background:#fff!important}
+html body #categoriesPanel .category-square-placeholder{width:100%!important;height:100%!important;border-radius:16px!important;background:#fff!important}
+html body #categoriesPanel .category-card-body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;padding:0!important;text-align:left!important}
+html body #categoriesPanel .category-card .category-name-en{margin:0 0 5px!important;color:#103741!important;font-family:Quicksand,sans-serif!important;font-size:16px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:.466667px!important;text-align:left!important}
+html body #categoriesPanel .category-card .category-name-si{margin:0 0 12px!important;color:#5c707e!important;font-family:Quicksand,sans-serif!important;font-size:13px!important;line-height:1.4!important;font-weight:500!important;text-align:left!important}
+html body #categoriesPanel .category-card .category-view-button{margin-top:auto!important}
+html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 28px rgba(40,62,77,.12)!important}
+@media(prefers-reduced-motion:reduce){html body #categoriesPanel button.category-card{transition:none!important;animation:none!important}}
 </style>
 </body>
 </html>
