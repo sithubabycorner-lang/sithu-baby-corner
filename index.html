@@ -2262,17 +2262,8 @@ button,.btn,input,textarea,select {
 
 <div class="sbc-home-hero-stage">
 <section id="sbc-home-photo-slider" class="slider" aria-label="Baby nursery photo slideshow">
-  <div class="slide active" style="background-image:url('https://drive.google.com/thumbnail?id=1YabUiH4IincGsEYtkIS6nMvdLT0HJpYc&sz=w1600')"></div>
-  <div class="slide" style="background-image:url('https://drive.google.com/thumbnail?id=1RciUVA-3yjxrnUFp2bJuls98WzWYLyEN&sz=w1600')"></div>
-  <div class="slide" style="background-image:url('https://drive.google.com/thumbnail?id=1l-9evUaVTeGNjEr21_SJoV8CWHXVL7l5&sz=w1600')"></div>
-  <div class="slide" style="background-image:url('https://drive.google.com/thumbnail?id=1zra1W-uTh-r_5XmLFuCEUjIbDbnKBHDN&sz=w1600')"></div>
   <div class="shade"></div>
-  <div class="dots">
-    <button class="dot active" type="button" aria-label="Show image 1"></button>
-    <button class="dot" type="button" aria-label="Show image 2"></button>
-    <button class="dot" type="button" aria-label="Show image 3"></button>
-    <button class="dot" type="button" aria-label="Show image 4"></button>
-  </div>
+  <div class="dots" aria-label="Homepage photos"></div>
 </section>
 
   <div class="sbc-home-hero-copy" aria-label="Sithu Baby Corner introductions"></div>
@@ -4140,15 +4131,15 @@ renderSelected();
 </div>
 
 <script>
-/* Homepage photo slideshow: loading and rotation run independently from homepage text. */
+/* Homepage photos come only from URLs saved in SBC Management. */
 (function(){
  function startPhotos(){
   const root=document.getElementById('sbc-home-photo-slider');
-  if(!root||root.dataset.sbcPhotoRotationReady==='true')return;
-  const slides=Array.from(root.querySelectorAll('.slide'));
-  const dots=Array.from(root.querySelectorAll('.dot'));
-  if(!slides.length)return;
-  root.dataset.sbcPhotoRotationReady='true';
+  if(!root||root.dataset.sbcPhotoManagementOnly==='true')return;
+  root.dataset.sbcPhotoManagementOnly='true';
+  const dotsRoot=root.querySelector('.dots');
+  const shade=root.querySelector('.shade');
+  if(!dotsRoot||!shade)return;
 
   function normalizeImageUrl(raw){
    const value=String(raw||'').trim();
@@ -4156,11 +4147,9 @@ renderSelected();
    try{
     const url=new URL(value,window.location.href);
     if(url.protocol!=='http:'&&url.protocol!=='https:')return '';
-    if(/(^|\.)drive\.google\.com$/i.test(url.hostname)){
-     const parts=url.pathname.split('/');
-     const d=parts.indexOf('d');
-     const fileMatch=url.pathname.match(/\/file\/d\/([^/]+)/i);
-     const id=(fileMatch&&fileMatch[1])||(d>=0&&parts[d+1])||url.searchParams.get('id')||'';
+    if(/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)){
+     const fileMatch=url.pathname.match(/\\/file\\/d\\/([^/]+)/i);
+     const id=(fileMatch&&fileMatch[1])||url.searchParams.get('id')||'';
      if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
     }
     return url.href;
@@ -4175,57 +4164,65 @@ renderSelected();
     image.onload=()=>finish(url);
     image.onerror=()=>finish('');
     image.src=url;
-    window.setTimeout(()=>finish(''),10000);
+    window.setTimeout(()=>finish(''),12000);
    });
   }
 
-  let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
+  let slides=[];
+  let index=0;
+  let timer=null;
   function show(next){
+   if(!slides.length)return;
    index=(next+slides.length)%slides.length;
    slides.forEach((slide,i)=>{
     const active=i===index;
     slide.classList.toggle('active',active);
     slide.setAttribute('aria-hidden',active?'false':'true');
    });
-   dots.forEach((dot,i)=>{
+   dotsRoot.querySelectorAll('.dot').forEach((dot,i)=>{
     const active=i===index;
     dot.classList.toggle('active',active);
     dot.setAttribute('aria-current',active?'true':'false');
    });
   }
 
-  let timer=null;
-  function scheduleNext(){
-   if(timer)window.clearInterval(timer);
-   if(slides.length>1)timer=window.setInterval(()=>show(index+1),7000);
-  }
-  dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
-   show(n);
-  }));
-
-  // Start rotating immediately; do not wait for Google Drive or API image downloads.
-  show(index);
-  scheduleNext();
-
   async function loadManagedPhotos(){
    try{
     const response=await fetch('/api/homeintro?refresh='+Date.now(),{
      method:'GET',cache:'no-store',headers:{'Accept':'application/json'}
     });
-    if(!response.ok)throw new Error('Homepage photo request failed: '+response.status);
+    if(!response.ok)throw new Error('SBC Management photo request failed: HTTP '+response.status);
     const payload=await response.json();
     const data=payload&&payload.data?payload.data:payload;
-    const photos=Array.isArray(data&&data.photos)&&data.photos.length
-      ?data.photos:(Array.isArray(data&&data.slides)?data.slides:[]);
-    for(let i=0;i<slides.length&&i<photos.length;i++){
-     const item=photos[i]||{};
-     const url=normalizeImageUrl(item.imageUrl||item.photoUrl||item.url);
-     if(!url)continue;
-     const loaded=await preload(url);
-     if(loaded)slides[i].style.backgroundImage='url('+JSON.stringify(loaded)+')';
-    }
+    const managed=Array.isArray(data&&data.photos)?data.photos:[];
+    const candidates=managed.map(item=>normalizeImageUrl(item&&item.imageUrl)).filter(Boolean);
+    const loaded=await Promise.all(candidates.map(preload));
+    const valid=loaded.filter(Boolean);
+    if(!valid.length)throw new Error('No usable photo links were returned by SBC Management.');
+
+    slides=valid.map((url,i)=>{
+     const slide=document.createElement('div');
+     slide.className='slide';
+     slide.setAttribute('aria-hidden','true');
+     slide.style.backgroundImage='url('+JSON.stringify(url)+')';
+     root.insertBefore(slide,shade);
+     return slide;
+    });
+    dotsRoot.replaceChildren();
+    slides.forEach((slide,i)=>{
+     const dot=document.createElement('button');
+     dot.type='button';
+     dot.className='dot';
+     dot.setAttribute('aria-label','Show management photo '+(i+1));
+     dot.addEventListener('click',()=>show(i));
+     dotsRoot.appendChild(dot);
+    });
+    show(0);
+    if(slides.length>1)timer=window.setInterval(()=>show(index+1),7000);
    }catch(error){
-    // Retain the bundled production photos and keep the slideshow rotating.
+    // No bundled or third-party fallback: only SBC Management photo URLs are permitted.
+    root.dataset.photoLoadError=String(error&&error.message||error);
+    console.error('SBC Management homepage photos could not be loaded:',error);
    }
   }
   loadManagedPhotos();
