@@ -77,6 +77,7 @@
     var rotation = null;
     var rotationStarted = false;
     var firstManagedPhotoShown = false;
+    var hasCachedPhoto = false;
 
     function addSlide(url) {
       if (!url || slides.some(function (item) { return item.dataset.photoUrl === url; })) return;
@@ -126,6 +127,7 @@
       var lastPhoto = window.localStorage.getItem(LAST_PHOTO_KEY);
       if (lastPhoto && /^https?:\/\//i.test(lastPhoto)) {
         addSlide(lastPhoto);
+        hasCachedPhoto = true;
         show(0);
       }
     } catch (e) {}
@@ -145,7 +147,10 @@
           addSlide(url);
           if (!firstManagedPhotoShown) {
             var managedIndex = slides.findIndex(function (item) { return item.dataset.photoUrl === url; });
-            if (managedIndex >= 0) show(managedIndex);
+            if (managedIndex >= 0) {
+              if (!hasCachedPhoto) slides[managedIndex].classList.add('sbc-first-photo-arrive');
+              show(managedIndex);
+            }
             firstManagedPhotoShown = true;
           }
         }
