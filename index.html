@@ -2186,6 +2186,20 @@ button,.btn,input,textarea,select {
  #productsPanel .section-heading h2 {font-size:22px!important;margin-bottom:16px!important}
 }
 </style>
+
+<style id="sbc-category-brand-copy">
+#categoriesPanel .section-heading h2,
+#categoriesPanel .section-heading p,
+#brandsPanel .section-heading h2,
+#brandsPanel .section-heading p {text-align:left!important;margin-left:0!important}
+#categoriesPanel .section-heading h2,
+#brandsPanel .section-heading h2 {font-size:clamp(22px,2.5vw,30px)!important;font-weight:700!important;color:#29495c!important;margin:0 0 5px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
+#categoriesPanel .section-heading p,
+#brandsPanel .section-heading p {font-size:15px!important;color:#71818d!important;margin:0 0 22px!important}
+#brandsPanel .sbc-brand-names {display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;padding:4px 0 12px}
+#brandsPanel .sbc-brand-name {font-size:17px;font-weight:700;color:#526675;letter-spacing:.02em}
+@media(max-width:600px){#categoriesPanel .section-heading h2,#brandsPanel .section-heading h2{font-size:22px!important}#brandsPanel .sbc-brand-names{gap:16px 22px}#brandsPanel .sbc-brand-name{font-size:15px}}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -2561,13 +2575,21 @@ button,.btn,input,textarea,select {
       <button class="home-btn" type="button" onclick="backToHome()">⌂ Home | මුල් පිටුව</button>
     </div>
     <div class="section-heading">
-      <h2>Choose a Category | කාණ්ඩයක් තෝරන්න</h2>
-      <p>Browse our baby and mother product categories. | අපගේ ළදරු සහ මව සඳහා වන භාණ්ඩ කාණ්ඩ තෝරන්න.</p>
+      <h2>Shop by category</h2>
+      <p>Everything for baby, sorted</p>
     </div>
     <div id="categoryStatus" class="status-text"></div>
     <div class="categories" id="categories"></div>
   </section>
   <div id="homeCheckoutSlot"></div>
+
+  <section class="panel" id="brandsPanel" aria-label="Trusted brands">
+    <div class="section-heading">
+      <h2>Brands you know</h2>
+      <p>Brands parents trust</p>
+    </div>
+    <div id="sbcBrandNames" class="sbc-brand-names" aria-live="polite"></div>
+  </section>
 
   <section class="panel" id="productsPanel">
     <div class="page-nav" id="productsPageNav" style="display:none;">
@@ -3264,9 +3286,20 @@ button,.btn,input,textarea,select {
     else window.scrollTo(0, 0);
   }
 
+
+  function renderSbcBrandNames() {
+    const host = document.getElementById('sbcBrandNames');
+    if (!host) return;
+    const names = [...new Set((allProducts || []).map(p => String(p.brand || p.brandName || p.brand_name || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+    host.innerHTML = names.map(name => '<span class="sbc-brand-name">' + escapeHtml(name) + '</span>').join('');
+    const panel = document.getElementById('brandsPanel');
+    if (panel) panel.hidden = names.length === 0;
+  }
+
   async function loadProducts() {
     try {
       allProducts = await sbcApiRequest('products') || [];
+      renderSbcBrandNames();
       document.getElementById('productStatus').textContent =
         allProducts.length
           ? allProducts.length + ' active products loaded'
