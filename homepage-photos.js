@@ -148,8 +148,13 @@
           if (!firstManagedPhotoShown) {
             var managedIndex = slides.findIndex(function (item) { return item.dataset.photoUrl === url; });
             if (managedIndex >= 0) {
-              if (!hasCachedPhoto) slides[managedIndex].classList.add('sbc-first-photo-arrive');
-              show(managedIndex);
+              if (!hasCachedPhoto) {
+                // Let the new slide paint in its inactive state, then use the same
+                // opacity/zoom transition as every later slideshow photo.
+                window.requestAnimationFrame(function () { show(managedIndex); });
+              } else {
+                show(managedIndex);
+              }
             }
             firstManagedPhotoShown = true;
           }
