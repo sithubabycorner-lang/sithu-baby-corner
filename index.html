@@ -4141,19 +4141,26 @@ renderSelected();
   const shade=root.querySelector('.shade');
   if(!dotsRoot||!shade)return;
 
-  function normalizeImageUrl(raw){
+  function imageUrlOptions(raw){
    const value=String(raw||'').trim();
-   if(!value)return '';
+   if(!value)return [];
    try{
     const url=new URL(value,window.location.href);
-    if(url.protocol!=='http:'&&url.protocol!=='https:')return '';
+    if(url.protocol!=='http:'&&url.protocol!=='https:')return [];
     if(/(^|\.)drive\.google\.com$/i.test(url.hostname)){
      const fileMatch=url.pathname.match(/\/file\/d\/([^/]+)/i);
      const id=(fileMatch&&fileMatch[1])||url.searchParams.get('id')||'';
-     if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
+     if(id){
+      const encoded=encodeURIComponent(id);
+      return [
+       'https://drive.google.com/thumbnail?id='+encoded+'&sz=w2000',
+       'https://drive.google.com/uc?export=view&id='+encoded,
+       'https://lh3.googleusercontent.com/d/'+encoded
+      ];
+     }
     }
-    return url.href;
-   }catch(error){return '';}
+    return [url.href];
+   }catch(error){return [];}
   }
 
   function preload(url){
@@ -4166,6 +4173,15 @@ renderSelected();
     image.src=url;
     window.setTimeout(()=>finish(''),12000);
    });
+  }
+
+  async function loadManagedPhoto(raw){
+   const options=imageUrlOptions(raw);
+   for(const url of options){
+    const loaded=await preload(url);
+    if(loaded)return loaded;
+   }
+   return '';
   }
 
   let slides=[];
@@ -4195,8 +4211,7 @@ renderSelected();
     const payload=await response.json();
     const data=payload&&payload.data?payload.data:payload;
     const managed=Array.isArray(data&&data.photos)?data.photos:[];
-    const candidates=managed.map(item=>normalizeImageUrl(item&&item.imageUrl)).filter(Boolean);
-    const loaded=await Promise.all(candidates.map(preload));
+    const loaded=await Promise.all(managed.map(item=>loadManagedPhoto(item&&item.imageUrl)));
     const valid=loaded.filter(Boolean);
     if(!valid.length)throw new Error('No usable photo links were returned by SBC Management.');
 
