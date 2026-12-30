@@ -5071,6 +5071,52 @@ section#packagesPanel.panel{
 </style>
 
 
+<style id="sbc-category-heading-match-packages">
+/* Give Shop by Category the same heading typography and alignment as Special Baby Packages. */
+#categoriesPanel > .section-heading > h2{
+  display:flex!important;
+  position:relative!important;
+  z-index:1!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  border:0!important;
+  color:#29495c!important;
+  font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:30px!important;
+  font-weight:700!important;
+  letter-spacing:-.6px!important;
+  line-height:37.5px!important;
+  text-align:left!important;
+  text-wrap:balance!important;
+  text-shadow:none!important;
+}
+#categoriesPanel > .section-heading > h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:24px!important;
+  height:2px!important;
+  border:0!important;
+  border-radius:99px!important;
+  background:#29495c!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  #categoriesPanel > .section-heading > h2{
+    gap:9px!important;
+    margin-bottom:14px!important;
+    font-size:clamp(22px,6vw,30px)!important;
+    line-height:1.25!important;
+  }
+}
+</style>
 
 <style id="sbc-rockabye-card-layout-and-loading">
 /* Match Product and Category cards to the Package card's exact visual treatment. */
