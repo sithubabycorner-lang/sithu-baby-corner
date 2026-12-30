@@ -5212,6 +5212,46 @@ section#categoriesPanel.panel{
 }
 </style>
 
+
+<style id="sbc-rockabye-category-view-button">
+/* Match the Rockabye turquoise pill CTA on category cards. */
+#categoriesPanel .category-card .category-view-button{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:42px!important;
+  margin-top:8px!important;
+  padding:11px 16px!important;
+  border:0!important;
+  border-radius:50px!important;
+  background:#34c0d8!important;
+  color:#fff!important;
+  font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:16.8px!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transition:background .25s,color .25s,transform .25s,box-shadow .25s!important;
+}
+#categoriesPanel .category-card:hover .category-view-button,
+#categoriesPanel .category-card:focus-visible .category-view-button{
+  background:#e46ca4!important;
+  color:#fff!important;
+}
+#categoriesPanel .category-card:focus-visible{
+  outline:2px solid #103741!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #categoriesPanel .category-card .category-view-button{transition:none!important}
+}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
