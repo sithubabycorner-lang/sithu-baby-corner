@@ -51,6 +51,100 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.2)!i
 </style>
 
 
+
+<style id="sbc-unified-header-language-cart-controls">
+/* Three matching circular header controls: English, Sinhala and Cart. */
+.sk-store-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+}
+.sk-store-actions > .sk-language-link,
+.sk-store-actions > .sk-cart-link{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #d6dfe1!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#29495c!important;
+  font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  text-decoration:none!important;
+  box-shadow:0 2px 8px rgba(41,73,92,.07)!important;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+.sk-store-actions > .sk-language-link[aria-current="page"],
+.sk-store-actions > .sk-language-link[aria-current="true"]{
+  border-color:#df8ca8!important;
+  background:linear-gradient(135deg,#f8dce8,#fff1f6)!important;
+  color:#8f4f6c!important;
+}
+.sk-store-actions > .sk-language-link:hover,
+.sk-store-actions > .sk-cart-link:hover{
+  border-color:#df8ca8!important;
+  background:linear-gradient(135deg,#f8dce8,#fff1f6)!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 4px 12px rgba(223,140,168,.2)!important;
+}
+.sk-store-actions > .sk-cart-link{
+  background:linear-gradient(135deg,#df8ca8,#c96f91)!important;
+  border-color:#df8ca8!important;
+  color:#fff!important;
+}
+.sk-store-actions .sbc-cart-icon{
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.sk-store-actions .sk-cart-count{
+  position:absolute!important;
+  top:-5px!important;
+  right:-5px!important;
+  display:grid!important;
+  place-items:center!important;
+  min-width:19px!important;
+  width:auto!important;
+  height:19px!important;
+  margin:0!important;
+  padding:0 5px!important;
+  border:1px solid #fff!important;
+  border-radius:999px!important;
+  background:#29495c!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.12)!important;
+}
+@media(max-width:760px){
+  .sk-store-actions{gap:7px!important}
+  .sk-store-actions > .sk-language-link,
+  .sk-store-actions > .sk-cart-link{
+    width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:42px!important;min-height:42px!important;max-height:42px!important;
+  }
+}
+</style>
+
 </head><body>
 
 <div class="sk-announcement">Welcome to Sithu Baby Corner · Baby &amp; Mother Care</div>
