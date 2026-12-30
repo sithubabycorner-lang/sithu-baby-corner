@@ -61,7 +61,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(223,140,168,.2)!i
  </div>
  <div class="sk-store-actions">
   <a class="sk-language-link" id="langEn" href="#">EN</a><a class="sk-language-link" id="langSi" href="#">සිං</a>
-  <a class="sk-cart-link" id="cartLink" href="/cart.html">🛒 <span>My Cart</span> <span class="sk-cart-count" id="cartCount">0</span></a>
+  <a class="sk-cart-link sbc-cart-icon-only" id="cartLink" href="/cart.html" title="My Cart"><svg class="sbc-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="sk-cart-count" id="cartCount">0</span></a>
  </div>
 </nav>
 <main class="wrap"><div class="steps"><span class="step"><span class="dot">✓</span><span id="stepCart">CART</span></span><span class="step-line"></span><span class="step active"><span class="dot">2</span><span id="stepCheckout">CHECKOUT</span></span><span class="step-line"></span><span class="step"><span class="dot">3</span><span id="stepConfirm">CONFIRMATION</span></span></div>
@@ -122,4 +122,11 @@ load();
   <span class="firefly" style="--start-x:72%;--start-y:15%;--move-x:32px;--move-y:-26px;--move-x2:-22.4px;--move-y2:15.6px;--move-x3:14.4px;--move-y3:-13px;--duration:25s;--twinkle:10.1s;--delay:-5.2s"></span>
   <span class="firefly" style="--start-x:96%;--start-y:88%;--move-x:-24px;--move-y:32px;--move-x2:16.799999999999997px;--move-y2:-19.2px;--move-x3:-10.8px;--move-y3:16px;--duration:13s;--twinkle:11.8s;--delay:-6.5s"></span>
 </div>
+
+<style id="sbc-cart-blue-icon">
+.sk-store-actions .sbc-cart-icon-only{position:relative!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:linear-gradient(135deg,#2588dc,#0756a5)!important;border:1px solid #0756a5!important;color:#fff!important;text-decoration:none!important}
+.sbc-cart-icon-only .sbc-cart-icon{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sbc-cart-icon-only .sk-cart-count{position:absolute!important;top:-6px!important;right:-6px!important;min-width:19px!important;height:19px!important;margin:0!important;padding:0 5px!important;display:inline-grid!important;place-items:center!important;border:2px solid #fff!important;border-radius:999px!important;background:#173f70!important;color:#fff!important;font-size:10px!important;font-weight:900!important;line-height:1!important}
+@media(max-width:600px){.sk-store-actions .sbc-cart-icon-only{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}.sbc-cart-icon-only .sbc-cart-icon{width:19px;height:19px}}
+</style>
 </body></html>
