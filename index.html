@@ -5167,6 +5167,51 @@ section#categoriesPanel.panel{
   overflow-y:visible!important;
 }
 </style>
+
+<style id="sbc-rockabye-action-buttons">
+/* Match the Rockabye-style turquoise pill CTA on product and package cards. */
+#productsPanel .sbc-product-add-btn,
+#packagesPanel .package-card .package-primary{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:42px!important;
+  margin-top:8px!important;
+  padding:11px 16px!important;
+  border:0!important;
+  border-radius:50px!important;
+  background:#34c0d8!important;
+  color:#fff!important;
+  font-family:"DM Sans","Noto Serif Sinhala",sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:16.8px!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  box-shadow:none!important;
+  transition:background .25s,color .25s,transform .25s,box-shadow .25s!important;
+}
+#productsPanel .sbc-product-add-btn:hover,
+#packagesPanel .package-card:hover .package-primary,
+#packagesPanel .package-card:focus-visible .package-primary{
+  background:#e46ca4!important;
+  color:#fff!important;
+}
+#productsPanel .sbc-product-add-btn:focus-visible,
+#packagesPanel .package-card:focus-visible .package-primary{
+  outline:2px solid #103741!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #productsPanel .sbc-product-add-btn,
+  #packagesPanel .package-card .package-primary{transition:none!important}
+}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
