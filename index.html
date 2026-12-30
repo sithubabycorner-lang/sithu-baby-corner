@@ -2249,6 +2249,28 @@ button,.btn,input,textarea,select {
   }
 }
 </style>
+
+<style id="sbc-remove-category-heading-underline">
+/* Remove the old category-only bottom border; retain the right-side heading rule. */
+body #categoriesPanel .section-heading h2{
+  border:0!important;
+  border-bottom:0!important;
+  padding-bottom:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body #categoriesPanel .section-heading h2::before{content:none!important;display:none!important}
+body #categoriesPanel .section-heading h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:24px!important;
+  height:2px!important;
+  border:0!important;
+  background:#29495c!important;
+  box-shadow:none!important;
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
