@@ -4847,6 +4847,54 @@ body:has(.sk-store-nav) .sk-announcement{
 }
 </style>
 
+
+<style id="sbc-universal-loading-effects">
+/* Lightweight loading feedback; never blocks or delays real content. */
+.sbc-loading-status{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:54px;margin:14px auto;padding:13px 18px;
+  color:#76546d;background:linear-gradient(110deg,#fff8fc,#f2f8ff,#fff8fc);
+  background-size:220% 100%;border:1px solid rgba(220,190,215,.45);
+  border-radius:16px;font-weight:600;text-align:center;
+  animation:sbc-loading-shimmer 2.4s ease-in-out infinite;
+}
+.sbc-loading-status:before{
+  content:"";width:19px;height:19px;flex:0 0 19px;border-radius:50%;
+  border:2px solid rgba(194,145,181,.28);border-top-color:#c27eaa;
+  animation:sbc-loading-spin .85s linear infinite;
+}
+@keyframes sbc-loading-spin{to{transform:rotate(360deg)}}
+@keyframes sbc-loading-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sbc-image-flash-frame,.category-cover-frame{
+  position:relative;overflow:hidden;
+}
+.sbc-image-flash-frame:has(img:not(.sbc-image-ready)):before,
+.category-cover-frame:has(img:not(.sbc-image-ready)):before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,#f8edf4 25%,#fff 43%,#eaf3fb 60%,#f8edf4 78%);
+  background-size:220% 100%;animation:sbc-loading-shimmer 1.5s ease-in-out infinite;
+}
+.sbc-image-flash-frame img,.category-cover-frame img{
+  opacity:0;transition:opacity .45s ease;
+}
+.sbc-image-flash-frame img.sbc-image-ready,.category-cover-frame img.sbc-image-ready{opacity:1}
+.category-card,.package-card,.individual-product-row{
+  animation:sbc-content-arrive .48s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes sbc-content-arrive{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbc-loading-status,.sbc-loading-status:before,
+  .sbc-image-flash-frame:has(img:not(.sbc-image-ready)):before,
+  .category-cover-frame:has(img:not(.sbc-image-ready)):before,
+  .category-card,.package-card,.individual-product-row{animation:none!important}
+  .sbc-image-flash-frame img,.category-cover-frame img{transition:none}
+}
+</style>
+<script src="/sbc-loading-effects.js?v=20261230"></script>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
