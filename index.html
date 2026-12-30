@@ -2127,12 +2127,14 @@ button,.btn,input,textarea,select {
 /* One slideshow controller owns photo timing, fading and dot state. */
 #sbc-home-photo-slider{isolation:isolate;background:#253747!important}
 #sbc-home-photo-slider .slide{
- z-index:1;opacity:0;transform:scale(1.025);
- transition:opacity .9s ease,transform 7s ease;
+ z-index:1;opacity:0;transform:scale(1.035);
+ transition:opacity 1.15s ease-in-out,transform 7s ease;
  will-change:opacity,transform;backface-visibility:hidden;
+ pointer-events:none;
 }
 #sbc-home-photo-slider .slide.active{
  z-index:2;opacity:1;transform:scale(1);
+ pointer-events:auto;
 }
 #sbc-home-photo-slider .shade{z-index:3;pointer-events:none}
 #sbc-home-photo-slider .dots{z-index:4}
@@ -4138,75 +4140,94 @@ renderSelected();
 </div>
 
 <script>
-/* Homepage photo slideshow: local photo rotation only. */
+/* Homepage photo slideshow: one controller owns image loading, fading and dot state. */
 (function(){
  function startPhotos(){
   const root=document.getElementById('sbc-home-photo-slider');
-  if(!root)return;
+  if(!root||root.dataset.sbcPhotoRotationReady==='true')return;
   const slides=Array.from(root.querySelectorAll('.slide'));
   const dots=Array.from(root.querySelectorAll('.dot'));
   if(!slides.length)return;
+  root.dataset.sbcPhotoRotationReady='true';
 
-  // Pull the four live photo URLs saved through SBC Management.
-  // Keep the bundled images as a safe fallback if the API is unavailable.
-  function sbcHomepageImageUrl(raw){
-    const value=String(raw||'').trim();
-    if(!value)return '';
-    try{
-      const url=new URL(value,window.location.href);
-      if(!['http:','https:'].includes(url.protocol))return '';
-      if(url.hostname.toLowerCase()==='drive.google.com'){
-        const parts=url.pathname.split('/');
-        const dIndex=parts.indexOf('d');
-        const id=(dIndex>=0&&parts[dIndex+1])||url.searchParams.get('id')||'';
-        if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
-      }
-      return url.href;
-    }catch(error){return '';}
+  function normalizeImageUrl(raw){
+   const value=String(raw||'').trim();
+   if(!value)return '';
+   try{
+    const url=new URL(value,window.location.href);
+    if(url.protocol!=='http:'&&url.protocol!=='https:')return '';
+    if(/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)){
+     const parts=url.pathname.split('/');
+     const d=parts.indexOf('d');
+     const id=(d>=0&&parts[d+1])||url.searchParams.get('id')||'';
+     if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
+    }
+    return url.href;
+   }catch(error){return '';}
   }
+
+  function preload(url){
+   return new Promise(resolve=>{
+    if(!url)return resolve('');
+    const image=new Image();
+    let settled=false;
+    const finish=value=>{if(settled)return;settled=true;resolve(value);};
+    image.onload=()=>finish(url);
+    image.onerror=()=>finish('');
+    image.src=url;
+    window.setTimeout(()=>finish(''),8000);
+   });
+  }
+
   async function loadManagedPhotos(){
    try{
-    const response=await fetch('/api/homeintro',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
-    if(!response.ok)return;
+    const response=await fetch('/api/homeintro?refresh='+Date.now(),{
+     method:'GET',cache:'no-store',headers:{'Accept':'application/json'}
+    });
+    if(!response.ok)throw new Error('Homepage photo request failed: '+response.status);
     const payload=await response.json();
     const data=payload&&payload.data?payload.data:payload;
     const photos=Array.isArray(data.photos)&&data.photos.length
-      ?data.photos
-      :(Array.isArray(data.slides)?data.slides:[]);
-    photos.slice(0,slides.length).forEach((item,i)=>{
-     const raw=String(item&&item.imageUrl||'').trim();
-     if(!raw)return;
-     const imageUrl=sbcHomepageImageUrl(raw);
-     if(!imageUrl)return;
-     slides[i].style.backgroundImage='url('+JSON.stringify(imageUrl)+')';
-    });
+      ?data.photos:(Array.isArray(data.slides)?data.slides:[]);
+    await Promise.all(slides.map(async(slide,index)=>{
+     const item=photos[index];
+     const url=normalizeImageUrl(item&&item.imageUrl);
+     if(!url)return;
+     const loaded=await preload(url);
+     if(loaded)slide.style.backgroundImage='url('+JSON.stringify(loaded)+')';
+    }));
    }catch(error){
-    // The original bundled photos remain visible when the live API is offline.
+    // Keep the bundled production images if the live settings endpoint is unavailable.
    }
   }
-  loadManagedPhotos();
 
   let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
   function show(next){
-   if(slides[index])slides[index].classList.remove('active');
-   if(dots[index])dots[index].classList.remove('active');
    index=(next+slides.length)%slides.length;
-   slides[index].classList.add('active');
-   if(dots[index])dots[index].classList.add('active');
+   slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
+   dots.forEach((dot,i)=>{
+    dot.classList.toggle('active',i===index);
+    dot.setAttribute('aria-current',i===index?'true':'false');
+   });
+  }
+  let timer=null;
+  function scheduleNext(){
+   if(timer)window.clearTimeout(timer);
+   if(slides.length>1)timer=window.setTimeout(()=>{
+    show(index+1);
+    scheduleNext();
+   },7000);
   }
   dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
    show(n);
-   if(window.sbcHomePhotoTimer)window.clearInterval(window.sbcHomePhotoTimer);
-   window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),7000);
+   scheduleNext();
   }));
-  if(window.sbcHomePhotoTimer)window.clearInterval(window.sbcHomePhotoTimer);
-  window.sbcHomePhotoTimer=window.setInterval(()=>show(index+1),7000);
+  show(index);
+  loadManagedPhotos().finally(scheduleNext);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startPhotos,{once:true});
  else startPhotos();
 })();
-
-
 </script>
 
 
