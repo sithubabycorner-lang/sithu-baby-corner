@@ -1,6 +1,7 @@
 /* Sithu Baby Corner: homepage photos are sourced only from SBC Management. */
 (function () {
   'use strict';
+  var LAST_PHOTO_KEY = 'sbc_home_intro_last_photo_v1';
 
   function startPhotos() {
     var root = document.getElementById('sbc-home-photo-slider');
@@ -30,8 +31,8 @@
       try {
         var url = new URL(value, window.location.href);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') return [];
-        if (/(^|\.)drive\.google\.com$/i.test(url.hostname)) {
-          var match = url.pathname.match(/\/file\/d\/([^/]+)/i);
+        if (/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)) {
+          var match = url.pathname.match(/\\/file\\/d\\/([^/]+)/i);
           var id = (match && match[1]) || url.searchParams.get('id') || '';
           if (id) {
             var encoded = encodeURIComponent(id);
@@ -43,9 +44,7 @@
           }
         }
         return [url.href];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     function preload(url) {
@@ -76,6 +75,29 @@
     var slides = [];
     var current = 0;
     var rotation = null;
+    var rotationStarted = false;
+
+    function addSlide(url) {
+      if (!url || slides.some(function (item) { return item.dataset.photoUrl === url; })) return;
+      var slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.setAttribute('aria-hidden', 'true');
+      slide.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")';
+      slide.dataset.managementPhoto = String(slides.length + 1);
+      slide.dataset.photoUrl = url;
+      root.insertBefore(slide, shade);
+      slides.push(slide);
+
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.setAttribute('aria-label', 'Show management photo ' + slides.length);
+      var dotIndex = slides.length - 1;
+      dot.addEventListener('click', function () { show(dotIndex); });
+      dotsRoot.appendChild(dot);
+      root.dataset.photoCount = String(slides.length);
+      return slide;
+    }
 
     function show(index) {
       if (!slides.length) return;
@@ -92,49 +114,54 @@
       });
     }
 
+    function startRotation() {
+      if (rotationStarted || slides.length < 2) return;
+      rotationStarted = true;
+      rotation = window.setInterval(function () { show(current + 1); }, 7000);
+    }
+
+    // Reuse the last successfully displayed Management photo immediately on repeat visits.
+    try {
+      var lastPhoto = window.localStorage.getItem(LAST_PHOTO_KEY);
+      if (lastPhoto && /^https?:\\/\\//i.test(lastPhoto)) {
+        addSlide(lastPhoto);
+        show(0);
+      }
+    } catch (e) {}
+
     async function loadManagedPhotos() {
       try {
         var payload = await window.sbcGetHomeIntroData();
         var data = payload && payload.data ? payload.data : payload;
         var managed = Array.isArray(data && data.photos) ? data.photos : [];
-        var loaded = await Promise.all(managed.map(function (item) {
-          return loadPhoto(item && item.imageUrl);
-        }));
-        var valid = loaded.filter(Boolean);
-        if (!valid.length) throw new Error('SBC Management returned no usable homepage photos.');
+        if (!managed.length) throw new Error('SBC Management has no homepage photos configured.');
 
-        root.querySelectorAll('.slide').forEach(function (slide) { slide.remove(); });
-        slides = valid.map(function (url, i) {
-          var slide = document.createElement('div');
-          slide.className = 'slide';
-          slide.setAttribute('aria-hidden', 'true');
-          slide.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")';
-          slide.dataset.managementPhoto = String(i + 1);
-          root.insertBefore(slide, shade);
-          return slide;
-        });
+        // Display the first available Management photo immediately; do not wait for every slide.
+        for (var i = 0; i < managed.length; i += 1) {
+          var url = await loadPhoto(managed[i] && managed[i].imageUrl);
+          if (!url) continue;
+          try { window.localStorage.setItem(LAST_PHOTO_KEY, url); } catch (e) {}
+          var slide = addSlide(url);
+          if (slides.length === 1 || (slides.length === 2 && slides[0].dataset.photoUrl === url)) show(0);
+          else if (slide && slides.length === 1) show(0);
+        }
 
-        dotsRoot.replaceChildren();
-        slides.forEach(function (_, i) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'dot';
-          dot.setAttribute('aria-label', 'Show management photo ' + (i + 1));
-          dot.addEventListener('click', function () { show(i); });
-          dotsRoot.appendChild(dot);
-        });
-
+        if (!slides.length) throw new Error('SBC Management returned no usable homepage photos.');
         root.dataset.photoCount = String(slides.length);
         root.dataset.sbcPhotoManagementOnly = 'true';
         root.dataset.photoLoadError = '';
         show(0);
-        if (slides.length > 1) {
-          rotation = window.setInterval(function () { show(current + 1); }, 7000);
-        }
+        startRotation();
       } catch (error) {
-        root.dataset.sbcPhotoManagementOnly = 'error';
-        root.dataset.photoLoadError = String(error && error.message || error);
-        console.error('SBC Management homepage photo loader:', error);
+        if (slides.length) {
+          root.dataset.sbcPhotoManagementOnly = 'true';
+          root.dataset.photoLoadError = '';
+          startRotation();
+        } else {
+          root.dataset.sbcPhotoManagementOnly = 'error';
+          root.dataset.photoLoadError = String(error && error.message || error);
+          console.error('SBC Management homepage photo loader:', error);
+        }
       }
     }
 
