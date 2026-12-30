@@ -5076,6 +5076,65 @@ section#packagesPanel.panel{
 </style>
 
 
+
+<style id="sbc-rockabye-card-layout-and-loading">
+/* Use one clean, rounded card treatment for Products, Packages and Categories. */
+#productsPanel .product,
+#packagesPanel .package-card,
+#categoriesPanel .category-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:10px 10px 16px!important;
+  background:#fff!important;
+  border:1px solid #e3ecee!important;
+  border-radius:24px!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+  transition:
+    opacity .8s .09s,
+    transform .9s cubic-bezier(.2,.8,.2,1) .09s,
+    box-shadow .25s!important;
+}
+/* Keep media and text comfortably inside the rounded card. */
+#productsPanel .product-info,
+#packagesPanel .package-body{
+  padding:10px 0 0!important;
+  min-width:0!important;
+}
+#productsPanel .product img,
+#productsPanel .no-image,
+#packagesPanel .package-cover,
+#packagesPanel .package-placeholder{
+  width:100%!important;
+  max-width:100%!important;
+  border-radius:16px!important;
+  overflow:hidden!important;
+}
+#categoriesPanel .category-card{
+  justify-content:flex-start!important;
+  text-align:center!important;
+}
+#categoriesPanel .category-image{
+  border-radius:16px!important;
+}
+#productsPanel .product:hover,
+#packagesPanel .package-card:hover,
+#categoriesPanel .category-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 24px rgba(16,55,65,.09)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #productsPanel .product,
+  #packagesPanel .package-card,
+  #categoriesPanel .category-card{
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style>
+
 <style id="sbc-remove-products-panel-decoration">
 /* Match Categories and Packages: remove the All Products section's panel frame. */
 section#productsPanel.panel{
