@@ -4140,7 +4140,7 @@ renderSelected();
 </div>
 
 <script>
-/* Homepage photo slideshow: one controller owns image loading, fading and dot state. */
+/* Homepage photo slideshow: loading and rotation run independently from homepage text. */
 (function(){
  function startPhotos(){
   const root=document.getElementById('sbc-home-photo-slider');
@@ -4159,7 +4159,8 @@ renderSelected();
     if(/(^|\.)drive\.google\.com$/i.test(url.hostname)){
      const parts=url.pathname.split('/');
      const d=parts.indexOf('d');
-     const id=(d>=0&&parts[d+1])||url.searchParams.get('id')||'';
+     const fileMatch=url.pathname.match(/\/file\/d\/([^/]+)/i);
+     const id=(fileMatch&&fileMatch[1])||(d>=0&&parts[d+1])||url.searchParams.get('id')||'';
      if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w2000';
     }
     return url.href;
@@ -4168,16 +4169,43 @@ renderSelected();
 
   function preload(url){
    return new Promise(resolve=>{
-    if(!url)return resolve('');
     const image=new Image();
     let settled=false;
     const finish=value=>{if(settled)return;settled=true;resolve(value);};
     image.onload=()=>finish(url);
     image.onerror=()=>finish('');
     image.src=url;
-    window.setTimeout(()=>finish(''),8000);
+    window.setTimeout(()=>finish(''),10000);
    });
   }
+
+  let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
+  function show(next){
+   index=(next+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{
+    const active=i===index;
+    slide.classList.toggle('active',active);
+    slide.setAttribute('aria-hidden',active?'false':'true');
+   });
+   dots.forEach((dot,i)=>{
+    const active=i===index;
+    dot.classList.toggle('active',active);
+    dot.setAttribute('aria-current',active?'true':'false');
+   });
+  }
+
+  let timer=null;
+  function scheduleNext(){
+   if(timer)window.clearInterval(timer);
+   if(slides.length>1)timer=window.setInterval(()=>show(index+1),7000);
+  }
+  dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
+   show(n);
+  }));
+
+  // Start rotating immediately; do not wait for Google Drive or API image downloads.
+  show(index);
+  scheduleNext();
 
   async function loadManagedPhotos(){
    try{
@@ -4187,43 +4215,20 @@ renderSelected();
     if(!response.ok)throw new Error('Homepage photo request failed: '+response.status);
     const payload=await response.json();
     const data=payload&&payload.data?payload.data:payload;
-    const photos=Array.isArray(data.photos)&&data.photos.length
-      ?data.photos:(Array.isArray(data.slides)?data.slides:[]);
-    await Promise.all(slides.map(async(slide,index)=>{
-     const item=photos[index];
-     const url=normalizeImageUrl(item&&item.imageUrl);
-     if(!url)return;
+    const photos=Array.isArray(data&&data.photos)&&data.photos.length
+      ?data.photos:(Array.isArray(data&&data.slides)?data.slides:[]);
+    for(let i=0;i<slides.length&&i<photos.length;i++){
+     const item=photos[i]||{};
+     const url=normalizeImageUrl(item.imageUrl||item.photoUrl||item.url);
+     if(!url)continue;
      const loaded=await preload(url);
-     if(loaded)slide.style.backgroundImage='url('+JSON.stringify(loaded)+')';
-    }));
+     if(loaded)slides[i].style.backgroundImage='url('+JSON.stringify(loaded)+')';
+    }
    }catch(error){
-    // Keep the bundled production images if the live settings endpoint is unavailable.
+    // Retain the bundled production photos and keep the slideshow rotating.
    }
   }
-
-  let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
-  function show(next){
-   index=(next+slides.length)%slides.length;
-   slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
-   dots.forEach((dot,i)=>{
-    dot.classList.toggle('active',i===index);
-    dot.setAttribute('aria-current',i===index?'true':'false');
-   });
-  }
-  let timer=null;
-  function scheduleNext(){
-   if(timer)window.clearTimeout(timer);
-   if(slides.length>1)timer=window.setTimeout(()=>{
-    show(index+1);
-    scheduleNext();
-   },7000);
-  }
-  dots.forEach((dot,n)=>dot.addEventListener('click',()=>{
-   show(n);
-   scheduleNext();
-  }));
-  show(index);
-  loadManagedPhotos().finally(scheduleNext);
+  loadManagedPhotos();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startPhotos,{once:true});
  else startPhotos();
