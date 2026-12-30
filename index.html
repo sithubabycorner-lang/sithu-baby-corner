@@ -2798,15 +2798,20 @@ body #categoriesPanel .section-heading h2::after{
         <h2 id="currentCategoryTitle">Products</h2>
         <p id="currentCategorySubtitle">Browse our baby and mother care collection.</p>
       </div>
-      <span class="sbc-collection-count" id="productsCount" aria-live="polite">Loading products…</span>
+      
     </div>
     <div class="sbc-collection-toolbar">
       <label class="sbc-search-wrap" for="search">
         <span aria-hidden="true">⌕</span>
         <input class="search" id="search" placeholder="Search products or product code…" oninput="renderProducts()">
       </label>
+      <button class="bulk-select-btn" id="productsBulkSelectBtn" type="button" onclick="toggleAllVisibleProducts()">Select All | සියල්ල තෝරන්න</button>
+    </div>
+    <div class="sbc-facets-toolbar" aria-label="Product results and sorting">
+      <span class="sbc-collection-count" id="productsCount" aria-live="polite">Loading products…</span>
+      <span class="sbc-facets-spacer" aria-hidden="true"></span>
       <label class="sbc-sort-wrap" for="productsSort">
-        <span>Sort by</span>
+        <span>Sort by:</span>
         <select id="productsSort" onchange="renderProducts()">
           <option value="featured">Featured</option>
           <option value="name-asc">Alphabetically, A–Z</option>
@@ -2815,7 +2820,6 @@ body #categoriesPanel .section-heading h2::after{
           <option value="price-desc">Price, high to low</option>
         </select>
       </label>
-      <button class="bulk-select-btn" id="productsBulkSelectBtn" type="button" onclick="toggleAllVisibleProducts()">Select All | සියල්ල තෝරන්න</button>
     </div>
     <div class="sbc-collection-meta">
       <div id="productStatus" aria-live="polite">Loading products...</div>
@@ -5625,6 +5629,15 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 .sbc-collection-heading h2{margin:0;color:#103741;font-size:clamp(27px,3vw,38px);font-weight:800;letter-spacing:-.7px}
 .sbc-collection-heading p{margin:7px 0 0;color:#71818a;font-size:14px;line-height:1.5}
 .sbc-collection-count{flex:0 0 auto;color:#647780;font-size:13px;font-weight:700}
+.sbc-facets-toolbar{display:grid;grid-template-columns:minmax(0,30%) minmax(0,40%) minmax(0,30%);align-items:center;width:100%;min-height:40px;margin:0 0 40px}
+.sbc-facets-toolbar .sbc-collection-count{grid-column:1;justify-self:start}
+.sbc-facets-spacer{grid-column:2}
+.sbc-facets-toolbar .sbc-sort-wrap{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px;min-height:40px;padding:0;border:0;border-radius:0;color:#647780;font-size:13px;white-space:nowrap}
+.sbc-facets-toolbar .sbc-sort-wrap select{width:auto;max-width:100%;min-width:150px;height:40px;padding:0 30px 0 12px;border:1px solid #dce5e8!important;border-radius:8px;background:#fff;color:#103741;font:inherit;font-weight:700}
+.sbc-collection-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.sbc-collection-toolbar .sbc-search-wrap{flex:1 1 auto}
+@media(max-width:700px){.sbc-facets-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:24px}.sbc-facets-spacer{display:none}.sbc-facets-toolbar .sbc-sort-wrap{grid-column:2;gap:6px}.sbc-facets-toolbar .sbc-sort-wrap select{min-width:130px;max-width:155px}.sbc-collection-toolbar{align-items:stretch}.sbc-collection-toolbar .sbc-search-wrap{flex-basis:100%}}
+
 .sbc-collection-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 15px}
 .sbc-search-wrap{display:flex;align-items:center;gap:9px;flex:1 1 340px;min-width:180px;height:48px;padding:0 14px;border:1px solid #dce5e8;border-radius:8px;background:#fff;color:#71818a}
 .sbc-search-wrap>span{font-size:23px;line-height:1}
