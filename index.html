@@ -4156,7 +4156,7 @@ renderSelected();
    try{
     const url=new URL(value,window.location.href);
     if(url.protocol!=='http:'&&url.protocol!=='https:')return '';
-    if(/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)){
+    if(/(^|\.)drive\.google\.com$/i.test(url.hostname)){
      const parts=url.pathname.split('/');
      const d=parts.indexOf('d');
      const id=(d>=0&&parts[d+1])||url.searchParams.get('id')||'';
