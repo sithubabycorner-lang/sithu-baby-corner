@@ -2652,6 +2652,21 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 .sbc-flash-card-body .sbc-product-add-btn:hover{background:#e46ca4}
 @media(max-width:760px){.sbc-flash-deals-panel{width:calc(100% - 24px)!important;margin:18px auto!important;padding:18px 14px!important;border-radius:18px!important}.sbc-flash-deals-panel .section-heading{display:block;margin-bottom:16px}.sbc-flash-deals-panel .section-heading>p{margin-top:5px}.sbc-flash-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:390px){.sbc-flash-deals-grid{grid-template-columns:1fr 1fr}.sbc-flash-card-body{padding:9px}.sbc-flash-card-body strong{font-size:12px}}
+</style><style id="sbc-product-summary-scrolls-with-details">
+/* Product heading, code, price and shipping note scroll naturally with all detail content. */
+#sbcDetailBackdrop .sbc-detail-summary{
+ position:static!important;
+ top:auto!important;
+ z-index:auto!important;
+ margin:0 0 12px!important;
+ padding:0 0 12px!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ flex:0 0 auto!important;
+}
+@media(max-width:760px){
+ #sbcDetailBackdrop .sbc-detail-summary{margin:0 0 12px!important;padding:0 0 12px!important}
+}
 </style></head>
 
 <body data-sbc-page="home">
