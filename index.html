@@ -2591,6 +2591,23 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   .sbc-detail-stepper{width:140px!important}
 }
 </style>
+
+<style id="sbc-detail-close-top-right-fix">
+/* Anchor the product-details close button to the popup itself, not the scrolling content column. */
+#sbcDetailBackdrop .sbc-detail-dialog>.sbc-detail-content{
+  position:static!important;
+}
+#sbcDetailBackdrop #sbcDetailClose.sbc-detail-close{
+  position:absolute!important;
+  top:12px!important;
+  right:14px!important;
+  bottom:auto!important;
+  left:auto!important;
+  z-index:20!important;
+  margin:0!important;
+  transform:none!important;
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
