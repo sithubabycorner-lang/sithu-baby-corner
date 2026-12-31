@@ -2737,6 +2737,33 @@ input[id*="qty" i]::-webkit-outer-spin-button,
  #sbcDetailMedia .sbc-detail-gallery-arrow-next{right:9px!important}
 }
 </style>
+<style id="sbc-product-gallery-arrows-always-visible">
+/* Keep carousel navigation visible over the photo, including while hovering the image. */
+#sbcDetailMedia .sbc-detail-main-photo{isolation:isolate!important}
+#sbcDetailMedia .sbc-detail-gallery-arrow,
+#sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-arrow,
+#sbcDetailMedia .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-arrow:focus,
+#sbcDetailMedia .sbc-detail-gallery-arrow:focus-visible,
+#sbcDetailMedia .sbc-detail-gallery-arrow:active{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  z-index:20!important;
+  animation:none!important;
+  transform:translateY(-50%)!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-arrow:focus-visible{
+  background:#34c0d8!important;
+  color:#fff!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo img{
+  cursor:zoom-in!important;
+  pointer-events:auto!important;
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
