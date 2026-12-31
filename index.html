@@ -3019,6 +3019,58 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow {transition:none!important}
 }
 </style>
+
+<style id="sbc-reference-lightbox-gallery-final">
+/* Match the reference lightbox-opener structure and make the gallery controls reliably clickable. */
+#sbcDetailMedia .sbc-detail-main-photo{
+  position:relative!important;display:block!important;isolation:isolate!important;
+  width:100%!important;aspect-ratio:1/1!important;min-height:0!important;
+  overflow:hidden!important;border-radius:20px!important;background:#fff!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>img{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:20px!important;
+  pointer-events:none!important;user-select:none!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>.lightbox-opener{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:20px!important;
+  background:transparent!important;cursor:zoom-in!important;pointer-events:auto!important;
+  user-select:none!important;transition:all .3s ease!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls{
+  position:absolute!important;inset:0!important;z-index:3!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:0 14px!important;pointer-events:none!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button{
+  position:relative!important;inset:auto!important;z-index:4!important;
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  margin:0!important;padding:0!important;border:1px solid rgba(52,192,216,.3)!important;
+  border-radius:50%!important;background:#e3f6fa!important;color:#103741!important;
+  font:700 30px/1 Arial,sans-serif!important;cursor:pointer!important;
+  pointer-events:auto!important;opacity:1!important;visibility:visible!important;
+  box-shadow:0 4px 14px rgba(16,55,65,.14)!important;
+  transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease!important;
+  animation:sbcGalleryArrowFloat 2.8s ease-in-out infinite!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button:hover,
+#sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button:focus-visible{
+  background:#34c0d8!important;color:#fff!important;transform:scale(1.1)!important;
+  box-shadow:0 7px 18px rgba(52,192,216,.3)!important;outline:2px solid rgba(52,192,216,.25)!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button:active{transform:scale(.94)!important}
+@media(max-width:760px){
+ #sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls{padding:0 9px!important}
+ #sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #sbcDetailMedia .sbc-detail-main-photo>.sbc-detail-gallery-controls>button{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -4386,8 +4438,14 @@ input[id*="qty" i]::-webkit-outer-spin-button,
         galleryControls.append(previousButton, nextButton);
         mainPhoto.appendChild(galleryControls);
       }
-      mainImage.title = 'Click to view full-size photo';
-      mainImage.addEventListener('click', () => {
+      const lightboxOpener = document.createElement('button');
+      lightboxOpener.type = 'button';
+      lightboxOpener.className = 'lightbox-opener hide-cursor';
+      lightboxOpener.setAttribute('aria-label', 'Open full-size product photos');
+      lightboxOpener.title = 'Click to view full-size photo';
+      lightboxOpener.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
         const viewer = document.getElementById('sbcPhotoViewer');
         const preview = document.getElementById('sbcPhotoViewerImage');
         const caption = document.getElementById('sbcPhotoCaption');
@@ -4401,6 +4459,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
         viewer.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
       });
+      mainPhoto.appendChild(lightboxOpener);
 
     } else {
       const placeholder = document.createElement('div');
