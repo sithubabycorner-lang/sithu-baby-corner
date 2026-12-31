@@ -2978,6 +2978,47 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   letter-spacing: 0 !important;
 }
 </style>
+
+<style id="sbc-product-photo-arrows-and-title-reference">
+/* Product listing title matches the supplied reference exactly. */
+#products .individual-product-name,
+#productsPanel .individual-product-name {
+  display:flow-root!important;
+  width:100%!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  color:#103741!important;
+  font-family:Quicksand,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:19.6px!important;
+  letter-spacing:0!important;
+  text-align:inherit;
+}
+/* Clear left/right photo navigation with a gentle press/hover animation. */
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow {
+  transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+  box-shadow:0 3px 12px rgba(16,55,65,.14)!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover {
+  background:#34c0d8!important;
+  color:#fff!important;
+  box-shadow:0 6px 16px rgba(16,55,65,.2)!important;
+  transform:scale(1.08)!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:active {
+  transform:scale(.94)!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible {
+  outline:3px solid #e46ca4!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow {transition:none!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
