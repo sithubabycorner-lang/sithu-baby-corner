@@ -4352,10 +4352,10 @@ input[id*="qty" i]::-webkit-outer-spin-button,
             item.className = kind === 'specifications' ? 'sbc-detail-spec-item' : 'sbc-detail-benefit-item';
             const label = document.createElement('span');
             label.className = kind === 'specifications' ? 'sbc-detail-spec-label' : 'sbc-detail-benefit-label';
-            label.textContent = String(entry.key || '').replace(/^\\s*[•●▪◦‣–—-]+\\s*/, '').trim();
+            label.textContent = String(entry.key || '').replace(/^\s*[•●▪◦‣–—-]+\s*/, '').trim();
             const content = document.createElement('p');
             content.className = kind === 'specifications' ? 'sbc-detail-spec-value' : 'sbc-detail-benefit-description';
-            content.textContent = String(entry.description || '').replace(/^\\s*[•●▪◦‣–—-]+\\s*/, '').trim();
+            content.textContent = String(entry.description || '').replace(/^\s*[•●▪◦‣–—-]+\s*/, '').trim();
             item.append(label, content);
             grid.append(item);
           });
@@ -4416,10 +4416,10 @@ input[id*="qty" i]::-webkit-outer-spin-button,
               item.className = sectionKind === 'specifications' ? 'sbc-detail-spec-item' : 'sbc-detail-benefit-item';
               const label = document.createElement('span');
               label.className = sectionKind === 'specifications' ? 'sbc-detail-spec-label' : 'sbc-detail-benefit-label';
-              label.textContent = String(entry.key || '').replace(/^\\s*[•●▪◦‣–—-]+\\s*/, '').trim();
+              label.textContent = String(entry.key || '').replace(/^\s*[•●▪◦‣–—-]+\s*/, '').trim();
               const content = document.createElement('p');
               content.className = sectionKind === 'specifications' ? 'sbc-detail-spec-value' : 'sbc-detail-benefit-description';
-              content.textContent = String(entry.description || '').replace(/^\\s*[•●▪◦‣–—-]+\\s*/, '').trim();
+              content.textContent = String(entry.description || '').replace(/^\s*[•●▪◦‣–—-]+\s*/, '').trim();
               item.append(label, content);
               grid.append(item);
             });
