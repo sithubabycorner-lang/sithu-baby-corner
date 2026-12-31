@@ -2638,7 +2638,21 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 .sbc-detail-benefit-item{display:block;color:#103741;font-size:12px;font-weight:600}
 @media(max-width:760px){.sbc-detail-spec-grid,.sbc-detail-benefit-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-</head>
+<style id="sbc-flash-sale-replaces-intro-video">
+.sbc-flash-deals-panel{max-width:1440px!important;width:calc(100% - 40px)!important;margin:30px auto 24px!important;padding:clamp(22px,3vw,38px)!important;border:1px solid #dceef1!important;border-radius:24px!important;background:linear-gradient(135deg,#f1fbfd 0%,#fff 52%,#fff5f8 100%)!important;box-shadow:0 12px 32px rgba(16,55,65,.08)!important}
+.sbc-flash-deals-panel .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sbc-flash-deals-panel .section-heading h2{margin:0;color:#103741;font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-.5px}
+.sbc-flash-deals-panel .section-heading>p{margin:0;color:#637c84;font-size:14px;line-height:1.6}
+.sbc-flash-deals-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.sbc-flash-card{border:1px solid #e0edf0;border-radius:20px;box-shadow:0 8px 22px rgba(16,55,65,.06);transition:transform .2s ease,box-shadow .2s ease}
+.sbc-flash-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(16,55,65,.12)}
+.sbc-flash-card>img,.sbc-flash-placeholder{aspect-ratio:4/3;background:#f2fafb}
+.sbc-flash-card-body strong{color:#103741;line-height:1.45}
+.sbc-flash-card-body .sbc-product-add-btn{margin-top:auto;min-height:44px;border:0;border-radius:999px;background:#34c0d8;color:#fff;font-weight:800}
+.sbc-flash-card-body .sbc-product-add-btn:hover{background:#e46ca4}
+@media(max-width:760px){.sbc-flash-deals-panel{width:calc(100% - 24px)!important;margin:18px auto!important;padding:18px 14px!important;border-radius:18px!important}.sbc-flash-deals-panel .section-heading{display:block;margin-bottom:16px}.sbc-flash-deals-panel .section-heading>p{margin-top:5px}.sbc-flash-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:390px){.sbc-flash-deals-grid{grid-template-columns:1fr 1fr}.sbc-flash-card-body{padding:9px}.sbc-flash-card-body strong{font-size:12px}}
+</style></head>
 
 <body data-sbc-page="home">
 
@@ -2933,28 +2947,14 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 })();
 </script>
 
-<section class="sbc-video-feature" aria-labelledby="sbcVideoTitle">
-  <div class="sbc-video-copy">
-    <span class="sbc-video-kicker" data-i18n="sampleKicker">A LITTLE PREVIEW</span>
-    <h2 id="sbcVideoTitle" data-i18n="sampleTitle">A little world of wonder</h2>
-    <p data-i18n="sampleDescription">Enjoy this temporary sample video. We will replace it with Sithu Baby Corner product videos when you share them.</p>
-    <span class="sbc-video-note" data-i18n="sampleNote">Temporary sample · Your own videos can be added later</span>
-  </div>
-  <div class="sbc-video-frame">
-    <video controls playsinline preload="none" poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217">
-      <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-      Your browser does not support HTML video.
-    </video>
-    <span class="sbc-video-badge" data-i18n="sampleBadge">SAMPLE VIDEO</span>
-  </div>
-</section>
+<section class="panel sbc-flash-deals-panel" id="sbcFlashDealsPanel" hidden><div class="section-heading"><h2>Flash Sale</h2><p>Limited-time prices on parent favourites.</p></div><div class="sbc-flash-deals-grid" id="sbcFlashDeals"></div></section>
 
 
 <div class="container">
 
 
 
-  <section class="panel sbc-flash-deals-panel" id="sbcFlashDealsPanel" hidden><div class="section-heading"><h2>Flash Deals</h2><p>Limited-time prices on selected favourites</p></div><div class="sbc-flash-deals-grid" id="sbcFlashDeals"></div></section>
+  
   <div id="packageItemsBackground" class="sbc-package-background">
 
   <section class="panel" id="packagesPanel">
