@@ -7586,3 +7586,42 @@ body #categoriesPanel .section-heading > h2::after{
 }
 </style>
 
+
+
+<style id="sbc-detail-quantity-pill-control">
+/* Match the reference 140×60 pale-aqua pill quantity control in product details. */
+#sbcDetailAccordions~.sbc-detail-quantity,
+.sbc-detail-content .sbc-detail-quantity{gap:14px!important}
+.sbc-detail-content .sbc-detail-stepper{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex:0 0 140px!important;width:140px!important;max-width:140px!important;
+  height:60px!important;min-height:60px!important;padding:0 5px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  background:#e3f6fa!important;border:0.8px solid transparent!important;
+  border-radius:50px!important;
+}
+.sbc-detail-content .sbc-detail-stepper button{
+  display:grid!important;place-items:center!important;flex:0 0 36px!important;
+  width:36px!important;height:50px!important;padding:0!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+  color:#103741!important;font-family:Quicksand,sans-serif!important;
+  font-size:21px!important;font-weight:800!important;line-height:1!important;
+  transition:background .3s ease,color .3s ease!important;
+}
+.sbc-detail-content .sbc-detail-stepper button:hover,
+.sbc-detail-content .sbc-detail-stepper button:focus-visible{
+  background:#34c0d8!important;color:#fff!important;outline:none!important;
+}
+.sbc-detail-content .sbc-detail-stepper input{
+  flex:1 1 auto!important;width:50px!important;min-width:0!important;
+  height:60px!important;min-height:60px!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline:none!important;
+  background:transparent!important;color:#103741!important;
+  font-family:Quicksand,sans-serif!important;font-size:15.4px!important;
+  font-weight:800!important;text-align:center!important;
+}
+@media(max-width:480px){
+ .sbc-detail-content .sbc-detail-stepper{flex-basis:140px!important;width:140px!important}
+}
+</style>
+
