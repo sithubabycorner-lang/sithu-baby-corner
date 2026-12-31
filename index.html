@@ -3652,7 +3652,7 @@ body #categoriesPanel .section-heading h2::after{
   function sbcIsOn(v){return v===true||['true','yes','1','enabled'].includes(String(v||'').trim().toLowerCase());}
   function sbcOptions(v){return Array.isArray(v)?v.map(x=>String(typeof x==='object'?(x.name||x.value||x.label||''):x).trim()).filter(Boolean):String(v||'').split(/[\n,;|]+/).map(x=>x.trim()).filter(Boolean);}
   function sbcEffectivePrice(p){const base=Number(p.price)||0;if(sbcIsOn(p.enableFlashSale)&&Number(p.flashSalePrice)>0)return Number(p.flashSalePrice);if(sbcIsOn(p.enableDiscount)&&Number(p.discountedPrice)>0)return Number(p.discountedPrice);return base;}
-  function sbcPriceHtml(p,flash){const base=Number(p.price)||0;const sale=flash?Number(p.flashSalePrice):(sbcIsOn(p.enableDiscount)?Number(p.discountedPrice):(sbcIsOn(p.enableFlashSale)?Number(p.flashSalePrice):0));if(!(sale>0&&sale<base))return '<div class="individual-product-price">'+money(base)+'</div>';const pct=Math.round((1-sale/base)*100);return '<div class="sbc-sale-price-wrap"><span class="sbc-sale-badge">'+(flash?'FLASH SALE':'SALE')+'</span><span class="sbc-old-price">'+money(base)+'</span><strong class="individual-product-price">'+money(sale)+'</strong><span class="sbc-save-percent">'+pct+'% OFF</span></div>';}
+  function sbcPriceHtml(p,flash){const base=Number(p.price)||0;const sale=flash?Number(p.flashSalePrice):(sbcIsOn(p.enableFlashSale)?Number(p.flashSalePrice):(sbcIsOn(p.enableDiscount)?Number(p.discountedPrice):0));if(!(sale>0&&sale<base))return '<div class="individual-product-price">'+money(base)+'</div>';const pct=Math.round((1-sale/base)*100);return '<div class="sbc-sale-price-wrap"><span class="sbc-sale-badge">'+(flash?'FLASH SALE':'SALE')+'</span><span class="sbc-old-price">'+money(base)+'</span><strong class="individual-product-price">'+money(sale)+'</strong><span class="sbc-save-percent">'+pct+'% OFF</span></div>';}
   function sbcVariantHtml(p){const c=sbcOptions(p.colourOptions),s=sbcOptions(p.styleOptions),v=sbcVariantChoices[p.code]||{};let h='';if(sbcIsOn(p.enableColourSelection)&&c.length)h+='<label class="sbc-variant-label">Choose colour<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'colour\',this.value)"><option value="">Select colour</option>'+c.map(x=>'<option '+(v.colour===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';if(sbcIsOn(p.enableStyleSelection)&&s.length)h+='<label class="sbc-variant-label">Choose style<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'style\',this.value)"><option value="">Select style</option>'+s.map(x=>'<option '+(v.style===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';return h;}
   function setSbcVariant(code,kind,value){sbcVariantChoices[code]=Object.assign({},sbcVariantChoices[code]||{},{[kind]:value});if(window.SBCStorefrontCart)window.SBCStorefrontCart.saveVariants(sbcVariantChoices);}
   function sbcVariantReady(p){const v=sbcVariantChoices[p.code]||{};return !(sbcIsOn(p.enableColourSelection)&&sbcOptions(p.colourOptions).length&&!v.colour)&&!(sbcIsOn(p.enableStyleSelection)&&sbcOptions(p.styleOptions).length&&!v.style);}
@@ -3688,8 +3688,9 @@ body #categoriesPanel .section-heading h2::after{
     document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
     document.getElementById('sbcDetailPrice').textContent = money(product.price);
     const descriptionEl = document.getElementById('sbcDetailDescription');
-    descriptionEl.textContent = [shortDescription, description, benefits ? 'Uses & Benefits: ' + benefits : '', specifications ? 'Specifications: ' + specifications : ''].filter(Boolean).join('\n\n');
-    descriptionEl.hidden = !String(description).trim();
+    const detailText = [shortDescription, description, benefits ? 'Uses & Benefits: ' + benefits : '', specifications ? 'Specifications: ' + specifications : ''].filter(Boolean).join('\n\n');
+    descriptionEl.textContent = detailText;
+    descriptionEl.hidden = !detailText.trim();
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
     // Accept the primary catalogue photo plus any saved additional product photos.
@@ -3772,6 +3773,7 @@ body #categoriesPanel .section-heading h2::after{
 
   function addDetailProductToCart() {
     if (!sbcActiveDetailProduct) return;
+    if (!sbcVariantReady(sbcActiveDetailProduct)) { alert('Please select the required colour and style from the product card before adding this item.'); return; }
     const input = document.getElementById('sbcDetailQty');
     const qty = Math.max(1, Math.min(1000, Math.floor(Number(input.value) || 1)));
     selected[sbcActiveDetailProduct.code] = qty;
