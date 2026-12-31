@@ -3873,35 +3873,41 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       const body = document.createElement('div');
       body.className = 'sbc-detail-accordion-body' + (kind === 'specifications' ? ' is-specifications' : '');
       const raw = String(value).trim();
-      if (kind === 'specifications') {
-        const lines = raw.split(/\n|\r|•/).map(line => line.trim()).filter(Boolean);
-        const pairs = lines.map(line => {
-          const match = line.match(/^([^:]{2,60})\s*:\s*(.+)$/);
-          if (match) return [match[1].trim(), match[2].trim()];
-          const spaced = line.match(/^(.{2,60}?)\s{2,}(.+)$/);
-          return spaced ? [spaced[1].trim(), spaced[2].trim()] : null;
-        }).filter(Boolean);
-        if (pairs.length) {
+      if (kind === 'specifications' || kind === 'benefits') {
+        let entries = [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) entries = parsed.map(item => ({
+            key: String(item.key || item.label || '').trim(),
+            description: String(item.description || item.value || '').trim()
+          })).filter(item => item.key && item.description);
+        } catch (e) {}
+        if (!entries.length) {
+          const lines = raw.split(/\n|\r|•/).map(line => line.trim()).filter(Boolean);
+          entries = lines.map(line => {
+            const match = line.match(/^([^:]{2,60})\s*:\s*(.+)$/);
+            return match
+              ? {key:match[1].trim(),description:match[2].trim()}
+              : {key:kind === 'benefits' ? 'Benefit' : 'Detail',description:line};
+          }).filter(item => item.description);
+        }
+        if (entries.length) {
           const grid = document.createElement('div');
-          grid.className = 'sbc-detail-spec-grid';
-          pairs.forEach(([key, val]) => {
-            const item = document.createElement('div'); item.className = 'sbc-detail-spec-item';
-            const label = document.createElement('span'); label.className = 'sbc-detail-spec-label'; label.textContent = key;
-            const content = document.createElement('span'); content.className = 'sbc-detail-spec-value'; content.textContent = val;
-            item.append(label, content); grid.append(item);
+          grid.className = kind === 'specifications' ? 'sbc-detail-spec-grid' : 'sbc-detail-benefit-grid';
+          entries.forEach(entry => {
+            const item = document.createElement('article');
+            item.className = kind === 'specifications' ? 'sbc-detail-spec-item' : 'sbc-detail-benefit-item';
+            const label = document.createElement('span');
+            label.className = kind === 'specifications' ? 'sbc-detail-spec-label' : 'sbc-detail-benefit-label';
+            label.textContent = entry.key;
+            const content = document.createElement('p');
+            content.className = kind === 'specifications' ? 'sbc-detail-spec-value' : 'sbc-detail-benefit-description';
+            content.textContent = entry.description;
+            item.append(label, content);
+            grid.append(item);
           });
           body.append(grid);
-        } else body.textContent = raw;
-      } else if (kind === 'benefits') {
-        const items = raw.split(/\n|•/).map(line => line.trim()).filter(Boolean);
-        if (items.length > 1) {
-          const list = document.createElement('div'); list.className = 'sbc-detail-benefit-grid';
-          items.forEach(line => {
-            const item = document.createElement('div'); item.className = 'sbc-detail-benefit-item'; item.textContent = line;
-            list.append(item);
-          });
-          body.append(list);
-        } else body.textContent = raw;
+        }
       } else body.textContent = raw;
       panel.append(summary, body);
       accordionHost.append(panel);
@@ -6151,7 +6157,17 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 .sbc-variant-select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #dce8ed;border-radius:8px;background:#e3f6fa}
 @media(max-width:600px){.sbc-flash-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sbc-flash-card-body{padding:10px}}
 </style>
-</body>
+<style id="sbc-separated-detail-paragraph-presentation">
+#sbcDetailAccordions{gap:14px!important}
+#sbcDetailAccordions .sbc-detail-accordion{border:1px solid #dcebed!important;border-radius:18px!important;box-shadow:0 5px 18px rgba(16,55,65,.045)!important}
+#sbcDetailAccordions .sbc-detail-accordion-heading{min-height:60px;padding:17px 20px!important;font-size:15px!important}
+#sbcDetailAccordions .sbc-detail-accordion-body{padding:2px 20px 20px!important;white-space:normal!important}
+#sbcDetailAccordions .sbc-detail-spec-grid,#sbcDetailAccordions .sbc-detail-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px!important}
+#sbcDetailAccordions .sbc-detail-spec-item,#sbcDetailAccordions .sbc-detail-benefit-item{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;padding:14px 15px!important;border:1px solid #e5f0f1!important;border-radius:13px!important;background:linear-gradient(145deg,#f8fcfd,#f0f9fa)!important}
+#sbcDetailAccordions .sbc-detail-spec-label,#sbcDetailAccordions .sbc-detail-benefit-label{color:#168ca0!important;font-size:11px!important;font-weight:800!important;letter-spacing:.5px!important;text-transform:uppercase!important}
+#sbcDetailAccordions .sbc-detail-spec-value,#sbcDetailAccordions .sbc-detail-benefit-description{margin:0!important;color:#405b63!important;font-size:13px!important;font-weight:500!important;line-height:1.75!important;white-space:pre-line!important}
+@media(max-width:760px){#sbcDetailAccordions .sbc-detail-spec-grid,#sbcDetailAccordions .sbc-detail-benefit-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style></body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
 
