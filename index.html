@@ -4145,32 +4145,22 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     const addDetailAccordion = (heading, value, kind) => {
       if (!String(value || '').trim()) return;
       const raw = String(value).trim();
-      if (kind === 'description') {
-        const panel = document.createElement('section');
-        panel.className = 'sbc-detail-description-panel';
-        const headingWrap = document.createElement('div');
-        headingWrap.className = 'sbc-detail-description-heading';
-        const eyebrow = document.createElement('span');
-        eyebrow.className = 'sbc-detail-description-eyebrow';
-        eyebrow.textContent = 'ABOUT THIS PRODUCT';
-        const title = document.createElement('h3');
-        title.textContent = heading;
-        headingWrap.append(eyebrow, title);
-        const paragraph = document.createElement('p');
-        paragraph.className = 'sbc-detail-description-text';
-        paragraph.textContent = raw;
-        panel.append(headingWrap, paragraph);
-        accordionHost.append(panel);
-        return;
-      }
       const panel = document.createElement('details');
-      panel.className = 'sbc-detail-accordion';
+      panel.className = 'sbc-detail-accordion' + (kind === 'description' ? ' sbc-detail-description-accordion' : '');
       const summary = document.createElement('summary');
       summary.className = 'sbc-detail-accordion-heading';
       summary.textContent = heading;
       const body = document.createElement('div');
       body.className = 'sbc-detail-accordion-body' + (kind === 'specifications' ? ' is-specifications' : '');
-      if (kind === 'specifications' || kind === 'benefits') {
+      if (kind === 'description') {
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'sbc-detail-description-eyebrow';
+        eyebrow.textContent = 'ABOUT THIS PRODUCT';
+        const paragraph = document.createElement('p');
+        paragraph.className = 'sbc-detail-description-text';
+        paragraph.textContent = raw;
+        body.append(eyebrow, paragraph);
+      } else if (kind === 'specifications' || kind === 'benefits') {
         let entries = [];
         try {
           const parsed = JSON.parse(raw);
