@@ -4100,10 +4100,10 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 
   const sbcVariantChoices = window.SBCStorefrontCart ? window.SBCStorefrontCart.readVariants() : {};
   function sbcIsOn(v){return v===true||['true','yes','1','enabled'].includes(String(v||'').trim().toLowerCase());}
-  function sbcOptions(v){return Array.isArray(v)?v.map(x=>String(typeof x==='object'?(x.name||x.value||x.label||''):x).trim()).filter(Boolean):String(v||'').split(/[\n,;|]+/).map(x=>x.trim()).filter(Boolean);}
+  function sbcOptions(v){return Array.isArray(v)?v.map(x=>typeof x==='object'?{name:String(x.name||x.value||x.label||'').trim(),image:String(x.image||'').trim()}:{name:String(x||'').trim(),image:''}).filter(x=>x.name):String(v||'').split(/[\n,;|]+/).map(x=>({name:x.trim(),image:''})).filter(x=>x.name);}
   function sbcEffectivePrice(p){const base=Number(p.price)||0;if(sbcIsOn(p.enableFlashSale)&&Number(p.flashSalePrice)>0)return Number(p.flashSalePrice);if(sbcIsOn(p.enableDiscount)&&Number(p.discountedPrice)>0)return Number(p.discountedPrice);return base;}
   function sbcPriceHtml(p,flash){const base=Number(p.price)||0;const sale=flash?Number(p.flashSalePrice):(sbcIsOn(p.enableFlashSale)?Number(p.flashSalePrice):(sbcIsOn(p.enableDiscount)?Number(p.discountedPrice):0));if(!(sale>0&&sale<base))return '<div class="individual-product-price">'+money(base)+'</div>';const pct=Math.round((1-sale/base)*100);return '<div class="sbc-sale-price-wrap"><span class="sbc-sale-badge">'+(flash?'FLASH SALE':'SALE')+'</span><span class="sbc-old-price">'+money(base)+'</span><strong class="individual-product-price">'+money(sale)+'</strong><span class="sbc-save-percent">'+pct+'% OFF</span></div>';}
-  function sbcVariantHtml(p){const c=sbcOptions(p.colourOptions),s=sbcOptions(p.styleOptions),v=sbcVariantChoices[p.code]||{};let h='';if(sbcIsOn(p.enableColourSelection)&&c.length)h+='<label class="sbc-variant-label">Choose colour<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'colour\',this.value)"><option value="">Select colour</option>'+c.map(x=>'<option '+(v.colour===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';if(sbcIsOn(p.enableStyleSelection)&&s.length)h+='<label class="sbc-variant-label">Choose style<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'style\',this.value)"><option value="">Select style</option>'+s.map(x=>'<option '+(v.style===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';return h;}
+  function sbcVariantHtml(p){const c=sbcOptions(p.colourOptions),s=sbcOptions(p.styleOptions),v=sbcVariantChoices[p.code]||{},code=escapeHTML(p.code);const group=(kind,label,items,selected)=>'<div class="sbc-variant-label"><span class="sbc-variant-heading">'+label+'</span><div class="sbc-variant-choices" role="group" aria-label="'+label+'">'+items.map(x=>'<button type="button" class="sbc-variant-choice'+(selected===x.name?' is-selected':'')+'" aria-pressed="'+(selected===x.name?'true':'false')+'" onclick="setSbcVariant(\''+code+'\',\''+kind+'\',\''+escapeHTML(x.name).replace(/'/g,'&#39;')+'\')">'+(x.image?'<img src="'+escapeHTML(x.image)+'" alt="" loading="lazy">':'')+'<span>'+escapeHTML(x.name)+'</span></button>').join('')+'</div></div>';let h='';if(sbcIsOn(p.enableColourSelection)&&c.length)h+=group('colour','Choose colour',c,v.colour);if(sbcIsOn(p.enableStyleSelection)&&s.length)h+=group('style','Choose style / size',s,v.style);return h;}
   function setSbcVariant(code,kind,value){sbcVariantChoices[code]=Object.assign({},sbcVariantChoices[code]||{},{[kind]:value});if(window.SBCStorefrontCart)window.SBCStorefrontCart.saveVariants(sbcVariantChoices);}
   function sbcVariantReady(p){const v=sbcVariantChoices[p.code]||{};return !(sbcIsOn(p.enableColourSelection)&&sbcOptions(p.colourOptions).length&&!v.colour)&&!(sbcIsOn(p.enableStyleSelection)&&sbcOptions(p.styleOptions).length&&!v.style);}
   function renderFlashDeals(){const panel=document.getElementById('sbcFlashDealsPanel'),host=document.getElementById('sbcFlashDeals');if(!panel||!host)return;const deals=allProducts.filter(p=>sbcIsOn(p.enableFlashSale)&&Number(p.flashSalePrice)>0&&Number(p.flashSalePrice)<Number(p.price||0));panel.hidden=!deals.length;host.innerHTML=deals.map(p=>{const code=escapeHTML(p.code),name=escapeHTML(getLocalizedCatalogName(p)),img=p.image?'<img src="'+escapeHTML(normalizeImageUrl(p.image))+'" alt="'+name+'" loading="lazy">':'<div class="sbc-flash-placeholder">🧸</div>';return '<article class="sbc-flash-card">'+img+'<div class="sbc-flash-card-body"><strong>'+name+'</strong><small>'+code+'</small>'+sbcPriceHtml(p,true)+sbcVariantHtml(p)+'<button type="button" class="sbc-product-add-btn" onclick="addProductToCart(\''+code+'\')">Add to Cart</button></div></article>';}).join('');}
@@ -4258,28 +4258,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
         viewer.classList.add('is-open');
         viewer.setAttribute('aria-hidden', 'false');
       });
-      if (photos.length > 1) {
-        // Keep navigation in a dedicated overlay above the zoomable image.
-        const controls = document.createElement('div');
-        controls.className = 'sbc-detail-gallery-controls';
-        controls.setAttribute('aria-label', 'Product photo navigation');
-        const makeArrow = (direction, label, symbol) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'sbc-detail-gallery-arrow sbc-detail-gallery-arrow-' + direction;
-          button.setAttribute('aria-label', label);
-          button.textContent = symbol;
-          button.addEventListener('click', event => {
-            event.preventDefault();
-            event.stopPropagation();
-            showPhoto(activePhotoIndex + (direction === 'next' ? 1 : -1));
-          });
-          controls.appendChild(button);
-        };
-        makeArrow('previous', 'Previous product photo', '‹');
-        makeArrow('next', 'Next product photo', '›');
-        mainPhoto.appendChild(controls);
-      }
+
     } else {
       const placeholder = document.createElement('div');
       placeholder.className = 'sbc-detail-media-placeholder';
@@ -4287,27 +4266,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       mainPhoto.appendChild(placeholder);
     }
     media.appendChild(mainPhoto);
-    if (photos.length > 1) {
-      thumbnailTrack = document.createElement('div');
-      thumbnailTrack.className = 'sbc-detail-thumbnails has-multiple';
-      thumbnailTrack.setAttribute('role', 'group');
-      thumbnailTrack.setAttribute('aria-label', 'Choose product photo');
-      photos.forEach((photoUrl, photoIndex) => {
-        const thumb = document.createElement('button');
-        thumb.type = 'button';
-        thumb.className = 'sbc-detail-thumbnail';
-        thumb.setAttribute('aria-label', 'Show product photo ' + (photoIndex + 1));
-        thumb.setAttribute('aria-pressed', photoIndex === 0 ? 'true' : 'false');
-        const thumbImage = document.createElement('img');
-        thumbImage.src = photoUrl;
-        thumbImage.alt = '';
-        thumbImage.loading = 'lazy';
-        thumb.appendChild(thumbImage);
-        thumb.addEventListener('click', () => showPhoto(photoIndex));
-        thumbnailTrack.appendChild(thumb);
-      });
-      media.appendChild(thumbnailTrack);
-    }
+
     document.getElementById('sbcDetailQty').value = Math.max(1, Number(selected[code]) || 1);
     const backdrop = document.getElementById('sbcDetailBackdrop');
     backdrop.classList.add('is-open');
@@ -6710,6 +6669,20 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
     transition:none!important;animation:none!important;translate:0 0!important;transform:none!important;
   }
 }
+</style>
+
+<style id="sbc-variant-choice-thumbnail-style">
+@keyframes sbcVariantSelectedPulse{0%{transform:translateY(-2px) scale(1.04);box-shadow:0 5px 14px #e46ca433}100%{transform:translateY(-3px) scale(1.06);box-shadow:0 7px 18px #e46ca455}}
+.sbc-variant-label{display:block;margin:14px 0 10px;color:#103741}
+.sbc-variant-heading{display:block;margin:0 0 9px;font-weight:800;letter-spacing:.2px}
+.sbc-variant-choices{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sbc-variant-choice{position:relative;display:flex;flex:0 0 48px;flex-direction:column;align-items:center;justify-content:center;width:48px;min-width:48px;min-height:48px;height:auto;padding:3px;overflow:hidden;border:1px solid #dfe7e9;border-radius:12px;background:#fff;color:#103741;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.25px;cursor:pointer;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s}
+.sbc-variant-choice img{display:block;width:100%;height:34px;object-fit:contain;border-radius:8px}
+.sbc-variant-choice span{display:block;max-width:100%;padding:2px 1px;overflow-wrap:anywhere;text-align:center}
+.sbc-variant-choice:hover,.sbc-variant-choice:focus-visible{border-color:#e46ca4;background:#fff;color:#103741;transform:translateY(-2px) scale(1.04);box-shadow:0 5px 14px #e46ca433;outline:none}
+.sbc-variant-choice.is-selected{border:1px solid #e46ca4;background:#fff;filter:brightness(.98);box-shadow:0 5px 14px #e46ca433;transform:translateY(-3px) scale(1.06);animation:sbcVariantSelectedPulse .9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.sbc-variant-choice,.sbc-variant-choice.is-selected{animation:none!important;transition:none!important}}
+#sbcDetailMedia .sbc-detail-gallery-controls,#sbcDetailMedia .sbc-detail-thumbnails{display:none!important}
 </style>
 </body>
 </html>
