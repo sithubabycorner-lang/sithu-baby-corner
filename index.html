@@ -2457,6 +2457,18 @@ body #categoriesPanel .section-heading h2::after{
  .sbc-detail-price{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.sbc-detail-dialog{transition:none}}
+
+/* Keep the close control fixed at the top-right corner of the details panel. */
+#sbcDetailClose.sbc-detail-close{
+  position:absolute!important;top:12px!important;right:14px!important;bottom:auto!important;left:auto!important;
+  display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;
+  padding:0;border:0;border-radius:3px!important;background:#e3f6fa;color:#103741;
+  font-size:25px;font-weight:700;line-height:1;letter-spacing:.875px;cursor:pointer;
+  transform:none;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background-color .24s,color .24s;
+  will-change:transform;
+}
+#sbcDetailClose.sbc-detail-close:hover{background:#34c0d8;color:#fff;transform:scale(1.04)}
+#sbcDetailClose.sbc-detail-close:focus-visible{outline:2px solid #103741;outline-offset:3px}
 </style>
 </head>
 
