@@ -2776,21 +2776,23 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 }
 #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow,
 #sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-controls .sbc-detail-gallery-arrow,
-#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover{
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible{
   position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
-  z-index:1000!important;display:grid!important;visibility:visible!important;opacity:1!important;
-  flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;
-  margin:0!important;pointer-events:auto!important;transform:none!important;
-  border:0!important;border-radius:50%!important;background:#fff!important;color:#103741!important;
-  box-shadow:0 3px 14px #10374135!important;cursor:pointer!important;
+  z-index:1000!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;
+  flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;
+  margin:0!important;padding:10px!important;pointer-events:auto!important;transform:none!important;
+  border:0!important;border-radius:100%!important;background:#e3f6fa!important;color:#103741!important;
+  box-shadow:none!important;cursor:pointer!important;
 }
-#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover{
-  background:#34c0d8!important;color:#fff!important;
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible{
+  background:#34c0d8!important;color:#103741!important;
 }
 #sbcDetailMedia .sbc-detail-main-photo img{position:relative!important;z-index:1!important;cursor:zoom-in!important}
 @media(max-width:760px){
  #sbcDetailMedia .sbc-detail-gallery-controls{padding:0 9px!important}
- #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important}
+ #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important}
 }
 </style>
 </head>
