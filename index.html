@@ -2590,6 +2590,70 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 @media(max-width:420px){
   .sbc-detail-stepper{width:140px!important}
 }
+/* More polished 140×60 quantity controls, matching the reference storefront palette. */
+.individual-product-qty{
+  max-width:100%!important;width:max-content!important;min-width:0!important;
+  margin-top:10px!important;padding:10px 12px!important;
+  border:1px solid rgba(52,192,216,.22)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f1fbfd 100%)!important;
+  box-shadow:0 5px 16px rgba(16,55,65,.07)!important;
+}
+.individual-product-qty label{
+  color:#103741!important;font-family:Quicksand,sans-serif!important;
+  font-size:12px!important;font-weight:800!important;letter-spacing:.01em;
+  margin:0 0 8px!important;
+}
+.quantity-stepper{
+  display:flex!important;align-items:center!important;gap:0!important;
+  width:140px!important;max-width:100%!important;height:60px!important;
+  padding:0 7px!important;box-sizing:border-box!important;
+  border:1px solid rgba(52,192,216,.16)!important;border-radius:50px!important;
+  background:#e3f6fa!important;box-shadow:inset 0 1px 2px rgba(16,55,65,.04)!important;
+}
+.quantity-stepper button{
+  flex:0 0 34px!important;width:34px!important;height:44px!important;
+  display:grid!important;place-items:center!important;padding:0!important;
+  border:0!important;border-radius:50%!important;
+  background:#34c0d8!important;color:#fff!important;
+  font-family:Quicksand,sans-serif!important;font-size:22px!important;
+  font-weight:800!important;line-height:1!important;box-shadow:none!important;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+.quantity-stepper button:hover:not(:disabled){
+  background:#e46ca4!important;transform:scale(1.06)!important;
+  box-shadow:0 3px 9px rgba(228,108,164,.22)!important;
+}
+.quantity-stepper button:active:not(:disabled){transform:scale(.94)!important}
+.quantity-stepper button:disabled{
+  background:#c8e8ed!important;color:#78949a!important;opacity:.72!important;
+  box-shadow:none!important;
+}
+.quantity-stepper input{
+  flex:1 1 auto!important;width:0!important;min-width:0!important;
+  height:58px!important;min-height:58px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#103741!important;font-family:Quicksand,sans-serif!important;
+  font-size:16px!important;font-weight:800!important;text-align:center!important;
+  box-shadow:none!important;outline:none!important;
+}
+.quantity-stepper input:disabled{background:transparent!important;color:#9bb4b9!important;cursor:not-allowed}
+.quantity-stepper input:focus{outline:none!important;border:0!important;box-shadow:none!important}
+.sbc-detail-stepper{
+  border:1px solid rgba(52,192,216,.2)!important;
+  box-shadow:0 5px 16px rgba(16,55,65,.08),inset 0 1px 2px rgba(16,55,65,.04)!important;
+}
+.sbc-detail-stepper button{
+  flex-basis:32px!important;width:32px!important;height:42px!important;
+  border-radius:50%!important;background:#34c0d8!important;color:#fff!important;
+  font-family:Quicksand,sans-serif!important;font-weight:800!important;
+  transition:background .2s ease,transform .2s ease!important;
+}
+.sbc-detail-stepper button:hover{background:#e46ca4!important;transform:scale(1.05)!important}
+.sbc-detail-stepper input{font-size:16px!important;font-weight:800!important}
+@media(max-width:520px){
+  .individual-product-qty{width:100%!important}
+  .quantity-stepper{width:140px!important}
+}
 </style>
 
 <style id="sbc-detail-close-top-right-fix">
