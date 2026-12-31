@@ -7539,3 +7539,50 @@ body #categoriesPanel .section-heading > h2::after{
 }
 @media(prefers-reduced-motion:reduce){#products .individual-product-row{transition:none!important}}
 </style>
+
+
+<style id="sbc-product-details-pointed-list-view">
+/* Present Uses & Benefits and Specifications as clean pointed lists, not cards. */
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-grid,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-grid{
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  margin:0!important;padding:0!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-item,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-item{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(105px,155px) minmax(0,1fr)!important;
+  align-items:start!important;gap:8px!important;
+  padding:5px 0 5px 17px!important;margin:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-item:before,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-item:before{
+  content:""!important;position:absolute!important;left:1px!important;top:13px!important;
+  width:7px!important;height:7px!important;border-radius:50%!important;
+  background:linear-gradient(135deg,#34c0d8,#e46ca4)!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-label,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-label{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#168ca0!important;font-size:12px!important;font-weight:800!important;
+  line-height:1.65!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-value,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-description{
+  margin:0!important;padding:0!important;color:#294b55!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.7!important;
+}
+@media(max-width:560px){
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-item,
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-item{
+   grid-template-columns:minmax(0,1fr)!important;gap:1px!important;padding-top:6px!important;padding-bottom:7px!important;
+ }
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-item:before,
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-item:before{top:12px!important}
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-label,
+ #sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-label{padding-left:1px!important}
+}
+</style>
+
