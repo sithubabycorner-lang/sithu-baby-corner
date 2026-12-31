@@ -2402,10 +2402,20 @@ body #categoriesPanel .section-heading h2::after{
 .sbc-detail-backdrop.is-open{display:flex}
 .sbc-detail-dialog{position:relative;display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);width:min(100%,1000px);max-height:min(675px,calc(100dvh - 44px));overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 18px 55px #00000025;transform:translateY(8px);transition:transform .5s}
 .sbc-detail-backdrop.is-open .sbc-detail-dialog{transform:translateY(0)}
-/* Product photo stays on the left; product information and description stay on the right. */
-.sbc-detail-media{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;width:100%;aspect-ratio:1/1;min-width:0;min-height:0;padding:21px;overflow:hidden;background:#f7fbfc}
-.sbc-detail-media img{position:absolute;inset:21px;display:block;width:calc(100% - 42px);height:calc(100% - 42px);max-width:calc(100% - 42px);max-height:calc(100% - 42px);object-fit:cover;object-position:center}
+/* Main product photo with an optional horizontal thumbnail gallery below it. */
+.sbc-detail-media{box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;padding:21px;gap:10px;overflow:hidden;background:#fff}
+.sbc-detail-main-photo{position:relative;display:flex;flex:1 1 auto;align-items:center;justify-content:center;width:100%;min-width:0;min-height:0;overflow:hidden;background:#f7fbfc;border-radius:10px}
+.sbc-detail-main-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
 .sbc-detail-media-placeholder{font-size:88px}
+.sbc-detail-thumbnails{display:none;flex:0 0 85px;align-items:flex-end;gap:10px;width:100%;height:85px;min-height:85px;padding:0 0 5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#34c0d8 #e3f6fa}
+.sbc-detail-thumbnails.has-multiple{display:flex}
+.sbc-detail-thumbnails::-webkit-scrollbar{height:5px}
+.sbc-detail-thumbnails::-webkit-scrollbar-track{border-radius:10px;background:#e3f6fa}
+.sbc-detail-thumbnails::-webkit-scrollbar-thumb{border-radius:10px;background:#34c0d8}
+.sbc-detail-thumbnail{position:relative;flex:0 0 75px;width:75px;height:75px;padding:4px;border:1px solid #d6dfe1;border-radius:9px;background:#fff;cursor:pointer;overflow:hidden}
+.sbc-detail-thumbnail[aria-pressed="true"]{border:2px solid #34c0d8;box-shadow:0 0 0 2px #34c0d822}
+.sbc-detail-thumbnail img{display:block;width:100%;height:100%;object-fit:contain}
+.sbc-detail-thumbnail:focus-visible{outline:2px solid #103741;outline-offset:2px}
 .sbc-detail-content{
   position:relative;display:flex;flex-direction:column;
   min-width:0;min-height:0;height:100%;max-height:100%;
@@ -3654,17 +3664,66 @@ body #categoriesPanel .section-heading h2::after{
     descriptionEl.hidden = !String(description).trim();
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
-    if (image) {
-      const img = document.createElement('img');
-      img.src = image; img.alt = name; img.loading = 'eager';
-      img.onerror = () => { media.innerHTML = '<div class="sbc-detail-media-placeholder">🧸</div>'; };
-      media.appendChild(img);
+    // Accept the primary catalogue photo plus any saved additional product photos.
+    const rawPhotos = [
+      product.image,
+      ...(Array.isArray(product.images) ? product.images.map(photo =>
+        typeof photo === 'string' ? photo : (photo && (photo.url || photo.src || photo.image || photo.imageUrl))
+      ) : []),
+      product.image2, product.imageUrl2, product.secondImage, product.photo2,
+      product.image3, product.imageUrl3, product.photo3,
+      ...(Array.isArray(product.additionalImages) ? product.additionalImages.map(photo =>
+        typeof photo === 'string' ? photo : (photo && (photo.url || photo.src || photo.image || photo.imageUrl))
+      ) : [])
+    ];
+    const photos = [...new Set(rawPhotos.map(value => value ? normalizeImageUrl(value) : '').filter(Boolean))];
+    const mainPhoto = document.createElement('div');
+    mainPhoto.className = 'sbc-detail-main-photo';
+    const mainImage = document.createElement('img');
+    mainImage.alt = name;
+    mainImage.loading = 'eager';
+    if (photos.length) {
+      mainImage.src = photos[0];
+      mainImage.onerror = () => {
+        mainPhoto.replaceChildren();
+        const placeholder = document.createElement('div');
+        placeholder.className = 'sbc-detail-media-placeholder';
+        placeholder.textContent = '🧸';
+        mainPhoto.appendChild(placeholder);
+      };
     } else {
       const placeholder = document.createElement('div');
       placeholder.className = 'sbc-detail-media-placeholder';
       placeholder.textContent = '🧸';
-      media.appendChild(placeholder);
+      mainPhoto.appendChild(placeholder);
     }
+    if (photos.length) mainPhoto.appendChild(mainImage);
+    media.appendChild(mainPhoto);
+
+    const thumbnails = document.createElement('div');
+    thumbnails.className = 'sbc-detail-thumbnails' + (photos.length > 1 ? ' has-multiple' : '');
+    thumbnails.setAttribute('aria-label', 'More product photos');
+    photos.forEach((photoUrl, index) => {
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'sbc-detail-thumbnail';
+      thumb.setAttribute('aria-label', 'View product photo ' + (index + 1));
+      thumb.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+      const thumbImage = document.createElement('img');
+      thumbImage.src = photoUrl;
+      thumbImage.alt = name + ' photo ' + (index + 1);
+      thumbImage.loading = 'lazy';
+      thumbImage.onerror = () => { thumb.remove(); };
+      thumb.appendChild(thumbImage);
+      thumb.addEventListener('click', () => {
+        mainImage.src = photoUrl;
+        thumbnails.querySelectorAll('.sbc-detail-thumbnail').forEach(button =>
+          button.setAttribute('aria-pressed', button === thumb ? 'true' : 'false')
+        );
+      });
+      thumbnails.appendChild(thumb);
+    });
+    media.appendChild(thumbnails);
     document.getElementById('sbcDetailQty').value = Math.max(1, Number(selected[code]) || 1);
     const backdrop = document.getElementById('sbcDetailBackdrop');
     backdrop.classList.add('is-open');
