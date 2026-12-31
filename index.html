@@ -4145,6 +4145,24 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     const addDetailAccordion = (heading, value, kind) => {
       if (!String(value || '').trim()) return;
       const raw = String(value).trim();
+      if (kind === 'description') {
+        const panel = document.createElement('section');
+        panel.className = 'sbc-detail-description-panel';
+        const headingWrap = document.createElement('div');
+        headingWrap.className = 'sbc-detail-description-heading';
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'sbc-detail-description-eyebrow';
+        eyebrow.textContent = 'ABOUT THIS PRODUCT';
+        const title = document.createElement('h3');
+        title.textContent = heading;
+        headingWrap.append(eyebrow, title);
+        const paragraph = document.createElement('p');
+        paragraph.className = 'sbc-detail-description-text';
+        paragraph.textContent = raw;
+        panel.append(headingWrap, paragraph);
+        accordionHost.append(panel);
+        return;
+      }
       const panel = document.createElement('details');
       panel.className = 'sbc-detail-accordion';
       const summary = document.createElement('summary');
@@ -6477,6 +6495,50 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 @media(max-width:760px){
   #sbcDetailAccordions .sbc-detail-description-panel{padding:19px 17px;border-radius:16px}
   #sbcDetailAccordions .sbc-detail-description-text{font-size:13px;line-height:1.8}
+}
+</style>
+<style id="sbc-detail-accordion-premium-cards">
+#sbcDetailAccordions .sbc-detail-accordion{
+  position:relative!important;
+  border:1px solid #dcebed!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,#f1fbfd 0%,#fff 58%,#fff6fa 100%)!important;
+  box-shadow:0 8px 24px rgba(16,55,65,.055)!important;
+  transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease!important;
+}
+#sbcDetailAccordions .sbc-detail-accordion:before{
+  position:absolute;top:0;left:0;width:100%;height:3px;content:"";
+  background:linear-gradient(90deg,#34c0d8 0%,#e7a9c9 100%);
+}
+#sbcDetailAccordions .sbc-detail-accordion:hover{
+  border-color:#b9e8ef!important;box-shadow:0 12px 28px rgba(16,55,65,.09)!important;
+  transform:translateY(-1px);
+}
+#sbcDetailAccordions .sbc-detail-accordion[open]{
+  border-color:#b9e8ef!important;background:linear-gradient(135deg,#f1fbfd 0%,#fff 58%,#fff6fa 100%)!important;
+}
+#sbcDetailAccordions .sbc-detail-accordion-heading{
+  min-height:60px!important;padding:17px 20px!important;font-size:15px!important;
+}
+#sbcDetailAccordions .sbc-detail-accordion-heading:after{
+  width:30px!important;height:30px!important;flex-basis:30px!important;
+  background:#e3f6fa!important;color:#103741!important;font-size:20px!important;
+  box-shadow:0 3px 8px rgba(16,55,65,.08);
+}
+#sbcDetailAccordions .sbc-detail-accordion[open]>.sbc-detail-accordion-heading:after{
+  background:#34c0d8!important;color:#fff!important;
+}
+#sbcDetailAccordions .sbc-detail-accordion-body{
+  padding:0 20px 20px!important;color:#405b63!important;line-height:1.8!important;
+}
+#sbcDetailAccordions .sbc-detail-spec-item,#sbcDetailAccordions .sbc-detail-benefit-item{
+  border:1px solid #e2eff1!important;border-radius:13px!important;
+  background:rgba(255,255,255,.86)!important;padding:14px!important;
+  box-shadow:0 3px 10px rgba(16,55,65,.035);
+}
+@media(max-width:760px){
+ #sbcDetailAccordions .sbc-detail-accordion-heading{min-height:56px!important;padding:14px 16px!important}
+ #sbcDetailAccordions .sbc-detail-accordion-body{padding:0 16px 16px!important}
 }
 </style>
 </body>
