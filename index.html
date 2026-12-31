@@ -2621,6 +2621,23 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   #sbcDetailBackdrop .sbc-detail-summary{margin:-40px -24px 0!important;padding:40px 24px 12px!important}
 }
 </style>
+
+<style id="sbc-product-detail-grid-accordions">
+#sbcDetailAccordions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin:0 0 18px}
+.sbc-detail-accordion{min-width:0;border:1px solid #e3ecee;border-radius:14px;background:#fff;overflow:hidden}
+.sbc-detail-accordion[open]{border-color:#b9e8ef;background:#fff}
+.sbc-detail-accordion-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:14px 16px;color:#103741;font-family:Quicksand,sans-serif;font-size:14px;font-weight:800;cursor:pointer;list-style:none}
+.sbc-detail-accordion-heading::-webkit-details-marker{display:none}
+.sbc-detail-accordion-heading:after{content:'+';display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#e3f6fa;color:#103741;font-size:19px;line-height:1;transition:transform .2s,background .2s}
+.sbc-detail-accordion[open]>.sbc-detail-accordion-heading:after{content:'−';background:#34c0d8;color:#fff}
+.sbc-detail-accordion-body{padding:0 16px 16px;color:#526b72;font-size:13px;line-height:1.7;white-space:pre-line}
+.sbc-detail-spec-grid,.sbc-detail-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sbc-detail-spec-item,.sbc-detail-benefit-item{display:flex;flex-direction:column;gap:4px;min-width:0;padding:11px 12px;border-radius:10px;background:#f4fbfc;overflow-wrap:anywhere}
+.sbc-detail-spec-label{color:#34a9bf;font-size:11px;font-weight:800}
+.sbc-detail-spec-value{color:#103741;font-size:12px;font-weight:600}
+.sbc-detail-benefit-item{display:block;color:#103741;font-size:12px;font-weight:600}
+@media(max-width:760px){.sbc-detail-spec-grid,.sbc-detail-benefit-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -3196,7 +3213,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     <p class="sbc-detail-shipping">Shipping calculated at checkout.</p>
    </div>
    <div class="sbc-detail-stock">Available for order</div>
-   <p class="sbc-detail-description" id="sbcDetailDescription" hidden></p>
+   <div class="sbc-detail-accordions" id="sbcDetailAccordions"></div>
    <div id="sbcDetailVariants"></div>
    <div class="sbc-detail-quantity"><label for="sbcDetailQty">Quantity</label><div class="sbc-detail-stepper">
     <button type="button" id="sbcDetailMinus" aria-label="Decrease quantity">−</button>
@@ -3841,10 +3858,54 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     document.getElementById('sbcDetailName').textContent = name;
     document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
     document.getElementById('sbcDetailPrice').textContent = money(sbcEffectivePrice(product));
-    const descriptionEl = document.getElementById('sbcDetailDescription');
-    const detailText = [shortDescription, description, benefits ? 'Uses & Benefits: ' + benefits : '', specifications ? 'Specifications: ' + specifications : ''].filter(Boolean).join('\n\n');
-    descriptionEl.textContent = detailText;
-    descriptionEl.hidden = !detailText.trim();
+    const accordionHost = document.getElementById('sbcDetailAccordions');
+    accordionHost.replaceChildren();
+    const addDetailAccordion = (heading, value, kind) => {
+      if (!String(value || '').trim()) return;
+      const panel = document.createElement('details');
+      panel.className = 'sbc-detail-accordion';
+      const summary = document.createElement('summary');
+      summary.className = 'sbc-detail-accordion-heading';
+      summary.textContent = heading;
+      const body = document.createElement('div');
+      body.className = 'sbc-detail-accordion-body' + (kind === 'specifications' ? ' is-specifications' : '');
+      const raw = String(value).trim();
+      if (kind === 'specifications') {
+        const lines = raw.split(/\n|\r|•/).map(line => line.trim()).filter(Boolean);
+        const pairs = lines.map(line => {
+          const match = line.match(/^([^:]{2,60})\s*:\s*(.+)$/);
+          if (match) return [match[1].trim(), match[2].trim()];
+          const spaced = line.match(/^(.{2,60}?)\s{2,}(.+)$/);
+          return spaced ? [spaced[1].trim(), spaced[2].trim()] : null;
+        }).filter(Boolean);
+        if (pairs.length) {
+          const grid = document.createElement('div');
+          grid.className = 'sbc-detail-spec-grid';
+          pairs.forEach(([key, val]) => {
+            const item = document.createElement('div'); item.className = 'sbc-detail-spec-item';
+            const label = document.createElement('span'); label.className = 'sbc-detail-spec-label'; label.textContent = key;
+            const content = document.createElement('span'); content.className = 'sbc-detail-spec-value'; content.textContent = val;
+            item.append(label, content); grid.append(item);
+          });
+          body.append(grid);
+        } else body.textContent = raw;
+      } else if (kind === 'benefits') {
+        const items = raw.split(/\n|•/).map(line => line.trim()).filter(Boolean);
+        if (items.length > 1) {
+          const list = document.createElement('div'); list.className = 'sbc-detail-benefit-grid';
+          items.forEach(line => {
+            const item = document.createElement('div'); item.className = 'sbc-detail-benefit-item'; item.textContent = line;
+            list.append(item);
+          });
+          body.append(list);
+        } else body.textContent = raw;
+      } else body.textContent = raw;
+      panel.append(summary, body);
+      accordionHost.append(panel);
+    };
+    addDetailAccordion('Description', [shortDescription, description].filter(Boolean).join('\n\n'), 'description');
+    addDetailAccordion('Uses & Benefits', benefits, 'benefits');
+    addDetailAccordion('Specifications', specifications, 'specifications');
     document.getElementById('sbcDetailVariants').innerHTML = sbcVariantHtml(product);
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
