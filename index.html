@@ -2521,6 +2521,76 @@ body #categoriesPanel .section-heading h2::after{
   box-sizing:border-box;
 }
 </style>
+
+<style id="sbc-quantity-input-style">
+/* Match the rounded reference quantity field consistently across storefront quantity controls. */
+input.quantity__input,
+input[name*="quantity" i],
+input[id*="quantity" i],
+input[id*="qty" i],
+.sbc-detail-stepper input{
+  box-sizing:border-box!important;
+  min-height:60px!important;
+  height:60px!important;
+  padding:0!important;
+  background:#e3f6fa!important;
+  color:#103741!important;
+  border:0.8px solid transparent!important;
+  border-radius:50px!important;
+  font-family:Quicksand,sans-serif!important;
+  font-size:15.4px!important;
+  font-weight:800!important;
+  text-align:center!important;
+  appearance:textfield;
+  -moz-appearance:textfield;
+  backface-visibility:hidden;
+  transition:background .3s ease!important;
+}
+input.quantity__input,
+input[name*="quantity" i],
+input[id*="quantity" i],
+input[id*="qty" i]{width:140px!important;max-width:100%!important}
+input.quantity__input:focus,
+input[name*="quantity" i]:focus,
+input[id*="quantity" i]:focus,
+input[id*="qty" i]:focus,
+.sbc-detail-stepper input:focus{
+  outline:2px solid #34c0d8!important;
+  outline-offset:2px!important;
+  background:#e3f6fa!important;
+}
+input.quantity__input::-webkit-inner-spin-button,
+input.quantity__input::-webkit-outer-spin-button,
+input[name*="quantity" i]::-webkit-inner-spin-button,
+input[name*="quantity" i]::-webkit-outer-spin-button,
+input[id*="quantity" i]::-webkit-inner-spin-button,
+input[id*="quantity" i]::-webkit-outer-spin-button,
+input[id*="qty" i]::-webkit-inner-spin-button,
+input[id*="qty" i]::-webkit-outer-spin-button,
+.sbc-detail-stepper input::-webkit-inner-spin-button,
+.sbc-detail-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* Keep the existing +/- controls functional while matching the 140×60 pill field. */
+.sbc-detail-stepper{
+  width:140px!important;max-width:100%!important;height:60px!important;min-height:60px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  padding:0 8px!important;gap:0!important;overflow:hidden!important;
+  border:0!important;border-radius:50px!important;background:#e3f6fa!important;
+}
+.sbc-detail-stepper button{
+  flex:0 0 30px!important;width:30px!important;height:60px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#103741!important;
+  font-size:19px!important;font-weight:800!important;
+}
+.sbc-detail-stepper input{
+  flex:1 1 auto!important;width:64px!important;min-width:0!important;
+  height:60px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;font-size:15.4px!important;
+}
+@media(max-width:420px){
+  .sbc-detail-stepper{width:140px!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
