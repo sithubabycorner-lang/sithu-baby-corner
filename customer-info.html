@@ -1811,6 +1811,7 @@ body[data-sbc-page="customer-info"] #customerPanel h2{margin:0 0 20px!important;
   let currentPackageCode = null;
   let currentProductView = 'all';
   const selected = window.SBCStorefrontCart ? window.SBCStorefrontCart.read() : {};
+  const selectedVariants = window.SBCStorefrontCart ? window.SBCStorefrontCart.readVariants() : {};
   let sbcProductsLoaded = false;
   let sbcPackagesLoaded = false;
   let sbcCheckoutScrollDone = false;
@@ -2615,11 +2616,17 @@ function placeOrder() {
   const displayPhone = formatWhatsAppNumber(phone);
   document.getElementById('phone').value = displayPhone;
 
-  const items = Object.keys(selected).map(key => ({
-    type: key.indexOf('PKG:') === 0 ? 'package' : 'product',
-    code: key.indexOf('PKG:') === 0 ? key.substring(4) : key,
-    quantity: selected[key]
-  }));
+  const items = Object.keys(selected).map(key => {
+    const isPackage = key.indexOf('PKG:') === 0;
+    const code = isPackage ? key.substring(4) : key;
+    const choice = selectedVariants[code] || {};
+    return {
+      type: isPackage ? 'package' : 'product',
+      code,
+      quantity: selected[key],
+      ...(isPackage ? {} : { colour: choice.colour || '', style: choice.style || '', selectedColour: choice.colour || '', selectedStyle: choice.style || '' })
+    };
+  });
 
   if (!items.length) {
     showMessage('Please select at least one product.', true);
@@ -2674,8 +2681,10 @@ function placeOrder() {
           money(Number(pkg.price) * item.quantity) : '';
       }
       const p = allProducts.find(x => x.code === item.code);
-      return p ? p.name + ' (' + p.code + ') x ' + item.quantity + ' = ' +
-        money(p.price * item.quantity) : '';
+      const price = p ? ((p.enableFlashSale && Number(p.flashSalePrice)>0) ? Number(p.flashSalePrice) : ((p.enableDiscount && Number(p.discountedPrice)>0) ? Number(p.discountedPrice) : Number(p.price))) : 0;
+      const choice = [item.colour || item.selectedColour, item.style || item.selectedStyle].filter(Boolean).join(' / ');
+      return p ? p.name + ' (' + p.code + ')' + (choice ? ' [' + choice + ']' : '') + ' x ' + item.quantity + ' = ' +
+        money(price * item.quantity) : '';
     }).filter(Boolean);
 
     const orderMessage =
