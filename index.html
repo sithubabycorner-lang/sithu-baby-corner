@@ -4267,6 +4267,28 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     }
     media.appendChild(mainPhoto);
 
+    // Photo selector strip below the main image (only when multiple photos exist).
+    if (photos.length > 1) {
+      thumbnailTrack = document.createElement('div');
+      thumbnailTrack.className = 'sbc-detail-thumbnails has-multiple';
+      thumbnailTrack.setAttribute('aria-label', 'Choose product photo');
+      photos.forEach((photoUrl, photoIndex) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'sbc-detail-thumbnail';
+        thumb.setAttribute('aria-label', 'Show product photo ' + (photoIndex + 1));
+        thumb.setAttribute('aria-pressed', photoIndex === 0 ? 'true' : 'false');
+        const thumbImage = document.createElement('img');
+        thumbImage.src = photoUrl;
+        thumbImage.alt = '';
+        thumbImage.loading = 'lazy';
+        thumb.appendChild(thumbImage);
+        thumb.addEventListener('click', () => showPhoto(photoIndex));
+        thumbnailTrack.appendChild(thumb);
+      });
+      media.appendChild(thumbnailTrack);
+    }
+
     document.getElementById('sbcDetailQty').value = Math.max(1, Number(selected[code]) || 1);
     const backdrop = document.getElementById('sbcDetailBackdrop');
     backdrop.classList.add('is-open');
@@ -6684,6 +6706,55 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 @media(prefers-reduced-motion:reduce){.sbc-variant-choice,.sbc-variant-choice.is-selected{animation:none!important;transition:none!important}}
 #sbcDetailMedia .sbc-detail-gallery-controls,#sbcDetailMedia .sbc-detail-thumbnails{display:none!important}
 </style>
+
+<style id="sbc-product-photo-thumbnail-strip-reference">
+/* Centred photo selector strip beneath the main product photo. */
+#sbcDetailMedia .sbc-detail-thumbnails{
+  display:none!important;flex:0 0 60px!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;width:100%!important;
+  height:60px!important;min-height:60px!important;padding:0 4px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;
+  scrollbar-color:#34c0d8 #e3f6fa!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnails.has-multiple{display:flex!important}
+#sbcDetailMedia .sbc-detail-thumbnail{
+  box-sizing:border-box!important;display:block!important;position:relative!important;
+  flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px!important;
+  padding:3px!important;overflow:hidden!important;border:1px solid #d6dfe1!important;
+  border-radius:12px!important;background:#fff!important;cursor:pointer!important;
+  opacity:.82!important;scroll-snap-align:center!important;
+  transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  border-radius:9px!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail:hover{
+  opacity:1!important;transform:translateY(-2px) scale(1.04)!important;
+  border-color:#e46ca4!important;box-shadow:0 5px 14px #e46ca433!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail[aria-pressed="true"]{
+  opacity:1!important;border-color:#e46ca4!important;
+  box-shadow:0 5px 14px #e46ca433!important;
+  transform:translateY(-3px) scale(1.06)!important;
+  animation:sbcPhotoThumbSelected .9s ease-in-out infinite alternate!important;
+}
+@keyframes sbcPhotoThumbSelected{
+  from{transform:translateY(-2px) scale(1.04);box-shadow:0 5px 14px #e46ca433}
+  to{transform:translateY(-3px) scale(1.06);box-shadow:0 7px 18px #e46ca455}
+}
+#sbcDetailMedia .sbc-detail-thumbnail:focus-visible{outline:2px solid #34c0d8!important;outline-offset:2px!important}
+#sbcDetailMedia .sbc-detail-gallery-controls,
+#sbcDetailMedia .sbc-detail-gallery-arrow{display:none!important}
+@media(max-width:760px){
+  #sbcDetailMedia .sbc-detail-thumbnails{justify-content:flex-start!important;padding:0 2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #sbcDetailMedia .sbc-detail-thumbnail,
+  #sbcDetailMedia .sbc-detail-thumbnail[aria-pressed="true"]{animation:none!important;transition:none!important}
+}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
