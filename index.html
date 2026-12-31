@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* Elegant boutique typography for the Special Baby Packages heading. */
@@ -6999,6 +6999,82 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
     animation:none!important;
     transition:none!important;
   }
+}
+</style>
+
+
+<style id="sbc-menu-quicksand-highlight">
+/* Clear, friendly Quicksand typography for every main navigation label. */
+.sk-store-links{gap:clamp(6px,1.2vw,18px)!important}
+.sk-store-links>a{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  padding:10px clamp(10px,1.15vw,16px)!important;
+  border-radius:13px!important;
+  color:#29495c!important;
+  font-family:"Quicksand","Noto Serif Sinhala",sans-serif!important;
+  font-size:clamp(13px,1.05vw,15px)!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  letter-spacing:.12px!important;
+  text-decoration:none!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)!important;
+  transition:color .24s ease,background-color .24s ease,box-shadow .24s ease,transform .24s ease!important;
+}
+.sk-store-links>a .sbc-wave-letter{
+  display:inline!important;
+  animation:none!important;
+  transform:none!important;
+}
+.sk-store-links>a::after{
+  content:""!important;
+  position:absolute!important;
+  left:16%!important;
+  right:16%!important;
+  bottom:5px!important;
+  height:3px!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#34c0d8 0%,#e46ca4 100%)!important;
+  transform:scaleX(0)!important;
+  transform-origin:center!important;
+  opacity:0!important;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .22s ease!important;
+}
+.sk-store-links>a:hover,
+.sk-store-links>a:focus-visible{
+  color:#103741!important;
+  background:linear-gradient(135deg,#e3f6fa 0%,#fff3f8 100%)!important;
+  box-shadow:0 4px 13px rgba(16,55,65,.08)!important;
+  transform:translateY(-1px)!important;
+  outline:none!important;
+}
+.sk-store-links>a:hover::after,
+.sk-store-links>a:focus-visible::after,
+.sk-store-links>a[aria-current="page"]::after{
+  transform:scaleX(1)!important;
+  opacity:1!important;
+}
+.sk-store-links>a[aria-current="page"]{
+  color:#103741!important;
+  background:linear-gradient(135deg,#e3f6fa 0%,#fff5f8 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(52,192,216,.16),0 3px 12px rgba(16,55,65,.06)!important;
+  font-weight:800!important;
+}
+@media(max-width:760px){
+  .sk-store-links{gap:4px!important}
+  .sk-store-links>a{
+    min-height:40px!important;
+    padding:8px 9px!important;
+    border-radius:11px!important;
+    font-size:13px!important;
+    letter-spacing:0!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .sk-store-links>a,.sk-store-links>a::after{transition:none!important;transform:none!important}
 }
 </style>
 
