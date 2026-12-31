@@ -3482,7 +3482,9 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 
 <div class="sbc-photo-viewer" id="sbcPhotoViewer" role="dialog" aria-modal="true" aria-label="Product photo preview" aria-hidden="true">
   <button class="sbc-photo-close" type="button" id="sbcPhotoClose" aria-label="Close photo preview">×</button>
+  <button class="sbc-photo-nav sbc-photo-prev" type="button" id="sbcPhotoPrev" aria-label="Previous photo">‹</button>
   <img id="sbcPhotoViewerImage" alt="Product photo preview">
+  <button class="sbc-photo-nav sbc-photo-next" type="button" id="sbcPhotoNext" aria-label="Next photo">›</button>
   <div class="sbc-photo-caption" id="sbcPhotoCaption">Sithu Baby Corner</div>
 </div>
 <script src="/storefront-cart.js"></script>
@@ -4252,11 +4254,14 @@ input[id*="qty" i]::-webkit-outer-spin-button,
         const preview = document.getElementById('sbcPhotoViewerImage');
         const caption = document.getElementById('sbcPhotoCaption');
         if (!viewer || !preview) return;
-        preview.src = mainImage.src;
-        preview.alt = name + ' product photo';
-        if (caption) caption.textContent = name;
+        viewer._sbcGallery = { photos: photos.slice(), index: activePhotoIndex, name: name };
+        preview.src = photos[activePhotoIndex];
+        preview.alt = name + ' product photo ' + (activePhotoIndex + 1);
+        if (caption) caption.textContent = name + ' · ' + (activePhotoIndex + 1) + ' / ' + photos.length;
+        viewer.classList.toggle('has-gallery', photos.length > 1);
         viewer.classList.add('is-open');
         viewer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
       });
 
     } else {
@@ -5047,19 +5052,40 @@ document.getElementById('paymentMethod').addEventListener('change', function () 
   const preview=document.getElementById('sbcPhotoViewerImage');
   const caption=document.getElementById('sbcPhotoCaption');
   const close=document.getElementById('sbcPhotoClose');
+  const previous=document.getElementById('sbcPhotoPrev');
+  const next=document.getElementById('sbcPhotoNext');
   if(!viewer||!preview||!close)return;
+  function renderGalleryPhoto(){
+    const gallery=viewer._sbcGallery;
+    if(!gallery||!gallery.photos||!gallery.photos.length)return;
+    gallery.index=(gallery.index+gallery.photos.length)%gallery.photos.length;
+    preview.src=gallery.photos[gallery.index];
+    preview.alt=gallery.name+' product photo '+(gallery.index+1);
+    if(caption)caption.textContent=gallery.name+' · '+(gallery.index+1)+' / '+gallery.photos.length;
+  }
+  function moveGalleryPhoto(direction){
+    const gallery=viewer._sbcGallery;
+    if(!gallery||gallery.photos.length<2)return;
+    gallery.index+=direction;
+    renderGalleryPhoto();
+  }
   function closeViewer(){
-    viewer.classList.remove('is-open');
+    viewer.classList.remove('is-open','has-gallery');
     viewer.setAttribute('aria-hidden','true');
     preview.removeAttribute('src');
+    viewer._sbcGallery=null;
     document.body.style.overflow=document.getElementById('sbcDetailBackdrop')?.classList.contains('is-open')?'hidden':'';
   }
+  if(previous)previous.addEventListener('click',function(event){event.stopPropagation();moveGalleryPhoto(-1);});
+  if(next)next.addEventListener('click',function(event){event.stopPropagation();moveGalleryPhoto(1);});
   document.addEventListener('click',function(event){
     const photo=event.target.closest('#products img[data-sbc-product-photo],#packages img,#packageDetail img,#packageItemDetail img,#categories img');
     if(!photo||!photo.src)return;
     if(photo.matches('[data-sbc-product-photo]')){openProductDetail(photo.closest('.individual-product-row')?.querySelector('[data-category-product-code]')?.dataset.categoryProductCode || photo.alt);return;}
     event.preventDefault();
     event.stopPropagation();
+    viewer._sbcGallery=null;
+    viewer.classList.remove('has-gallery');
     preview.src=photo.src;
     preview.alt=photo.alt||'Sithu Baby Corner product photo';
     caption.textContent=photo.alt||'Sithu Baby Corner';
@@ -6541,6 +6567,23 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
   object-fit:contain!important;object-position:center!important;
   border-radius:0!important;box-shadow:none!important;
 }
+#sbcPhotoViewer .sbc-photo-nav{
+  position:absolute!important;top:50%!important;z-index:100001!important;
+  display:none;place-items:center!important;width:48px!important;height:48px!important;
+  min-width:48px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:#e3f6fa!important;color:#103741!important;font-family:Arial,sans-serif!important;
+  font-size:38px!important;font-weight:400!important;line-height:1!important;
+  cursor:pointer!important;box-shadow:0 4px 16px rgba(16,55,65,.14)!important;
+  transform:translateY(-50%)!important;
+  transition:background .22s ease,color .22s ease,box-shadow .22s ease,scale .22s ease!important;
+}
+#sbcPhotoViewer.has-gallery .sbc-photo-nav{display:grid!important}
+#sbcPhotoViewer .sbc-photo-nav:hover{
+  background:#34c0d8!important;color:#fff!important;box-shadow:0 6px 20px rgba(16,55,65,.2)!important;scale:1.08;
+}
+#sbcPhotoViewer .sbc-photo-prev{left:24px!important}
+#sbcPhotoViewer .sbc-photo-next{right:24px!important}
+#sbcPhotoViewer .sbc-photo-nav:focus-visible{outline:2px solid #103741!important;outline-offset:3px!important}
 #sbcPhotoViewer .sbc-photo-caption{
   flex:0 0 auto!important;max-width:100%!important;margin:0!important;
   color:#103741!important;font-family:Quicksand,sans-serif!important;
@@ -6562,6 +6605,9 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 @media(max-width:760px){
   #sbcPhotoViewer.sbc-photo-viewer{padding:64px 16px 28px!important}
   #sbcPhotoViewer #sbcPhotoClose.sbc-photo-close{top:12px!important;right:12px!important;width:42px!important;height:42px!important}
+  #sbcPhotoViewer .sbc-photo-nav{width:40px!important;height:40px!important;min-width:40px!important;font-size:32px!important}
+  #sbcPhotoViewer .sbc-photo-prev{left:10px!important}
+  #sbcPhotoViewer .sbc-photo-next{right:10px!important}
   #sbcPhotoViewer #sbcPhotoViewerImage{max-height:calc(100% - 22px)!important}
 }
 @media(prefers-reduced-motion:reduce){
