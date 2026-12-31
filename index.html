@@ -3850,10 +3850,13 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     const image = product.image ? normalizeImageUrl(product.image) : '';
     const category = allCategories.find(item => String(item.code) === String(product.category));
     const categoryName = category ? (lang === 'si' ? (category.nameSinhala || category.nameEnglish || category.name || '') : (category.nameEnglish || category.name || '')) : '';
-    const description = product.fullDescription || product.description || product.longDescription || product.productDescription || product.details || '';
-    const shortDescription = product.shortDescription || '';
-    const benefits = product.usesBenefits || '';
-    const specifications = product.specifications || '';
+    // Customer product-detail accordions must use only fields maintained in
+    // SBC Management's Product Details sheet. Do not fall back to catalogue
+    // descriptions or other legacy fields when a Management section is blank.
+    const description = String(product.fullDescription || '').trim();
+    const shortDescription = String(product.shortDescription || '').trim();
+    const benefits = String(product.usesBenefits || '').trim();
+    const specifications = String(product.specifications || '').trim();
     document.getElementById('sbcDetailCategory').textContent = categoryName;
     document.getElementById('sbcDetailName').textContent = name;
     document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
