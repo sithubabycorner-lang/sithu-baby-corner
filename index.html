@@ -3635,18 +3635,19 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       const qty = checked ? Number(selected[item.code]) : 1;
       // Package item details are matched to the main Products list for their image URL.
       const product = allProducts.find(p => String(p.code).trim() === String(item.code).trim());
+      const displayName = getLocalizedCatalogName(product || item);
       const imageUrl = (product && product.image) ? escapeHTML(normalizeImageUrl(product.image)) : '';
       const imageHTML = imageUrl
-        ? `<img class="individual-product-thumb sbc-clickable-product-photo" role="button" tabindex="0" data-sbc-product-photo src="${imageUrl}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
+        ? `<img class="individual-product-thumb sbc-clickable-product-photo" role="button" tabindex="0" data-sbc-product-photo src="${imageUrl}" alt="${escapeHTML(displayName)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;individual-product-thumb-placeholder&quot;>🧸</div>'">`
         : '<div class="individual-product-thumb-placeholder">🧸</div>';
       return `
         <div class="individual-product-row">
           <input type="checkbox" data-package-item-code="${escapeHTML(item.code)}" ${checked ? 'checked' : ''}
-            aria-label="Select ${escapeHTML(item.name)}"
+            aria-label="Select ${escapeHTML(displayName)}"
             onchange="togglePackageItemSelection('${escapeHTML(item.code)}', this.checked)">
           ${imageHTML}
           <div class="individual-product-details">
-            <div class="individual-product-name">${escapeHTML(item.name)}</div>
+            <div class="individual-product-name">${escapeHTML(displayName)}</div>
             <small>${escapeHTML(item.code)}</small>
             <div class="individual-product-price">${money(item.price)}</div>
             <div class="individual-product-qty">
@@ -3749,8 +3750,15 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   function getLocalizedCatalogName(item) {
     if (!item) return '';
     const isSinhala = document.body.dataset.sbcLanguage === 'si';
-    if (isSinhala) return String(item.nameSinhala || item.nameSi || item.sinhalaName || item.name || '').trim();
-    return String(item.nameEnglish || item.name || item.nameSinhala || '').trim();
+    const code = String(item.code || item.productCode || item.itemCode || '').trim().toLowerCase();
+    const candidates = isSinhala
+      ? [item.nameSinhala, item.nameSi, item.sinhalaName, item.productNameSinhala, item.itemNameSinhala, item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, item.productName, item.itemName, item.name]
+      : [item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, item.productName, item.itemName, item.name, item.nameSinhala, item.nameSi, item.sinhalaName];
+    for (const value of candidates) {
+      const name = String(value || '').trim();
+      if (name && name.toLowerCase() !== code) return name;
+    }
+    return '';
   }
 
   function getCategoryDisplayName(category) {
