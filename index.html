@@ -2667,7 +2667,37 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 @media(max-width:760px){
  #sbcDetailBackdrop .sbc-detail-summary{margin:0 0 12px!important;padding:0 0 12px!important}
 }
-</style></head>
+</style><style id="sbc-detail-stepper-hover-fix">
+/* Keep quantity +/- controls joined and stationary when the pointer moves over them. */
+#sbcDetailBackdrop .sbc-detail-stepper{
+  display:flex!important;
+  align-items:center!important;
+  gap:0!important;
+  overflow:hidden!important;
+}
+#sbcDetailBackdrop .sbc-detail-stepper button,
+#sbcDetailBackdrop .sbc-detail-stepper button:hover,
+#sbcDetailBackdrop .sbc-detail-stepper button:focus,
+#sbcDetailBackdrop .sbc-detail-stepper button:active{
+  position:relative!important;
+  transform:none!important;
+  box-shadow:none!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+#sbcDetailBackdrop .sbc-detail-stepper button:hover{
+  background:#e3f6fa!important;
+  color:#103741!important;
+}
+#sbcDetailBackdrop .sbc-detail-stepper input{
+  flex:0 0 48px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+</style>
+</head>
 
 <body data-sbc-page="home">
 
