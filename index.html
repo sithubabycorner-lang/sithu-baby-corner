@@ -3044,6 +3044,7 @@ body #categoriesPanel .section-heading h2::after{
    <p class="sbc-detail-shipping">Shipping calculated at checkout.</p>
    <div class="sbc-detail-stock">Available for order</div>
    <p class="sbc-detail-description" id="sbcDetailDescription" hidden></p>
+   <div id="sbcDetailVariants"></div>
    <div class="sbc-detail-quantity"><label for="sbcDetailQty">Quantity</label><div class="sbc-detail-stepper">
     <button type="button" id="sbcDetailMinus" aria-label="Decrease quantity">−</button>
     <input type="number" id="sbcDetailQty" min="1" max="1000" step="1" value="1">
@@ -3686,11 +3687,12 @@ body #categoriesPanel .section-heading h2::after{
     document.getElementById('sbcDetailCategory').textContent = categoryName;
     document.getElementById('sbcDetailName').textContent = name;
     document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
-    document.getElementById('sbcDetailPrice').textContent = money(product.price);
+    document.getElementById('sbcDetailPrice').textContent = money(sbcEffectivePrice(product));
     const descriptionEl = document.getElementById('sbcDetailDescription');
     const detailText = [shortDescription, description, benefits ? 'Uses & Benefits: ' + benefits : '', specifications ? 'Specifications: ' + specifications : ''].filter(Boolean).join('\n\n');
     descriptionEl.textContent = detailText;
     descriptionEl.hidden = !detailText.trim();
+    document.getElementById('sbcDetailVariants').innerHTML = sbcVariantHtml(product);
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
     // Accept the primary catalogue photo plus any saved additional product photos.
