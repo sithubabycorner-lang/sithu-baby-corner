@@ -4014,6 +4014,26 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     accordionHost.replaceChildren();
     const addDetailAccordion = (heading, value, kind) => {
       if (!String(value || '').trim()) return;
+      const raw = String(value).trim();
+      // Keep the full product description independently visible as a reading card.
+      if (kind === 'description') {
+        const panel = document.createElement('section');
+        panel.className = 'sbc-detail-description-panel';
+        const headingWrap = document.createElement('div');
+        headingWrap.className = 'sbc-detail-description-heading';
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'sbc-detail-description-eyebrow';
+        eyebrow.textContent = 'ABOUT THIS PRODUCT';
+        const title = document.createElement('h3');
+        title.textContent = heading;
+        headingWrap.append(eyebrow, title);
+        const paragraph = document.createElement('p');
+        paragraph.className = 'sbc-detail-description-text';
+        paragraph.textContent = raw;
+        panel.append(headingWrap, paragraph);
+        accordionHost.append(panel);
+        return;
+      }
       const panel = document.createElement('details');
       panel.className = 'sbc-detail-accordion';
       const summary = document.createElement('summary');
@@ -4021,7 +4041,6 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       summary.textContent = heading;
       const body = document.createElement('div');
       body.className = 'sbc-detail-accordion-body' + (kind === 'specifications' ? ' is-specifications' : '');
-      const raw = String(value).trim();
       if (kind === 'specifications' || kind === 'benefits') {
         let entries = [];
         try {
@@ -6315,7 +6334,41 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 #sbcDetailAccordions .sbc-detail-spec-label,#sbcDetailAccordions .sbc-detail-benefit-label{color:#168ca0!important;font-size:11px!important;font-weight:800!important;letter-spacing:.5px!important;text-transform:uppercase!important}
 #sbcDetailAccordions .sbc-detail-spec-value,#sbcDetailAccordions .sbc-detail-benefit-description{margin:0!important;color:#405b63!important;font-size:13px!important;font-weight:500!important;line-height:1.75!important;white-space:pre-line!important}
 @media(max-width:760px){#sbcDetailAccordions .sbc-detail-spec-grid,#sbcDetailAccordions .sbc-detail-benefit-grid{grid-template-columns:minmax(0,1fr)!important}}
-</style></body>
+</style>
+<style id="sbc-product-description-feature-card">
+#sbcDetailAccordions .sbc-detail-description-panel{
+  position:relative;
+  overflow:hidden;
+  margin:0 0 14px;
+  padding:clamp(20px,2.5vw,28px);
+  border:1px solid #dcebed;
+  border-radius:20px;
+  background:linear-gradient(135deg,#f1fbfd 0%,#fff 58%,#fff6fa 100%);
+  box-shadow:0 8px 24px rgba(16,55,65,.055);
+}
+#sbcDetailAccordions .sbc-detail-description-panel:before{
+  position:absolute;top:0;left:0;width:100%;height:4px;
+  content:"";background:linear-gradient(90deg,#34c0d8 0%,#e7a9c9 100%);
+}
+#sbcDetailAccordions .sbc-detail-description-heading{margin:0 0 14px}
+#sbcDetailAccordions .sbc-detail-description-eyebrow{
+  display:inline-block;margin:0 0 6px;color:#168ca0;font-size:10px;
+  font-weight:900;letter-spacing:1.5px
+}
+#sbcDetailAccordions .sbc-detail-description-heading h3{
+  margin:0;color:#103741;font-family:"DM Sans","Noto Serif Sinhala",sans-serif;
+  font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.3
+}
+#sbcDetailAccordions .sbc-detail-description-text{
+  margin:0;color:#405b63;font-size:14px;font-weight:500;
+  line-height:1.9;white-space:pre-line;overflow-wrap:anywhere
+}
+@media(max-width:760px){
+  #sbcDetailAccordions .sbc-detail-description-panel{padding:19px 17px;border-radius:16px}
+  #sbcDetailAccordions .sbc-detail-description-text{font-size:13px;line-height:1.8}
+}
+</style>
+</body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
 
