@@ -2859,6 +2859,54 @@ input[id*="qty" i]::-webkit-outer-spin-button,
  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important}
 }
 </style>
+<style id="sbc-product-gallery-arrow-animation">
+@keyframes sbcGalleryArrowFloat{
+  0%,100%{transform:translateY(0) scale(1);box-shadow:0 3px 10px rgba(16,55,65,.10)}
+  50%{transform:translateY(-3px) scale(1.045);box-shadow:0 7px 16px rgba(52,192,216,.24)}
+}
+@keyframes sbcGalleryArrowPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(52,192,216,.20)}
+  50%{box-shadow:0 0 0 6px rgba(52,192,216,0)}
+}
+/* Override the earlier animation:none rule: arrows remain visible, animated and clickable. */
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow,
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:visited{
+  position:relative!important;display:grid!important;place-items:center!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;
+  padding:10px!important;border:1px solid rgba(52,192,216,.18)!important;
+  border-radius:50%!important;background:#e3f6fa!important;color:#103741!important;
+  cursor:pointer!important;user-select:none!important;
+  transform:translateY(0) scale(1)!important;
+  transition:background .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease!important;
+  animation:sbcGalleryArrowFloat 2.8s ease-in-out infinite,sbcGalleryArrowPulse 2.8s ease-in-out infinite!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible{
+  background:#34c0d8!important;color:#fff!important;
+  transform:translateY(-2px) scale(1.12)!important;
+  box-shadow:0 7px 18px rgba(52,192,216,.32)!important;
+  animation:none!important;outline:2px solid rgba(52,192,216,.28)!important;outline-offset:3px!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:active{
+  background:#e46ca4!important;color:#fff!important;
+  transform:scale(.91)!important;box-shadow:0 2px 7px rgba(228,108,164,.28)!important;
+  animation:none!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow-previous{margin-left:2px!important}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow-next{margin-right:2px!important}
+@media(hover:none){
+  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+    animation:sbcGalleryArrowFloat 3.2s ease-in-out infinite!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
