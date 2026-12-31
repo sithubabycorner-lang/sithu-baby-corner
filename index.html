@@ -6930,6 +6930,78 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 
 
 
+
+<style id="sbc-gallery-arrow-smooth-no-crop">
+/* Final arrow sizing override: prevent transform scaling/translation from shrinking or clipping the controls. */
+#sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow,
+#sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:visited {
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:1px solid rgba(52,192,216,.30)!important;
+  border-radius:50%!important;
+  font:700 29px/1 Arial,sans-serif!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  transform:none!important;
+  translate:none!important;
+  animation:sbcGalleryArrowSoftShadow 3.2s ease-in-out infinite!important;
+  transition:background-color .24s ease,color .24s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.75,.25,1)!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+@keyframes sbcGalleryArrowSoftShadow {
+  0%,100% { box-shadow:0 4px 12px rgba(16,55,65,.13); }
+  50% { box-shadow:0 5px 16px rgba(52,192,216,.22); }
+}
+#sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible {
+  background:#34c0d8!important;
+  color:#fff!important;
+  transform:scale(1.035)!important;
+  translate:none!important;
+  box-shadow:0 6px 16px rgba(16,55,65,.18)!important;
+  outline:2px solid rgba(52,192,216,.24)!important;
+  outline-offset:2px!important;
+  animation:none!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:active {
+  background:#e46ca4!important;
+  color:#fff!important;
+  transform:scale(.97)!important;
+  translate:none!important;
+  box-shadow:0 2px 8px rgba(228,108,164,.22)!important;
+  animation:none!important;
+}
+@media(max-width:760px) {
+  #sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow {
+    flex-basis:40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+    font-size:27px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #sbcDetailMedia .sbc-detail-main-photo .sbc-detail-gallery-controls .sbc-detail-gallery-arrow {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
