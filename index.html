@@ -3781,13 +3781,29 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   function getLocalizedCatalogName(item) {
     if (!item) return '';
     const isSinhala = document.body.dataset.sbcLanguage === 'si';
-    const code = String(item.code || item.productCode || item.itemCode || '').trim().toLowerCase();
+    const code = String(item.code || item.productCode || item.itemCode || '').trim();
+    const rawName = String(item.name || item.productName || item.itemName || '').trim();
+
+    // The Products sheet stores names as: Product Code | English Name | Sinhala Name.
+    // Split that combined cell and remove the code prefix before choosing a language.
+    if (rawName.includes('|')) {
+      const parts = rawName.split('|').map(part => part.trim()).filter(Boolean);
+      const matchingCodeIndex = parts.findIndex(part => part.toLowerCase() === code.toLowerCase());
+      const names = matchingCodeIndex >= 0 ? parts.filter((part, index) => index !== matchingCodeIndex) : parts;
+      if (names.length) {
+        const englishName = names.find(part => /[A-Za-z]/.test(part)) || '';
+        const sinhalaName = names.find(part => /[\\u0D80-\\u0DFF]/.test(part)) || '';
+        const localized = isSinhala ? (sinhalaName || englishName) : (englishName || sinhalaName);
+        if (localized) return localized;
+      }
+    }
+
     const candidates = isSinhala
-      ? [item.nameSinhala, item.nameSi, item.sinhalaName, item.productNameSinhala, item.itemNameSinhala, item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, item.productName, item.itemName, item.name]
-      : [item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, item.productName, item.itemName, item.name, item.nameSinhala, item.nameSi, item.sinhalaName];
+      ? [item.nameSinhala, item.nameSi, item.sinhalaName, item.productNameSinhala, item.itemNameSinhala, item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, rawName]
+      : [item.nameEnglish, item.nameEn, item.englishName, item.productNameEnglish, item.itemNameEnglish, rawName, item.nameSinhala, item.nameSi, item.sinhalaName];
     for (const value of candidates) {
       const name = String(value || '').trim();
-      if (name && name.toLowerCase() !== code) return name;
+      if (name && name.toLowerCase() !== code.toLowerCase()) return name;
     }
     return '';
   }
