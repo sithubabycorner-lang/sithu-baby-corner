@@ -2745,6 +2745,7 @@ function placeOrder() {
     homeMenuBtn.style.display = 'block';
 
     Object.keys(selected).forEach(code => delete selected[code]);
+    if (window.SBCStorefrontCart) window.SBCStorefrontCart.saveVariants({});
     renderProducts();
     renderSelected();
 
