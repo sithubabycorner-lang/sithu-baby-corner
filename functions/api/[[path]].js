@@ -43,8 +43,23 @@ export async function onRequest(context) {
       return json({ success: false, error: 'Method not allowed.' }, 405);
     }
 
-    const text = await upstream.text();
-    return new Response(text, {
+    const responseText = await upstream.text();
+    let payload;
+    try {
+      payload = JSON.parse(responseText);
+    } catch (parseError) {
+      // Apps Script can return an HTML error/login page instead of JSON.
+      // Keep the storefront API contract readable so the real upstream issue
+      // is reported instead of a generic JSON parsing failure.
+      return json({
+        success: false,
+        error: upstream.ok
+          ? 'The shop data service returned an invalid response. Please check the Apps Script web app deployment and access settings.'
+          : 'The shop data service could not complete the request (HTTP ' + upstream.status + '). Please check the Apps Script web app deployment and access settings.'
+      }, 502);
+    }
+
+    return new Response(JSON.stringify(payload), {
       status: upstream.status,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
