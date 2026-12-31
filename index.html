@@ -4365,9 +4365,97 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       panel.append(summary, body);
       accordionHost.append(panel);
     };
-    addDetailAccordion('Description', [shortDescription, description].filter(Boolean).join('\n\n'), 'description');
-    addDetailAccordion('Uses & Benefits', benefits, 'benefits');
-    addDetailAccordion('Specifications', specifications, 'specifications');
+    /* One customer-facing dropdown; Management continues saving the three source fields independently. */
+    const detailSectionsHost = document.createElement('div');
+    const originalAccordionHost = accordionHost;
+    const detailSections = [];
+    const buildSection = (heading, value, kind) => {
+      const beforeCount = detailSectionsHost.children.length;
+      const savedHost = accordionHost;
+      // Reuse the existing safe parser/rendering for each independently managed field.
+      const tempHost = document.createElement('div');
+      const addToTemp = (sectionHeading, sectionValue, sectionKind) => {
+        const raw = String(sectionValue || '').trim();
+        if (!raw) return;
+        const panel = document.createElement('details');
+        panel.className = 'sbc-detail-accordion';
+        const sectionSummary = document.createElement('summary');
+        sectionSummary.className = 'sbc-detail-accordion-heading';
+        sectionSummary.textContent = sectionHeading;
+        const sectionBody = document.createElement('div');
+        sectionBody.className = 'sbc-detail-accordion-body' + (sectionKind === 'specifications' ? ' is-specifications' : '');
+        if (sectionKind === 'description') {
+          const eyebrow = document.createElement('span');
+          eyebrow.className = 'sbc-detail-description-eyebrow';
+          eyebrow.textContent = 'ABOUT THIS PRODUCT';
+          const paragraph = document.createElement('p');
+          paragraph.className = 'sbc-detail-description-text';
+          paragraph.textContent = raw;
+          sectionBody.append(eyebrow, paragraph);
+        } else if (sectionKind === 'specifications' || sectionKind === 'benefits') {
+          let entries = [];
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) entries = parsed.map(item => ({
+              key: String(item.key || item.label || '').trim(),
+              description: String(item.description || item.value || '').trim()
+            })).filter(item => item.key && item.description);
+          } catch (e) {}
+          if (!entries.length) {
+            const lines = raw.split(/\\n|\\r|•/).map(line => line.trim()).filter(Boolean);
+            entries = lines.map(line => {
+              const match = line.match(/^([^:]{2,60})\\s*:\\s*(.+)$/);
+              return match ? {key:match[1].trim(),description:match[2].trim()} : {key:sectionKind === 'benefits' ? 'Benefit' : 'Detail',description:line};
+            }).filter(item => item.description);
+          }
+          if (entries.length) {
+            const grid = document.createElement('div');
+            grid.className = sectionKind === 'specifications' ? 'sbc-detail-spec-grid' : 'sbc-detail-benefit-grid';
+            entries.forEach(entry => {
+              const item = document.createElement('div');
+              item.className = sectionKind === 'specifications' ? 'sbc-detail-spec-item' : 'sbc-detail-benefit-item';
+              const label = document.createElement('span');
+              label.className = sectionKind === 'specifications' ? 'sbc-detail-spec-label' : 'sbc-detail-benefit-label';
+              label.textContent = entry.key;
+              const content = document.createElement('p');
+              content.className = sectionKind === 'specifications' ? 'sbc-detail-spec-value' : 'sbc-detail-benefit-description';
+              content.textContent = entry.description;
+              item.append(label, content);
+              grid.append(item);
+            });
+            sectionBody.append(grid);
+          }
+        } else sectionBody.textContent = raw;
+        panel.append(sectionSummary, sectionBody);
+        tempHost.append(panel);
+      };
+      addToTemp(heading, value, kind);
+      if (tempHost.firstElementChild) detailSections.push({heading, body:tempHost.firstElementChild.querySelector('.sbc-detail-accordion-body')});
+    };
+    buildSection('Description', [shortDescription, description].filter(Boolean).join('\\n\\n'), 'description');
+    buildSection('Uses & Benefits', benefits, 'benefits');
+    buildSection('Specifications', specifications, 'specifications');
+    if (detailSections.length) {
+      const combinedPanel = document.createElement('details');
+      combinedPanel.className = 'sbc-detail-accordion sbc-detail-combined-accordion';
+      combinedPanel.id = 'sbc-combined-product-details-dropdown';
+      const combinedSummary = document.createElement('summary');
+      combinedSummary.className = 'sbc-detail-accordion-heading';
+      combinedSummary.textContent = 'Product Details';
+      const combinedBody = document.createElement('div');
+      combinedBody.className = 'sbc-detail-accordion-body sbc-detail-combined-body';
+      detailSections.forEach((section, index) => {
+        const sectionBlock = document.createElement('section');
+        sectionBlock.className = 'sbc-detail-subsection';
+        const subheading = document.createElement('h3');
+        subheading.className = 'sbc-detail-subheading';
+        subheading.textContent = section.heading;
+        sectionBlock.append(subheading, section.body);
+        combinedBody.append(sectionBlock);
+      });
+      combinedPanel.append(combinedSummary, combinedBody);
+      accordionHost.append(combinedPanel);
+    }
     document.getElementById('sbcDetailVariants').innerHTML = sbcVariantHtml(product);
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
@@ -7075,6 +7163,65 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 }
 @media(prefers-reduced-motion:reduce){
   .sk-store-links>a,.sk-store-links>a::after{transition:none!important;transform:none!important}
+}
+</style>
+
+
+<style id="sbc-combined-product-details-dropdown-style">
+#sbcDetailAccordions{gap:0!important}
+#sbcDetailAccordions .sbc-detail-combined-accordion{
+  border:1px solid #cfe7eb!important;border-radius:20px!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff 0%,#f7fcfd 62%,#fff8fb 100%)!important;
+  box-shadow:0 10px 28px rgba(16,55,65,.075)!important;
+}
+#sbcDetailAccordions .sbc-detail-combined-accordion>.sbc-detail-accordion-heading{
+  min-height:66px!important;padding:19px 22px!important;
+  color:#103741!important;font-family:"Quicksand",sans-serif!important;
+  font-size:17px!important;font-weight:800!important;letter-spacing:.1px!important;
+}
+#sbcDetailAccordions .sbc-detail-combined-accordion>.sbc-detail-accordion-heading:after{
+  width:34px!important;height:34px!important;flex-basis:34px!important;
+  background:linear-gradient(135deg,#34c0d8,#9adce7)!important;color:#103741!important;
+  font-size:22px!important;box-shadow:0 4px 12px rgba(52,192,216,.2)!important;
+}
+#sbcDetailAccordions .sbc-detail-combined-accordion[open]>.sbc-detail-accordion-heading{
+  border-bottom:1px solid #dceef1!important;background:linear-gradient(100deg,#eaf9fb,#fff7fa)!important;
+}
+#sbcDetailAccordions .sbc-detail-combined-body{padding:7px 22px 22px!important}
+#sbcDetailAccordions .sbc-detail-subsection{padding:17px 0 15px!important}
+#sbcDetailAccordions .sbc-detail-subsection+.sbc-detail-subsection{border-top:1px solid #e1edef!important}
+#sbcDetailAccordions .sbc-detail-subheading{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 12px!important;color:#103741!important;
+  font-family:"Quicksand",sans-serif!important;font-size:15px!important;
+  font-weight:800!important;line-height:1.4!important;
+}
+#sbcDetailAccordions .sbc-detail-subheading:before{
+  content:""!important;display:block!important;flex:0 0 5px!important;width:5px!important;height:21px!important;
+  border-radius:5px!important;background:linear-gradient(180deg,#34c0d8,#e46ca4)!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-accordion-body{
+  padding:0!important;color:#405b63!important;font-size:13px!important;line-height:1.8!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-grid,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-grid{gap:10px!important}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-item,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-item{
+  background:#fff!important;border:1px solid #e0eef0!important;border-radius:13px!important;
+  box-shadow:0 3px 10px rgba(16,55,65,.035)!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-label,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-label{
+  color:#168ca0!important;font-size:11px!important;font-weight:800!important;
+}
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-spec-value,
+#sbcDetailAccordions .sbc-detail-subsection .sbc-detail-benefit-description{
+  color:#294b55!important;font-size:13px!important;line-height:1.7!important;
+}
+@media(max-width:760px){
+ #sbcDetailAccordions .sbc-detail-combined-accordion>.sbc-detail-accordion-heading{min-height:60px!important;padding:16px!important;font-size:16px!important}
+ #sbcDetailAccordions .sbc-detail-combined-body{padding:4px 16px 16px!important}
+ #sbcDetailAccordions .sbc-detail-subsection{padding:14px 0!important}
 }
 </style>
 
