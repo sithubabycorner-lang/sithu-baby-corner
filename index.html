@@ -6657,6 +6657,60 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
  #sbcDetailMedia .sbc-detail-thumbnail,#sbcDetailMedia .sbc-detail-thumbnail[aria-pressed="true"]{animation:none!important;transition:none!important}
 }
 </style>
+
+<style id="sbc-gallery-hover-reveal-refined">
+@keyframes sbcArrowDriftSmooth{
+  0%,100%{translate:0 0;box-shadow:0 3px 10px #10374118}
+  50%{translate:0 -2px;box-shadow:0 6px 15px #34c0d83b}
+}
+#sbcDetailMedia .sbc-detail-gallery-controls{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transition:opacity .42s cubic-bezier(.22,.8,.25,1),visibility .42s ease!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-controls,
+#sbcDetailMedia .sbc-detail-main-photo:focus-within .sbc-detail-gallery-controls{
+  opacity:1!important;visibility:visible!important;pointer-events:none!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transform:scale(.82)!important;translate:0 3px!important;
+  transition:opacity .38s cubic-bezier(.22,.8,.25,1),transform .48s cubic-bezier(.18,.85,.25,1),translate .48s cubic-bezier(.18,.85,.25,1),background .28s ease,color .28s ease,box-shadow .28s ease!important;
+  animation:none!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-controls .sbc-detail-gallery-arrow,
+#sbcDetailMedia .sbc-detail-main-photo:focus-within .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  transform:scale(1)!important;translate:0 0!important;
+  animation:sbcArrowDriftSmooth 3.4s ease-in-out infinite!important;
+}
+#sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-arrow-next{transition-delay:.06s!important;animation-delay:.18s!important}
+#sbcDetailMedia .sbc-detail-main-photo:hover .sbc-detail-gallery-arrow-previous{transition-delay:0s!important}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:hover,
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:focus-visible{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  translate:0 -2px!important;transform:scale(1.1)!important;
+  background:#34c0d8!important;color:#fff!important;
+  box-shadow:0 8px 20px #34c0d855!important;animation:none!important;
+}
+#sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow:active{
+  translate:0 0!important;transform:scale(.93)!important;
+  background:#e46ca4!important;color:#fff!important;
+}
+@media(hover:none),(pointer:coarse){
+  #sbcDetailMedia .sbc-detail-gallery-controls{opacity:1!important;visibility:visible!important;pointer-events:none!important}
+  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+    transform:scale(1)!important;translate:0 0!important;
+    animation:sbcArrowDriftSmooth 3.8s ease-in-out infinite!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #sbcDetailMedia .sbc-detail-gallery-controls,
+  #sbcDetailMedia .sbc-detail-gallery-controls .sbc-detail-gallery-arrow{
+    transition:none!important;animation:none!important;translate:0 0!important;transform:none!important;
+  }
+}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
