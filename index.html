@@ -2608,6 +2608,19 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   transform:none!important;
 }
 </style>
+
+<style id="sbc-product-summary-sticky">
+/* Keep product name, code, price and shipping note visible while lower details scroll. */
+#sbcDetailBackdrop .sbc-detail-content{position:relative!important;overflow-y:auto!important;scroll-padding-top:0!important}
+#sbcDetailBackdrop .sbc-detail-summary{
+  position:sticky!important;top:-40px!important;z-index:3!important;display:block!important;flex:0 0 auto!important;
+  margin:-40px -24px 0!important;padding:40px 24px 12px!important;background:#fff!important;
+  box-shadow:0 8px 12px -12px rgba(16,55,65,.22)!important;
+}
+@media(max-width:760px){
+  #sbcDetailBackdrop .sbc-detail-summary{margin:-40px -24px 0!important;padding:40px 24px 12px!important}
+}
+</style>
 </head>
 
 <body data-sbc-page="home">
@@ -3175,11 +3188,13 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   <div class="sbc-detail-media" id="sbcDetailMedia"><div class="sbc-detail-media-placeholder">🧸</div></div>
   <div class="sbc-detail-content">
    <button class="sbc-detail-close" type="button" id="sbcDetailClose" aria-label="Close product details">×</button>
-   <div class="sbc-detail-category" id="sbcDetailCategory"></div>
-   <h2 class="sbc-detail-name" id="sbcDetailName"></h2>
-   <div class="sbc-detail-code" id="sbcDetailCode"></div>
-   <div class="sbc-detail-price" id="sbcDetailPrice"></div>
-   <p class="sbc-detail-shipping">Shipping calculated at checkout.</p>
+   <div class="sbc-detail-summary" id="sbcDetailSummary">
+    <div class="sbc-detail-category" id="sbcDetailCategory"></div>
+    <h2 class="sbc-detail-name" id="sbcDetailName"></h2>
+    <div class="sbc-detail-code" id="sbcDetailCode"></div>
+    <div class="sbc-detail-price" id="sbcDetailPrice"></div>
+    <p class="sbc-detail-shipping">Shipping calculated at checkout.</p>
+   </div>
    <div class="sbc-detail-stock">Available for order</div>
    <p class="sbc-detail-description" id="sbcDetailDescription" hidden></p>
    <div id="sbcDetailVariants"></div>
