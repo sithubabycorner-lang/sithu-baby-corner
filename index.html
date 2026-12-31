@@ -6531,6 +6531,55 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
  #sbcDetailAccordions .sbc-detail-accordion-body{padding:0 16px 16px!important}
 }
 </style>
+
+<style id="sbc-product-lightbox-reference-layout">
+/* Full-screen individual-product image lightbox, matching the supplied theme-lightbox reference. */
+#sbcPhotoViewer.sbc-photo-viewer{
+  box-sizing:border-box!important;position:fixed!important;inset:0!important;
+  z-index:100000!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;gap:12px!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  padding:68px  min(6.52vw,100px)!important;
+  overflow:hidden!important;background:#fff!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transition:opacity .3s ease,visibility .3s ease!important;
+}
+#sbcPhotoViewer.sbc-photo-viewer.is-open{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+#sbcPhotoViewer #sbcPhotoViewerImage{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#sbcPhotoViewer .sbc-photo-caption{
+  flex:0 0 auto!important;max-width:100%!important;margin:0!important;
+  color:#103741!important;font-family:Quicksand,sans-serif!important;
+  font-size:14px!important;font-weight:700!important;text-align:center!important;
+}
+#sbcPhotoViewer #sbcPhotoClose.sbc-photo-close{
+  position:absolute!important;top:18px!important;right:22px!important;z-index:100001!important;
+  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+  min-width:44px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:#e3f6fa!important;color:#103741!important;font-size:30px!important;line-height:1!important;
+  cursor:pointer!important;transition:background .25s ease,color .25s ease,transform .25s ease!important;
+}
+#sbcPhotoViewer #sbcPhotoClose.sbc-photo-close:hover{
+  background:#34c0d8!important;color:#fff!important;transform:rotate(90deg)!important;
+}
+#sbcPhotoViewer #sbcPhotoClose.sbc-photo-close:focus-visible{
+  outline:2px solid #103741!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  #sbcPhotoViewer.sbc-photo-viewer{padding:64px 16px 28px!important}
+  #sbcPhotoViewer #sbcPhotoClose.sbc-photo-close{top:12px!important;right:12px!important;width:42px!important;height:42px!important}
+  #sbcPhotoViewer #sbcPhotoViewerImage{max-height:calc(100% - 22px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #sbcPhotoViewer.sbc-photo-viewer,#sbcPhotoViewer #sbcPhotoClose.sbc-photo-close{transition:none!important}
+}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
