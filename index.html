@@ -2786,6 +2786,7 @@ body #categoriesPanel .section-heading h2::after{
 
 
 
+  <section class="panel sbc-flash-deals-panel" id="sbcFlashDealsPanel" hidden><div class="section-heading"><h2>Flash Deals</h2><p>Limited-time prices on selected favourites</p></div><div class="sbc-flash-deals-grid" id="sbcFlashDeals"></div></section>
   <div id="packageItemsBackground" class="sbc-package-background">
 
   <section class="panel" id="packagesPanel">
@@ -3629,6 +3630,7 @@ body #categoriesPanel .section-heading h2::after{
     try {
       allProducts = await sbcApiRequest('products') || [];
       renderSbcBrandNames();
+      renderFlashDeals();
       document.getElementById('productStatus').textContent =
         allProducts.length
           ? allProducts.length + ' active products loaded'
@@ -3646,9 +3648,19 @@ body #categoriesPanel .section-heading h2::after{
     }
   }
 
+  const sbcVariantChoices = window.SBCStorefrontCart ? window.SBCStorefrontCart.readVariants() : {};
+  function sbcIsOn(v){return v===true||['true','yes','1','enabled'].includes(String(v||'').trim().toLowerCase());}
+  function sbcOptions(v){return Array.isArray(v)?v.map(x=>String(typeof x==='object'?(x.name||x.value||x.label||''):x).trim()).filter(Boolean):String(v||'').split(/[\n,;|]+/).map(x=>x.trim()).filter(Boolean);}
+  function sbcEffectivePrice(p){const base=Number(p.price)||0;if(sbcIsOn(p.enableFlashSale)&&Number(p.flashSalePrice)>0)return Number(p.flashSalePrice);if(sbcIsOn(p.enableDiscount)&&Number(p.discountedPrice)>0)return Number(p.discountedPrice);return base;}
+  function sbcPriceHtml(p,flash){const base=Number(p.price)||0;const sale=flash?Number(p.flashSalePrice):(sbcIsOn(p.enableDiscount)?Number(p.discountedPrice):(sbcIsOn(p.enableFlashSale)?Number(p.flashSalePrice):0));if(!(sale>0&&sale<base))return '<div class="individual-product-price">'+money(base)+'</div>';const pct=Math.round((1-sale/base)*100);return '<div class="sbc-sale-price-wrap"><span class="sbc-sale-badge">'+(flash?'FLASH SALE':'SALE')+'</span><span class="sbc-old-price">'+money(base)+'</span><strong class="individual-product-price">'+money(sale)+'</strong><span class="sbc-save-percent">'+pct+'% OFF</span></div>';}
+  function sbcVariantHtml(p){const c=sbcOptions(p.colourOptions),s=sbcOptions(p.styleOptions),v=sbcVariantChoices[p.code]||{};let h='';if(sbcIsOn(p.enableColourSelection)&&c.length)h+='<label class="sbc-variant-label">Choose colour<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'colour\',this.value)"><option value="">Select colour</option>'+c.map(x=>'<option '+(v.colour===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';if(sbcIsOn(p.enableStyleSelection)&&s.length)h+='<label class="sbc-variant-label">Choose style<select class="sbc-variant-select" onchange="setSbcVariant(\''+escapeHTML(p.code)+'\',\'style\',this.value)"><option value="">Select style</option>'+s.map(x=>'<option '+(v.style===x?'selected':'')+' value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select></label>';return h;}
+  function setSbcVariant(code,kind,value){sbcVariantChoices[code]=Object.assign({},sbcVariantChoices[code]||{},{[kind]:value});if(window.SBCStorefrontCart)window.SBCStorefrontCart.saveVariants(sbcVariantChoices);}
+  function sbcVariantReady(p){const v=sbcVariantChoices[p.code]||{};return !(sbcIsOn(p.enableColourSelection)&&sbcOptions(p.colourOptions).length&&!v.colour)&&!(sbcIsOn(p.enableStyleSelection)&&sbcOptions(p.styleOptions).length&&!v.style);}
+  function renderFlashDeals(){const panel=document.getElementById('sbcFlashDealsPanel'),host=document.getElementById('sbcFlashDeals');if(!panel||!host)return;const deals=allProducts.filter(p=>sbcIsOn(p.enableFlashSale)&&Number(p.flashSalePrice)>0&&Number(p.flashSalePrice)<Number(p.price||0));panel.hidden=!deals.length;host.innerHTML=deals.map(p=>{const code=escapeHTML(p.code),name=escapeHTML(getLocalizedCatalogName(p)),img=p.image?'<img src="'+escapeHTML(normalizeImageUrl(p.image))+'" alt="'+name+'" loading="lazy">':'<div class="sbc-flash-placeholder">🧸</div>';return '<article class="sbc-flash-card">'+img+'<div class="sbc-flash-card-body"><strong>'+name+'</strong><small>'+code+'</small>'+sbcPriceHtml(p,true)+sbcVariantHtml(p)+'<button type="button" class="sbc-product-add-btn" onclick="addProductToCart(\''+code+'\')">Add to Cart</button></div></article>';}).join('');}
   function addProductToCart(code) {
     const product = allProducts.find(item => String(item.code) === String(code));
     if (!product) return;
+    if (!sbcVariantReady(product)) { alert('Please select the required colour and style before adding this product to your cart.'); return; }
     // Add the item without moving the customer's view away from the product.
     const currentScrollY = window.scrollY;
     selected[code] = Math.max(1, Number(selected[code]) || 1);
@@ -3667,13 +3679,16 @@ body #categoriesPanel .section-heading h2::after{
     const image = product.image ? normalizeImageUrl(product.image) : '';
     const category = allCategories.find(item => String(item.code) === String(product.category));
     const categoryName = category ? (lang === 'si' ? (category.nameSinhala || category.nameEnglish || category.name || '') : (category.nameEnglish || category.name || '')) : '';
-    const description = product.description || product.longDescription || product.productDescription || product.details || '';
+    const description = product.fullDescription || product.description || product.longDescription || product.productDescription || product.details || '';
+    const shortDescription = product.shortDescription || '';
+    const benefits = product.usesBenefits || '';
+    const specifications = product.specifications || '';
     document.getElementById('sbcDetailCategory').textContent = categoryName;
     document.getElementById('sbcDetailName').textContent = name;
     document.getElementById('sbcDetailCode').textContent = 'Product Code: ' + String(product.code || '');
     document.getElementById('sbcDetailPrice').textContent = money(product.price);
     const descriptionEl = document.getElementById('sbcDetailDescription');
-    descriptionEl.textContent = String(description);
+    descriptionEl.textContent = [shortDescription, description, benefits ? 'Uses & Benefits: ' + benefits : '', specifications ? 'Specifications: ' + specifications : ''].filter(Boolean).join('\n\n');
     descriptionEl.hidden = !String(description).trim();
     const media = document.getElementById('sbcDetailMedia');
     media.replaceChildren();
@@ -3685,6 +3700,7 @@ body #categoriesPanel .section-heading h2::after{
       ) : []),
       product.image2, product.imageUrl2, product.secondImage, product.photo2,
       product.image3, product.imageUrl3, product.photo3,
+      product.photo1, product.photo2, product.photo3, product.photo4, product.photo5,
       ...(Array.isArray(product.additionalImages) ? product.additionalImages.map(photo =>
         typeof photo === 'string' ? photo : (photo && (photo.url || photo.src || photo.image || photo.imageUrl))
       ) : [])
@@ -3820,7 +3836,8 @@ body #categoriesPanel .section-heading h2::after{
           <div class="individual-product-details">
             <div class="individual-product-name">${name}</div>
             <small>${code}</small>
-            <div class="individual-product-price">${money(p.price)}</div>
+            ${sbcPriceHtml(p,false)}
+            ${sbcVariantHtml(p)}
             <div class="sbc-product-actions">
               <button type="button" class="sbc-product-view-btn" onclick="openProductDetail('${code}')">${viewDetailsLabel}</button>
               <button type="button" class="sbc-product-add-btn" onclick="addProductToCart('${code}')">${checked ? addedToCartLabel : addToCartLabel}</button>
@@ -5883,6 +5900,22 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 @media(max-width:390px){#products .individual-product-list{grid-template-columns:1fr 1fr}.sbc-sort-wrap select{min-width:120px;max-width:145px}}
 </style>
 
+<style id="sbc-product-promotions-variants">
+.sbc-flash-deals-panel{margin:0 0 28px!important;padding:24px 0!important}
+.sbc-flash-deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.sbc-flash-card{overflow:hidden;border:1px solid #e3ecee;border-radius:20px;background:#fff;display:flex;flex-direction:column}
+.sbc-flash-card>img,.sbc-flash-placeholder{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f7fcff;padding:10px}
+.sbc-flash-placeholder{display:grid;place-items:center;font-size:42px}
+.sbc-flash-card-body{display:flex;flex-direction:column;gap:8px;padding:14px}
+.sbc-flash-card-body small{color:#71838b}
+.sbc-sale-price-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.sbc-sale-badge{background:#f44336;color:#fff;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900}
+.sbc-old-price{text-decoration:line-through;color:#82919a;font-size:13px}
+.sbc-save-percent{color:#e34c64;font-size:12px;font-weight:800}
+.sbc-variant-label{display:block;margin:8px 0 2px;font-size:12px;font-weight:700;color:#103741}
+.sbc-variant-select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #dce8ed;border-radius:8px;background:#e3f6fa}
+@media(max-width:600px){.sbc-flash-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sbc-flash-card-body{padding:10px}}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
