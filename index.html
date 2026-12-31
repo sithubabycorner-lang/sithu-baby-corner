@@ -4225,11 +4225,19 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     const mainImage = document.createElement('img');
     mainImage.alt = name;
     mainImage.loading = 'eager';
+    let thumbnailTrack = null;
     const showPhoto = index => {
       if (!photos.length) return;
       activePhotoIndex = (index + photos.length) % photos.length;
       mainImage.src = photos[activePhotoIndex];
       mainImage.alt = name + ' product photo ' + (activePhotoIndex + 1);
+      if (thumbnailTrack) {
+        thumbnailTrack.querySelectorAll('.sbc-detail-thumbnail').forEach((thumb, thumbIndex) => {
+          const active = thumbIndex === activePhotoIndex;
+          thumb.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) thumb.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+        });
+      }
     };
     if (photos.length) {
       showPhoto(0);
@@ -4279,6 +4287,27 @@ input[id*="qty" i]::-webkit-outer-spin-button,
       mainPhoto.appendChild(placeholder);
     }
     media.appendChild(mainPhoto);
+    if (photos.length > 1) {
+      thumbnailTrack = document.createElement('div');
+      thumbnailTrack.className = 'sbc-detail-thumbnails has-multiple';
+      thumbnailTrack.setAttribute('role', 'group');
+      thumbnailTrack.setAttribute('aria-label', 'Choose product photo');
+      photos.forEach((photoUrl, photoIndex) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'sbc-detail-thumbnail';
+        thumb.setAttribute('aria-label', 'Show product photo ' + (photoIndex + 1));
+        thumb.setAttribute('aria-pressed', photoIndex === 0 ? 'true' : 'false');
+        const thumbImage = document.createElement('img');
+        thumbImage.src = photoUrl;
+        thumbImage.alt = '';
+        thumbImage.loading = 'lazy';
+        thumb.appendChild(thumbImage);
+        thumb.addEventListener('click', () => showPhoto(photoIndex));
+        thumbnailTrack.appendChild(thumb);
+      });
+      media.appendChild(thumbnailTrack);
+    }
     document.getElementById('sbcDetailQty').value = Math.max(1, Number(selected[code]) || 1);
     const backdrop = document.getElementById('sbcDetailBackdrop');
     backdrop.classList.add('is-open');
@@ -6578,6 +6607,54 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 }
 @media(prefers-reduced-motion:reduce){
   #sbcPhotoViewer.sbc-photo-viewer,#sbcPhotoViewer #sbcPhotoClose.sbc-photo-close{transition:none!important}
+}
+</style>
+
+<style id="sbc-product-gallery-moving-thumbnails">
+/* Animated, centered product-photo selector below the main image. */
+#sbcDetailMedia .sbc-detail-thumbnails{
+  box-sizing:border-box!important;display:flex!important;flex:0 0 60px!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:100%!important;height:60px!important;min-height:60px!important;
+  padding:0 8px!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-behavior:smooth!important;scroll-snap-type:x mandatory!important;
+  scrollbar-width:none!important;background:transparent!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnails::-webkit-scrollbar{display:none!important}
+#sbcDetailMedia .sbc-detail-thumbnail{
+  box-sizing:border-box!important;position:relative!important;flex:0 0 48px!important;
+  width:48px!important;height:48px!important;min-width:48px!important;
+  padding:3px!important;border:1px solid #d6dfe1!important;border-radius:12px!important;
+  background:#fff!important;overflow:hidden!important;cursor:pointer!important;
+  opacity:.72!important;transform:translateY(0) scale(.94)!important;
+  scroll-snap-align:center!important;
+  transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease!important;
+  animation:sbcThumbFloat 3.2s ease-in-out infinite!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail:nth-child(2n){animation-delay:.18s!important}
+#sbcDetailMedia .sbc-detail-thumbnail:nth-child(3n){animation-delay:.36s!important}
+#sbcDetailMedia .sbc-detail-thumbnail img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+  border-radius:8px!important;pointer-events:none!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail[aria-pressed="true"]{
+  opacity:1!important;transform:translateY(-4px) scale(1.08)!important;
+  border:2px solid #34c0d8!important;box-shadow:0 5px 14px #34c0d844,0 0 0 3px #e3f6fa!important;
+  animation:sbcThumbActive .9s ease-in-out infinite alternate!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail:hover{
+  opacity:1!important;transform:translateY(-3px) scale(1.06)!important;
+  border-color:#e46ca4!important;box-shadow:0 5px 14px #e46ca433!important;
+}
+#sbcDetailMedia .sbc-detail-thumbnail:focus-visible{outline:2px solid #103741!important;outline-offset:3px!important}
+@keyframes sbcThumbFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes sbcThumbActive{from{box-shadow:0 4px 12px #34c0d833,0 0 0 2px #e3f6fa}to{box-shadow:0 7px 18px #34c0d855,0 0 0 4px #e3f6fa}}
+@media(max-width:760px){
+ #sbcDetailMedia .sbc-detail-thumbnails{justify-content:flex-start!important;flex-basis:60px!important;height:60px!important;min-height:60px!important}
+ #sbcDetailMedia .sbc-detail-thumbnail{flex-basis:46px!important;width:46px!important;height:46px!important;min-width:46px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #sbcDetailMedia .sbc-detail-thumbnail,#sbcDetailMedia .sbc-detail-thumbnail[aria-pressed="true"]{animation:none!important;transition:none!important}
 }
 </style>
 </body>
