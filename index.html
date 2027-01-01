@@ -4019,7 +4019,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   function togglePackageItemSelection(code, checked) {
     const qtyInput = document.getElementById('pkgqty_' + code);
     if (checked) {
-      selected[code] = Math.max(1, Number(selected[code]) || 1);
+      selected[code] = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || Number(selected[code]) || 1)));
       if (qtyInput) { qtyInput.disabled = false; qtyInput.value = selected[code]; }
     } else {
       delete selected[code];
@@ -4278,7 +4278,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
   function buyFlashSaleNow(code){const input=document.getElementById('flashqty_'+code);addProductToCart(code,input?input.value:1);const target=document.getElementById('homeOrderArea');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
   function updateFlashCountdowns(){document.querySelectorAll('[data-flash-end]').forEach(node=>{const end=Date.parse(node.dataset.flashEnd||'');const label=node.querySelector('.sbc-flash-time');if(!label)return;if(!Number.isFinite(end)){label.textContent='Limited-time offer';return;}let left=Math.max(0,end-Date.now());if(left<=0){label.textContent='Sale ended';const card=node.closest('.sbc-flash-card');if(card)card.classList.add('is-expired');return;}const days=Math.floor(left/86400000);left%=86400000;const hours=Math.floor(left/3600000);left%=3600000;const minutes=Math.floor(left/60000);left%=60000;const seconds=Math.floor(left/1000);label.textContent=(days?days+'d ':'')+String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');});}
   if(!window.sbcFlashCountdownTimer)window.sbcFlashCountdownTimer=window.setInterval(updateFlashCountdowns,1000);
-  function addProductToCart(code) {
+  function addProductToCart(code, quantity) {
     const product = allProducts.find(item => String(item.code) === String(code));
     if (!product) return;
     if (!sbcVariantReady(product)) { alert('Please select the required colour and style before adding this product to your cart.'); return; }
