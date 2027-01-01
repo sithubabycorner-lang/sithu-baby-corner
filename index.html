@@ -3858,6 +3858,7 @@ input[id*="qty" i]::-webkit-outer-spin-button,
     focusCatalogView("packagesPanel");
   }
   function backToCategories() {
+    currentBrandName = '';
     currentCategoryCode = null; currentProductView = "all";
     document.getElementById("productsPageNav").style.display = "none";
     document.getElementById("search").value = "";
