@@ -7225,6 +7225,93 @@ html body #categoriesPanel button.category-card:hover{transform:translateY(-3px)
 }
 </style>
 
+
+<style id="sbc-all-quantity-controls-style">
+/* One consistent aqua pill for every storefront quantity selector. */
+.quantity-stepper{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:0!important;width:140px!important;max-width:100%!important;height:60px!important;min-height:60px!important;
+  padding:0 5px!important;box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid rgba(52,192,216,.12)!important;border-radius:50px!important;
+  background:#e3f6fa!important;box-shadow:none!important;
+}
+.quantity-stepper button{
+  display:grid!important;place-items:center!important;flex:0 0 36px!important;
+  width:36px!important;height:50px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  background-color:transparent!important;box-shadow:none!important;
+  color:#103741!important;font-family:Quicksand,sans-serif!important;
+  font-size:23px!important;font-weight:800!important;line-height:1!important;
+  cursor:pointer!important;transform:scale(1)!important;
+  transition:color .2s ease,transform .16s cubic-bezier(.2,.8,.2,1)!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.quantity-stepper button:hover:not(:disabled),
+.quantity-stepper button:focus-visible:not(:disabled){
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;color:#e46ca4!important;
+  outline:none!important;transform:scale(1.08)!important;
+}
+.quantity-stepper button:active:not(:disabled){
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;color:#34c0d8!important;transform:scale(.92)!important;
+}
+.quantity-stepper button:disabled{
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;color:#9bb7bd!important;opacity:.55!important;cursor:not-allowed!important;
+}
+.quantity-stepper input{
+  flex:1 1 auto!important;width:50px!important;min-width:0!important;
+  height:60px!important;min-height:60px!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline:none!important;
+  background:transparent!important;color:#103741!important;
+  font-family:Quicksand,sans-serif!important;font-size:15.4px!important;
+  font-weight:800!important;text-align:center!important;
+  appearance:textfield!important;-moz-appearance:textfield!important;
+}
+.quantity-stepper input:focus{
+  outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important;
+}
+.quantity-stepper input::-webkit-inner-spin-button,
+.quantity-stepper input::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0!important}
+
+/* Shopify-style quantity controls, wherever they appear on the storefront. */
+.quantity:has(.quantity__button){
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:140px!important;max-width:100%!important;height:60px!important;min-height:60px!important;
+  padding:0 5px!important;box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid rgba(52,192,216,.12)!important;border-radius:50px!important;
+  background:#e3f6fa!important;box-shadow:none!important;
+}
+.quantity .quantity__button{
+  display:grid!important;place-items:center!important;flex:0 0 36px!important;
+  width:36px!important;min-width:36px!important;height:50px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#103741!important;cursor:pointer!important;
+  transition:color .2s ease,transform .16s cubic-bezier(.2,.8,.2,1)!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.quantity .quantity__button:hover,
+.quantity .quantity__button:focus-visible{
+  background:transparent!important;box-shadow:none!important;color:#e46ca4!important;
+  outline:none!important;transform:scale(1.08)!important;
+}
+.quantity .quantity__button:active{
+  background:transparent!important;box-shadow:none!important;color:#34c0d8!important;
+  transform:scale(.92)!important;
+}
+.quantity .quantity__input{
+  flex:1 1 auto!important;width:50px!important;min-width:0!important;
+  height:60px!important;min-height:60px!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline:none!important;
+  background:transparent!important;color:#103741!important;
+  font-family:Quicksand,sans-serif!important;font-size:15.4px!important;
+  font-weight:800!important;text-align:center!important;box-shadow:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .quantity-stepper button,.quantity .quantity__button{transition:none!important}
+}
+</style>
 </body>
 </html>
 <!-- SBC preview rebuild: refresh the complete storefront HTML after the reported browser parse errors. -->
