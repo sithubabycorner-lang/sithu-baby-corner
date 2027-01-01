@@ -7635,5 +7635,29 @@ body #categoriesPanel .section-heading > h2::after{
 @media(max-width:480px){
  .sbc-detail-content .sbc-detail-stepper{flex-basis:140px!important;width:140px!important}
 }
+
+/* Final override: keep +/- as clean symbols with no square focus/hover tile. */
+#sbcDetailBackdrop .sbc-detail-stepper button,
+#sbcDetailBackdrop .sbc-detail-stepper button:hover,
+#sbcDetailBackdrop .sbc-detail-stepper button:focus,
+#sbcDetailBackdrop .sbc-detail-stepper button:focus-visible,
+#sbcDetailBackdrop .sbc-detail-stepper button:active{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#sbcDetailBackdrop .sbc-detail-stepper button:hover,
+#sbcDetailBackdrop .sbc-detail-stepper button:focus-visible{
+  color:#e46ca4!important;
+  transform:scale(1.08)!important;
+}
+#sbcDetailBackdrop .sbc-detail-stepper button:active{
+  color:#34c0d8!important;
+  transform:scale(.92)!important;
+}
 </style>
 
