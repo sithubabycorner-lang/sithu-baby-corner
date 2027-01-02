@@ -3078,6 +3078,21 @@ input[id*="qty" i]::-webkit-outer-spin-button,
 #brandsPanel .sbc-brand-name img{width:27px;height:27px;object-fit:contain}
 #brandsPanel .sbc-brand-supporting-line{margin:0 0 15px;color:#71818d;font-size:13px}
 </style>
+<style id="sbc-brands-panel-no-box">
+/* Keep the trusted-brand heading and logos, but remove the unnecessary outer card. */
+#brandsPanel.panel{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  padding:0!important;
+  margin-top:24px!important;
+  margin-bottom:24px!important;
+}
+#brandsPanel.panel::before,#brandsPanel.panel::after{content:none!important;display:none!important}
+#brandsPanel .section-heading{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+</style>
 </head>
 
 <body data-sbc-page="home">
